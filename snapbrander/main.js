@@ -204,7 +204,7 @@ function renderPick() {
   lastTotal = total;
   const chosen = entries.filter(([, quantity]) => quantity > 0);
   pickGo.classList.toggle("disabled", count === 0);
-  if (count) pickGo.href = `upload/?${new URLSearchParams(chosen)}`;
+  if (count) pickGo.href = `../upload/?${new URLSearchParams(chosen)}`;
   else pickGo.removeAttribute("href");
 }
 

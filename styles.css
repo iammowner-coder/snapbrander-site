@@ -432,3 +432,6 @@ details p { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--b4
 .strip-get small { font-size: 12px; color: var(--b500); }
 .box .tip { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--b300); font-weight: 600; color: var(--b800); }
 .box h3 small { font-size: 12px; font-weight: 500; color: var(--b500); white-space: nowrap; }
+
+/* 메인: 서비스 카드 안 작은 부제 */
+.card-sub { display: block; margin-top: 8px; font-size: 16px; font-weight: 500; color: var(--b500); letter-spacing: 0; }

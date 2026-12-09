@@ -60,3 +60,8 @@ a.btn:not(.btn-gray):not(.btn-white), button.btn:not(.btn-gray):not(.btn-white) 
 }
 a.btn:not(.btn-gray):not(.btn-white):hover, button.btn:not(.btn-gray):not(.btn-white):hover { filter: brightness(1.08); }
 button.btn:disabled { filter: grayscale(.6); box-shadow: none; }
+
+/* 스냅브랜더 쪽 상단: 로고 옆에 서비스 이름 */
+.logo-sub { font-family: var(--en); font-weight: 600; font-size: 15px; color: var(--b400); text-decoration: none; margin-right: auto; padding-left: 12px; margin-left: 12px; border-left: 1.5px solid var(--b300); }
+.logo-sub:hover { color: var(--b800); }
+@media (max-width: 991px) { .logo-sub { height: 62px; display: flex; align-items: center; } .nav-in > .logo { } }

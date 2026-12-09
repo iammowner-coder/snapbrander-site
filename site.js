@@ -8,11 +8,19 @@
   // 서비스 소개서 PDF를 만들면 여기에 경로를 적는다 (예: "assets/brochure.pdf"). 비어 있으면 요청 폼으로 간다
   const BROCHURE = "";
 
-  const MENU = [
-    ["home", "2027 S/S 패키지", ""],
-    ["pricing", "가격", "#pricing"],
-    ["marketing", "마케팅", "marketing/"],
+  // 메인(투비브랜더)과 스냅브랜더(의류 서비스)는 메뉴가 다르다. 스냅브랜더 쪽 페이지는 아래 목록
+  const SNAP_PAGES = ["snapbrander", "guide"];
+  const isSnap = SNAP_PAGES.includes(page);
+  const MENU = isSnap ? [
+    ["snapbrander", "스냅브랜더", "snapbrander/"],
+    ["pricing", "가격", "snapbrander/#pricing"],
     ["guide", "이용 안내", "guide/"],
+    ["work", "작업", "work/", "needs-asset"],
+    ["contact", "Contact", "contact/"],
+  ] : [
+    ["home", "투비브랜더", ""],
+    ["snapbrander", "스냅브랜더 (의류)", "snapbrander/"],
+    ["marketing", "마케팅", "marketing/"],
     ["work", "작업", "work/", "needs-asset"],
     ["contact", "Contact", "contact/"],
   ];
@@ -23,13 +31,13 @@
   if (header) {
     header.className = "nav";
     header.innerHTML = `<div class="wrap nav-in">
-      <a class="logo" href="${root || "./"}">tobebrander</a>
+      <a class="logo" href="${root || "./"}">tobebrander</a>${isSnap ? `<a class="logo-sub" href="${root}snapbrander/">snapbrander</a>` : ""}
       <nav class="nav-links" id="menu" aria-label="주요 메뉴">${links}</nav>
       <div class="nav-cta">
         <a class="btn btn-gray btn-sm" href="${BROCHURE ? root + BROCHURE : root + "contact/?topic=brochure"}">서비스 소개서</a>
         ${page === "marketing"
           ? `<a class="btn btn-sm" href="${root}contact/?topic=marketing">상담하기</a>`
-          : `<a class="btn btn-sm" href="${root}upload/">패키지 신청하기</a>`}
+          : `<a class="btn btn-sm" href="${root}upload/">${isSnap ? "패키지 신청하기" : "스냅브랜더 신청"}</a>`}
       </div>
     </div>`;
     // 좁은 화면에서는 현재 탭이 보이게 옆으로 밀어 둔다
@@ -41,9 +49,9 @@
   if (footer) {
     footer.className = "footer";
     footer.innerHTML = `<div class="wrap footer-in">
-      <div><a class="logo" href="${root || "./"}">tobebrander</a><p>의류 브랜드를 위한 서비스</p>
+      <div><a class="logo" href="${root || "./"}">tobebrander</a><p>종합 광고대행사 · 의류 브랜드 서비스 <a href="${root}snapbrander/">스냅브랜더</a></p>
         <p><a href="mailto:tobebrander@gmail.com">tobebrander@gmail.com</a></p></div>
-      <nav class="footer-links" aria-label="하단 메뉴">${links}<a href="${root}status/">내 신청 보기</a><a href="${root}privacy/"${page === "privacy" ? ' aria-current="page"' : ""}>개인정보처리방침</a></nav>
+      <nav class="footer-links" aria-label="하단 메뉴">${links}${isSnap ? `<a href="${root}">투비브랜더 홈</a>` : `<a href="${root}guide/">스냅브랜더 이용 안내</a>`}<a href="${root}status/">내 신청 보기</a><a href="${root}privacy/"${page === "privacy" ? ' aria-current="page"' : ""}>개인정보처리방침</a></nav>
       <p class="copy">© 2026 tobebrander. All Rights Reserved</p>
     </div>`;
   }
