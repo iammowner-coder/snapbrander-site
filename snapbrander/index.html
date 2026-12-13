@@ -11,10 +11,13 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../base.css?v=20261210i" />
-  <link rel="stylesheet" href="../styles.css?v=20261210i-nudge" />
+  <link rel="stylesheet" href="../base.css?v=20261213n" />
+  <link rel="stylesheet" href="../styles.css?v=20261210l-nudge" />
+  <link rel="stylesheet" href="../scroll.css?v=20261210l" />
+  <link rel="stylesheet" href="../flow.css?v=4" />
 </head>
 <body data-page="snapbrander">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tee" viewBox="0 0 120 110"><path d="M32 8 L47 3 Q60 16 73 3 L88 8 L110 28 L96 42 L86 34 L86 104 L34 104 L34 34 L24 42 L10 28 Z"/></symbol></svg>
   <a class="promo-bar" href="#promo">
     <b>27 S/S 오픈 프로모션</b>
     <span>12월 한정 · 풀 패키지 399,000원</span>
@@ -25,12 +28,10 @@
   <main id="top">
     <section class="hero">
       <div class="hero-top">
-        <!-- 배경 영상: assets/hero.mp4 를 넣고 아래 줄의 주석을 풀면 된다
-        <video class="hero-video" src="assets/hero.mp4" autoplay muted loop playsinline></video> -->
         <div class="wrap center">
-          <p class="promo-tag">SNAPBRANDER · 2027 S/S</p>
-          <h1>스냅브랜더<br />모델도, 스튜디오도 없이</h1>
-          <p class="body">옷 사진을 찍어 보내 주세요.<br />누끼컷, 모델 컨셉샷, 시즌 숏폼까지 준비해 드립니다.</p>
+          <p class="promo-tag">2027 S/S 시즌 패키지</p>
+          <h1>모델도, 스튜디오도 없이<br />의류 브랜드를 위한 서비스</h1>
+          <p class="body">옷 사진만 올려 주세요.<br />누끼컷, 모델 컨셉샷, 시즌 숏폼까지 준비해 드립니다.</p>
           <div class="btn-row">
             <a class="btn btn-gray" href="#pricing">가격 보기</a>
             <a class="btn" href="../upload/">27 S/S 신청하기</a>
@@ -40,21 +41,89 @@
 
       <div class="reel-strip" aria-hidden="true">
         <div class="reel-track">
-          <div class="reel g1"><span>S/S</span><b>시즌 오픈</b></div>
-          <div class="reel g2"><span>F/W</span><b>시즌 룩</b></div>
-          <div class="reel g3"><span>LOOKBOOK</span><b>모델 컨셉샷</b></div>
-          <div class="reel g4"><span>CUTOUT</span><b>누끼컷</b></div>
-          <div class="reel g5"><span>SHORTFORM</span><b>시즌 영상</b></div>
-          <div class="reel g6"><span>PROMOTION</span><b>기획전</b></div>
-          <div class="reel g1"><span>S/S</span><b>시즌 오픈</b></div>
-          <div class="reel g2"><span>F/W</span><b>시즌 룩</b></div>
-          <div class="reel g3"><span>LOOKBOOK</span><b>모델 컨셉샷</b></div>
-          <div class="reel g4"><span>CUTOUT</span><b>누끼컷</b></div>
-          <div class="reel g5"><span>SHORTFORM</span><b>시즌 영상</b></div>
-          <div class="reel g6"><span>PROMOTION</span><b>기획전</b></div>
+          <div class="reel g1">
+            <img class="reel-photo" src="../assets/snap/look1.webp" alt="" />
+            <span>S/S</span><b>시즌 오픈</b>
+          </div>
+          <div class="reel g2">
+            <img class="reel-photo" src="../assets/snap/look2.webp" alt="" />
+            <span>F/W</span><b>시즌 룩</b>
+          </div>
+          <div class="reel g3">
+            <img class="reel-photo" src="../assets/snap/look3.webp" alt="" />
+            <span>LOOKBOOK</span><b>모델 컨셉샷</b>
+          </div>
+          <div class="reel g4">
+            <img class="reel-photo" src="../assets/snap/look4.webp" alt="" />
+            <span>CUTOUT</span><b>누끼컷</b>
+          </div>
+          <div class="reel g5">
+            <img class="reel-photo" src="../assets/snap/look5.webp" alt="" />
+            <span>SHORTFORM</span><b>시즌 영상</b>
+          </div>
+          <div class="reel g6">
+            <img class="reel-photo" src="../assets/snap/look6.webp" alt="" />
+            <span>PROMOTION</span><b>기획전</b>
+          </div>
+
+          <div class="reel g1">
+            <img class="reel-photo" src="../assets/snap/look1.webp" alt="" />
+            <span>S/S</span><b>시즌 오픈</b>
+          </div>
+          <div class="reel g2">
+            <img class="reel-photo" src="../assets/snap/look2.webp" alt="" />
+            <span>F/W</span><b>시즌 룩</b>
+          </div>
+          <div class="reel g3">
+            <img class="reel-photo" src="../assets/snap/look3.webp" alt="" />
+            <span>LOOKBOOK</span><b>모델 컨셉샷</b>
+          </div>
+          <div class="reel g4">
+            <img class="reel-photo" src="../assets/snap/look4.webp" alt="" />
+            <span>CUTOUT</span><b>누끼컷</b>
+          </div>
+          <div class="reel g5">
+            <img class="reel-photo" src="../assets/snap/look5.webp" alt="" />
+            <span>SHORTFORM</span><b>시즌 영상</b>
+          </div>
+          <div class="reel g6">
+            <img class="reel-photo" src="../assets/snap/look6.webp" alt="" />
+            <span>PROMOTION</span><b>기획전</b>
+          </div>
         </div>
       </div>
     </section>
+
+    <section class="pin hero-pin" style="--len:5" data-pin data-dot="스냅브랜더">
+      <div class="pin-stage">
+        <div class="wrap convert">
+          <div class="convert-left">
+            <p class="promo-tag">SNAPBRANDER · 2027 S/S</p>
+            <h2>옷 사진 한 장이<br />시즌 콘텐츠가 됩니다</h2>
+            <p class="body">모델도, 스튜디오도 없이.<br />찍어 보내면 누끼컷, 모델 컨셉샷, 시즌 숏폼까지 준비해 드립니다.</p>
+            <ul class="caps">
+            <li class="tr" style="--a:-1;--b:0.25"><small>01</small>사진 한 장을 보내면<em>옷 사진만 있으면 돼요</em></li>
+            <li class="tr" style="--a:0.25;--b:0.5"><small>02</small>누끼컷 7컷이 되고<em>전체 앞·뒤 + 디테일</em></li>
+            <li class="tr" style="--a:0.5;--b:0.75"><small>03</small>모델 컨셉샷 5컷이 되고<em>모델·스튜디오 없이</em></li>
+            <li class="tr" style="--a:0.75;--b:2"><small>04</small>시즌 숏폼 1편이 됩니다<em>15~20초 · 릴스·쇼츠용</em></li>
+          </ul>
+            <div class="btn-row">
+              <a class="btn btn-gray" href="#pricing">가격 보기</a>
+              <a class="btn" href="../upload/">27 S/S 신청하기</a>
+            </div>
+          </div>
+          <div class="phone-wrap" aria-label="사진이 누끼컷, 모델 컨셉샷, 숏폼으로 바뀌는 예시">
+          <div class="phone"><div class="phone-screen">
+            <div class="shot s0 tr" style="--a:-1;--b:0.22"><span class="cam">IMG_2041</span><svg class="tee" fill="#6f7f93"><use href="#tee"/></svg><span class="tag">고객이 보낸 사진</span></div>
+            <div class="shot s1 tr" style="--a:0.28;--b:0.47"><svg class="tee" fill="#6f7f93"><use href="#tee"/></svg><div class="minis"><i></i><i></i><i></i></div><span class="tag">누끼컷 7컷</span></div>
+            <div class="shot s2 tr" style="--a:0.53;--b:0.72"><div class="fig"><i class="hd"></i><i class="lg"></i><svg class="tee" fill="#6f7f93"><use href="#tee"/></svg></div><span class="tag">모델 컨셉샷 5컷</span></div>
+            <div class="shot s3 tr" style="--a:0.78;--b:2"><svg class="tee" fill="#8fa0b5"><use href="#tee"/></svg><div class="play"></div><div class="bar"><b></b></div><span class="tag">시즌 숏폼 · 9:16</span></div>
+          </div></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
 
     <section class="section needs-asset">
       <div class="wrap center"><h2>지금 바로 찍은 사진이<br />룩북 스튜디오 컷으로</h2></div>
@@ -62,7 +131,7 @@
     </section>
 
     <!-- VERSUS: 들어오면 목록이 타이핑되고, 더 내리면 tobebrander로 바뀐다 -->
-    <section id="versus" class="versus">
+    <section id="versus" class="versus" data-dot="기존 촬영과 비교">
       <div class="versus-sticky">
         <div class="wrap versus-in">
           <div class="versus-head">
@@ -94,17 +163,25 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap center"><h2>사진만 잘 보내 주세요</h2></div>
-      <div class="wrap trio">
-        <div class="box" data-reveal><p class="k">01</p><h3>사진을 보내 주세요</h3><p>부위별 클로즈업까지 있으면 원단, 단추, 봉제선 같은 디테일을 살립니다.</p><p class="tip">4K 고화질로 찍은 사진일수록 가공 정확도가 올라갑니다.</p></div>
-        <div class="box" data-reveal="100"><p class="k">02</p><h3>전문 콘텐츠 디렉터가 확인합니다</h3><p>색과 형태가 달라진 곳이 없는지 원본과 비교합니다.</p></div>
-        <div class="box" data-reveal="200"><p class="k">03</p><h3>결과물을 받아 보세요 <small>*수정 1회 무료</small></h3><p>완성된 컷과 영상을 전달해 드립니다.</p><p>실물과 다른 색·형태·디테일을 바로잡는 수정은 1회 무료입니다. 컨셉·배경·모델을 새로 바꾸는 경우 추가 비용을 별도로 안내합니다.</p></div>
+    <section class="pin" style="--len:3.6" data-pin data-dot="진행 방식">
+      <div class="pin-stage">
+        <div class="wrap steps-in">
+          <div>
+            <h2>사진만<br />잘 보내 주세요</h2>
+            <div class="stepbar"><b></b></div>
+            <div class="stepnums"><span class="tr" style="--a:-1;--b:0.33">01 보내기</span><span class="tr" style="--a:0.33;--b:0.66">02 확인</span><span class="tr" style="--a:0.66;--b:2">03 받기</span></div>
+          </div>
+          <div class="scenes">
+            <div class="scene tr" style="--a:-1;--b:0.3"><p class="k">01</p><h3>사진을 보내 주세요</h3><p>부위별 클로즈업까지 있으면 원단, 단추, 봉제선 같은 디테일을 살립니다.</p><p class="tip">4K 고화질로 찍은 사진일수록 가공 정확도가 올라갑니다.</p></div>
+            <div class="scene tr" style="--a:0.36;--b:0.64"><p class="k">02</p><h3>전문 콘텐츠 디렉터가 확인합니다</h3><p>색과 형태가 달라진 곳이 없는지 원본과 비교합니다.</p></div>
+            <div class="scene tr" style="--a:0.7;--b:2"><p class="k">03</p><h3>결과물을 받아 보세요 <small>*수정 1회 무료</small></h3><p>완성된 컷과 영상을 전달해 드립니다.</p><p>실물과 다른 색·형태·디테일을 바로잡는 수정은 1회 무료입니다. 컨셉·배경·모델을 새로 바꾸는 경우 추가 비용을 별도로 안내합니다.</p></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- PROMO -->
-    <section id="promo" class="section">
+    <section id="promo" class="section" data-dot="프로모션">
       <div class="wrap">
         <div class="promo">
           <p class="promo-tag">OPEN PROMOTION · 12월 한정</p>
@@ -118,7 +195,7 @@
     </section>
 
     <!-- PRICING -->
-    <section id="pricing" class="section">
+    <section id="pricing" class="section" data-dot="가격">
       <div class="wrap center">
         <h2>간단하게 빠르게 저렴하게.<br />스냅브랜더로 바로 시작해보세요.</h2>
         <a class="chip" href="../upload/">2027 S/S 시즌 프로모션 · 12월 한정 <span aria-hidden="true">→</span></a>
@@ -325,7 +402,7 @@
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="section">
+    <section id="faq" class="section" data-dot="자주 묻는 질문">
       <div class="wrap center">
         <h2>더 궁금한 점이<br />있으신가요?</h2>
       </div>
@@ -408,8 +485,9 @@
     </div>
   </div>
 
-  <script src="../site.js?v=20261210i" data-root="../"></script>
-  <script src="../pricing.js?v=20261210i"></script>
-  <script src="main.js?v=20261210i"></script>
+  <script src="../site.js?v=20261214b" data-root="../"></script>
+  <script src="../pricing.js?v=20261210l"></script>
+  <script src="main.js?v=20261210l"></script>
+  <script src="../scroll.js?v=20261210l"></script>
 </body>
 </html>

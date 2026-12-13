@@ -11,7 +11,7 @@ if (CONTACT_EMAIL) {
 const form = document.getElementById("contact-form");
 const msg = document.getElementById("form-msg");
 const topic = new URLSearchParams(location.search).get("topic") || "";
-const PREFILL = { lookbook: "룩북 상담 문의: ", brochure: "서비스 소개서를 이메일로 보내 주세요.", marketing: "마케팅 상담 요청: ", hospital: "병원 마케팅 상담 요청: ", local: "오프라인 매장 마케팅 상담 요청: " };
+const PREFILL = { lookbook: "룩북 상담 문의: ", brochure: "서비스 소개서를 이메일로 보내 주세요.", marketing: "마케팅 상담 요청: ", hospital: "병원 마케팅 상담 요청: ", local: "오프라인 매장 마케팅 상담 요청: ", meet: "더 많은 손님을 만나고 싶어요: ", visit: "궁금해서 들어오게 하고 싶어요: ", buy: "구매까지 잇고 싶어요: ", again: "손님이 다시 찾게 하고 싶어요: " };
 if (PREFILL[topic]) form.message.value = PREFILL[topic];
 if (topic === "lookbook") {
   document.getElementById("contact-intro").hidden = true;

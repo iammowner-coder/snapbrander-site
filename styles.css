@@ -435,3 +435,53 @@ details p { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--b4
 
 /* 메인: 서비스 카드 안 작은 부제 */
 .card-sub { display: block; margin-top: 8px; font-size: 16px; font-weight: 500; color: var(--b500); letter-spacing: 0; }
+
+/* 스냅브랜더 롤링 카드 임시 시각물 */
+body[data-page="snapbrander"] .reel-art-defs {
+  position: absolute;
+}
+
+body[data-page="snapbrander"] .reel-strip .reel {
+  position: relative;
+  overflow: hidden;
+  font-family: var(--kr);
+}
+
+body[data-page="snapbrander"] .reel-strip .reel > span {
+  font-family: inherit;
+}
+
+body[data-page="snapbrander"] .reel-strip .reel-art {
+  position: absolute;
+  display: block;
+  top: 13%;
+  left: 8%;
+  width: 84%;
+  height: 59%;
+}
+
+body[data-page="snapbrander"] .reel-strip .fill-note {
+  display: none;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 1;
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: #292525;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+html.preview body[data-page="snapbrander"] .reel-strip .fill-note {
+  display: block;
+}
+
+html.preview body[data-page="snapbrander"] .reel-strip .reel-art {
+  top: 21%;
+  height: 51%;
+}

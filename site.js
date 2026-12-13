@@ -9,17 +9,11 @@
   const BROCHURE = "";
 
   // 메인(투비브랜더)과 스냅브랜더(의류 서비스)는 메뉴가 다르다. 스냅브랜더 쪽 페이지는 아래 목록
-  const SNAP_PAGES = ["snapbrander", "guide"];
+  const SNAP_PAGES = ["snapbrander", "guide"]; // 버튼 글만 다르고 상단 모양은 모든 탭이 같다
   const isSnap = SNAP_PAGES.includes(page);
-  const MENU = isSnap ? [
-    ["snapbrander", "스냅브랜더", "snapbrander/"],
-    ["pricing", "가격", "snapbrander/#pricing"],
-    ["guide", "이용 안내", "guide/"],
-    ["work", "작업", "work/", "needs-asset"],
-    ["contact", "Contact", "contact/"],
-  ] : [
+  const MENU = [
     ["home", "투비브랜더", ""],
-    ["snapbrander", "스냅브랜더 (의류)", "snapbrander/"],
+    ["snapbrander", "스냅브랜더", "snapbrander/"],
     ["marketing", "마케팅", "marketing/"],
     ["work", "작업", "work/", "needs-asset"],
     ["contact", "Contact", "contact/"],
@@ -31,18 +25,39 @@
   if (header) {
     header.className = "nav";
     header.innerHTML = `<div class="wrap nav-in">
-      <a class="logo" href="${root || "./"}">tobebrander</a>${isSnap ? `<a class="logo-sub" href="${root}snapbrander/">snapbrander</a>` : ""}
+      <a class="logo" href="${root || "./"}">tobebrander</a>
       <nav class="nav-links" id="menu" aria-label="주요 메뉴">${links}</nav>
       <div class="nav-cta">
         <a class="btn btn-gray btn-sm" href="${BROCHURE ? root + BROCHURE : root + "contact/?topic=brochure"}">서비스 소개서</a>
-        ${page === "marketing"
-          ? `<a class="btn btn-sm" href="${root}contact/?topic=marketing">상담하기</a>`
-          : `<a class="btn btn-sm" href="${root}upload/">${isSnap ? "패키지 신청하기" : "스냅브랜더 신청"}</a>`}
+        ${isSnap || page === "upload" || page === "status"
+          ? `<a class="btn btn-sm" href="${root}upload/">패키지 신청하기</a>`
+          : `<a class="btn btn-sm" href="${root}contact/?topic=marketing">상담 신청</a>`}
       </div>
     </div>`;
     // 좁은 화면에서는 현재 탭이 보이게 옆으로 밀어 둔다
     const current = header.querySelector("[aria-current]");
     if (current) current.parentElement.scrollLeft = current.offsetLeft - 20;
+    // 스냅브랜더 탭 바로 아래 말풍선(시즌 소식). 탭 위치를 따라다닌다
+    const tab = header.querySelector('.nav-links a[href$="snapbrander/"]');
+    if (tab) {
+      const tip = document.createElement("a");
+      tip.className = "nav-tip";
+      tip.href = tab.href;
+      tip.textContent = "27 S/S 시즌 브랜드 주목";
+      header.append(tip);
+      const place = () => {
+        const t = tab.getBoundingClientRect(), h = header.getBoundingClientRect();
+        const center = t.left - h.left + t.width / 2;
+        const left = Math.max(8, Math.min(center - tip.offsetWidth / 2, h.width - tip.offsetWidth - 8));
+        tip.style.left = `${left}px`;
+        tip.style.setProperty("--arrow", `${center - left}px`);
+        tip.hidden = center < 0 || center > h.width;
+      };
+      place();
+      addEventListener("resize", place);
+      tab.parentElement.addEventListener("scroll", place, { passive: true });
+      document.fonts?.ready.then(place);
+    }
   }
 
   const footer = document.getElementById("site-footer");
