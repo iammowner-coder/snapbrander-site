@@ -9,7 +9,7 @@
   const BROCHURE = "";
 
   // 메인(투비브랜더)과 스냅브랜더(의류 서비스)는 메뉴가 다르다. 스냅브랜더 쪽 페이지는 아래 목록
-  const SNAP_PAGES = ["snapbrander", "guide"]; // 버튼 글만 다르고 상단 모양은 모든 탭이 같다
+  const SNAP_PAGES = ["snapbrander", "guide", "upload", "status"]; // 버튼 글만 다르고 상단 모양은 모든 탭이 같다
   const isSnap = SNAP_PAGES.includes(page);
   const MENU = [
     ["home", "투비브랜더", ""],
@@ -18,7 +18,8 @@
     ["work", "작업", "work/", "needs-asset"],
     ["contact", "Contact", "contact/"],
   ];
-  const links = MENU.map(([key, name, path, cls = ""]) =>
+  // 투비브랜더 쪽에는 스냅브랜더를 담지 않는다(독립 페이지)
+  const links = MENU.filter(([key]) => isSnap || key !== "snapbrander").map(([key, name, path, cls = ""]) =>
     `<a class="${cls}" href="${root + path || "./"}"${key === page ? ' aria-current="page"' : ""}>${name}</a>`).join("");
 
   const header = document.getElementById("site-header");
@@ -64,9 +65,9 @@
   if (footer) {
     footer.className = "footer";
     footer.innerHTML = `<div class="wrap footer-in">
-      <div><a class="logo" href="${root || "./"}">tobebrander</a><p>종합 광고대행사 · 의류 브랜드 서비스 <a href="${root}snapbrander/">스냅브랜더</a></p>
+      <div><a class="logo" href="${root || "./"}">tobebrander</a><p>${isSnap ? "의류 브랜드 AI 서비스 스냅브랜더" : "바이럴 마케팅 에이전시"}</p>
         <p><a href="mailto:tobebrander@gmail.com">tobebrander@gmail.com</a></p></div>
-      <nav class="footer-links" aria-label="하단 메뉴">${links}${isSnap ? `<a href="${root}">투비브랜더 홈</a>` : `<a href="${root}guide/">스냅브랜더 이용 안내</a>`}<a href="${root}status/">내 신청 보기</a><a href="${root}privacy/"${page === "privacy" ? ' aria-current="page"' : ""}>개인정보처리방침</a></nav>
+      <nav class="footer-links" aria-label="하단 메뉴">${links}${isSnap ? `<a href="${root}">투비브랜더 홈</a>` : ""}${isSnap ? `<a href="${root}guide/">스냅브랜더 이용 안내</a><a href="${root}status/">내 신청 보기</a>` : ""}<a href="${root}privacy/"${page === "privacy" ? ' aria-current="page"' : ""}>개인정보처리방침</a></nav>
       <p class="copy">© 2026 tobebrander. All Rights Reserved</p>
     </div>`;
   }

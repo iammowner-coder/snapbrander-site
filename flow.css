@@ -115,3 +115,7 @@ body[data-page="snapbrander"] .reel-strip .reel > span, body[data-page="snapbran
 .film-pin:is(.stack, .compact) .panel .more { margin-top: 10px; padding: 7px 12px; font-size: 13px; }
 .film-pin.stack .panel .picks { grid-template-columns: 1fr 1fr; }
 .film-pin.stack .panel .picks a { font-size: 12px; padding: 9px 10px; word-break: keep-all; }
+
+/* 앞 글이 사라진 뒤에 다음 글이 나타난다(두 글이 겹쳐 비치지 않게) */
+.film-pin.ready .panel { transition: opacity .16s, transform .3s, visibility .16s; }
+.film-pin.ready .panel.on { transition-delay: .16s, 0s, .16s; }

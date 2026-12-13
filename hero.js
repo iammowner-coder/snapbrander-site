@@ -215,7 +215,7 @@
     const white = narrow ? card : leave; // 제목 뒤가 흰 바탕이 되는 정도
 
     // 제목은 토스처럼 박스 아래에. '모든 순간'은 휴대폰 화면이 보이는 동안 왼쪽 가운데로 옮겨 간다
-    copy.style.bottom = `${off + (narrow ? 34 : 48)}px`;
+    copy.style.bottom = `${off + (narrow ? 84 : 48)}px`;
     const m = ease(span(t * (COUNT - 1), WORD_FROM, WORD_TO));
     keep.style.transform = "none";
     keep.style.color = `rgb(${[255, 255, 255].map((v, n) => Math.round(lerp(v, [34, 29, 26][n], Math.min(1, white * 1.6)))).join(",")})`;
@@ -228,14 +228,14 @@
       keep.style.transform = `translate(${tx * m}px, ${ty * m}px)`;
     }
 
-    rests.forEach((el) => { el.style.opacity = reduce ? 1 : 1 - span(p, 0.12, 0.3); });
+    rests.forEach((el) => { el.style.opacity = reduce ? 1 : 1 - span(p, 0.1, 0.2); });
     if (!live) return;
 
     // 폰 화면: 카메라가 정면에 올 때 켜지고, 그 뒤로는 휴대폰을 따라다닌다
     const b = PHONE.inset * s * shrink, z = s * shrink;
     screen.style.opacity = ease(span(p, 0.67, 0.73));
     screen.style.transform = `translate(${px + b}px, ${py + b}px) scale(${(z * (PHONE.w - 2 * PHONE.inset)) / SCREEN_W})`;
-    keep.style.opacity = n > 0 ? 0 : 1;
+    keep.style.opacity = n > 0 ? 0 : stacked ? 1 - span(p, 0.74, 0.78) : 1;
   };
 
   let queued = false;
