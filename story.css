@@ -58,20 +58,6 @@
 .panel .picks a { padding: 13px 16px; border-radius: 12px; background: #f2f4f6; font-weight: 700; }
 .panel .picks a:hover { background: #e5e8eb; }
 
-@media (max-width: 760px) {
-  .film-pin .panel { left: 24px; right: 24px; width: auto; top: 4%; transform: translateY(10px); }
-  .film-pin .panel.on { transform: none; }
-  .panel .tab { font-size: 12px; }
-  .panel h2 { margin-top: 10px; font-size: 25px; }
-  .panel h2 br + br { display: none; }
-  .panel .body { margin-top: 10px; font-size: 14px; line-height: 1.6; }
-  .panel .chips { gap: 6px; margin-top: 12px; }
-  .panel .chips li { padding: 5px 9px; font-size: 12px; }
-  .panel .sub { margin-top: 8px; font-size: 12px; }
-  .panel .picks { gap: 6px; margin-top: 12px; }
-  .panel .picks a { padding: 8px 12px; font-size: 13px; }
-}
-
 /* 움직임 줄이기·스크립트 없음: 글을 위에서 아래로 모두 보여 준다 */
 html:not(.js-pin) .film-pin .screen { display: none; }
 html:not(.js-pin) .film-pin .panel { position: static; width: auto; max-width: 640px; margin: 56px auto; padding: 0 24px; transform: none; opacity: 1; visibility: visible; }
@@ -107,9 +93,6 @@ html:not(.js-pin) .film-pin .panel { position: static; width: auto; max-width: 6
 .screen .feed .post.now { z-index: 1; opacity: 1; transition: opacity .45s; }
 
 /* 왼쪽 글은 좌상단 로고와 같은 선에서 시작한다 */
-@media (min-width: 760px) { .film-pin .panel { left: var(--edge, 64px); width: min(520px, 40%); } }
-@media (max-width: 759px) { .film-pin .panel .picks { grid-template-columns: 1fr 1fr; } .film-pin .panel .picks a { font-size: 12px; padding: 9px 10px; word-break: keep-all; } }
 .panel em { font-style: normal; color: #3182f6; }
 .panel .kicker { display: inline-block; margin: 0 0 14px; padding: 9px 14px; border-radius: 16px 16px 16px 4px; background: #f2f4f6; font-size: 15px; font-weight: 700; color: #4e5968; }
 .panel h2 { word-break: keep-all; }
-@media (max-width: 759px) { .panel .kicker { margin-bottom: 8px; padding: 6px 10px; font-size: 12px; } .panel .body br { display: none; } .panel h2 br + br { display: inline; } .film-pin .panel h2 { font-size: 23px; } }

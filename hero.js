@@ -59,12 +59,26 @@
   const progress = () => Math.min(1, total() / INTRO);
 
   const narrow0 = () => stage.clientWidth < 760;
+  // 글·휴대폰 배치: 옆으로 놓을 자리가 있으면 좌우, 아니면 위아래(.stack). 글과 휴대폰이 같은 기준을 쓴다
+  let stacked = false;
+  const layout = (w, h) => {
+    stacked = w < 640 && w <= h * 1.1;
+    pin.classList.toggle("stack", stacked);
+    pin.classList.toggle("compact", !stacked && (w < 1000 || h < 640));
+    const panelW = Math.min(520, Math.max(Math.min(340, w * 0.52), w * 0.4));
+    pin.style.setProperty("--panel-w", `${panelW}px`);
+    return panelW;
+  };
+  // 위아래 배치: 휴대폰은 지금 글 아래(GAP)부터 화면 끝(FOOT)까지 채운다. 글이 짧으면 커지면서 올라온다
+  const GAP = 18, FOOT = 14, SIDE = 28;
+  let box = null; // 부드럽게 따라가는 휴대폰 위치 {top, h}
   const draw = () => {
     const w = stage.clientWidth, h = canvas.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     }
     const p = progress();
+    const panelW = layout(w, h);
     // 첫 화면은 둥근 모서리 박스 안에, 스크롤을 시작하면 화면 가득 펼친다
     const k = reduce ? 0 : 1 - ease(span(p, 0, 0.07));
     const g = narrow0() ? 10 : 16;
@@ -86,15 +100,39 @@
     const y = lerp((h - 900 * s) / 2, Math.min(0, Math.max(h - 900 * s, h / 2 - (PHONE.y + PHONE.h / 2) * s)), ease(span(t, 0.3, 0.7)));
     // 끝부분: 배경이 흰색이 된 뒤, 휴대폰이 오른쪽(세로 화면은 아래)으로 비켜서고 왼쪽에 문구가 남는다
     const c = ease(span(p, 0.82, 0.92));
+    const live = !reduce && document.documentElement.classList.contains("js-pin");
+    const q = span(total(), STORY_FROM, 1);
+    const n = q <= 0 ? 0 : Math.min(STEPS.length - 1, 1 + Math.floor(q * (STEPS.length - 1)));
+    if (live) show(n);
     const mid = y + (PHONE.y + PHONE.h / 2) * s;
-    const shrink = lerp(1, narrow ? 0.72 : Math.min(1.1, (h * 0.9) / (PHONE.h * s)), c); // 비켜선 뒤에도 높이 안에
     // 좌우 대칭: 왼쪽 글은 좌상단 로고 선에서, 휴대폰은 오른쪽에서 같은 여백만큼 안쪽에
     const logoEl = document.querySelector(".logo");
-    const edge = narrow ? 0 : Math.max(28, logoEl ? logoEl.getBoundingClientRect().left - canvas.getBoundingClientRect().left : 0);
+    const edge = stacked ? 0 : Math.max(28, logoEl ? logoEl.getBoundingClientRect().left - canvas.getBoundingClientRect().left : 0);
     pin.style.setProperty("--edge", `${edge}px`);
-    const phoneEnd = PHONE.w * s * Math.min(1.1, (h * 0.9) / (PHONE.h * s));
-    const dx = narrow ? 0 : (w - edge - phoneEnd / 2 - (x + (PHONE.x + PHONE.w / 2) * s)) * c;
-    const dy = ((narrow ? h * 0.7 : h / 2) - mid) * c;
+    // 비켜선 뒤 휴대폰 크기: 높이 안, 그리고 글과 겹치지 않는 폭 안
+    let endShrink = Math.min(1.1, (h * 0.9) / (PHONE.h * s), (w - 2 * edge - panelW - 32) / (PHONE.w * s)), endY = h / 2;
+    const panel = pin.querySelector(`.panel[data-panel="${STEPS[n][0] || "reels"}"]`);
+    // 글이 자리보다 길면 겹치기 전에 글 전체를 줄인다
+    const panelTop = panel.getBoundingClientRect().top - canvas.getBoundingClientRect().top;
+    const room = stacked ? h * 0.6 - GAP - FOOT - panelTop : h - 32;
+    const fit = live ? Math.min(1, room / panel.offsetHeight) : 1;
+    panel.style.scale = fit < 1 ? fit.toFixed(3) : "";
+    if (stacked) {
+      const bottomEdge = h - Math.max(0, canvas.getBoundingClientRect().bottom - innerHeight) - FOOT;
+      const top = panelTop + panel.offsetHeight * fit + GAP;
+      const tall = Math.min(Math.max(bottomEdge - top, h * 0.4), ((w - 2 * SIDE) * PHONE.h) / PHONE.w);
+      const want = { top, h: tall };
+      if (!box || c < 1) box = want;
+      else {
+        box = { top: lerp(box.top, want.top, 0.2), h: lerp(box.h, want.h, 0.2) };
+        if (Math.abs(box.top - want.top) + Math.abs(box.h - want.h) > 0.6) request(); else box = want;
+      }
+      endShrink = box.h / (PHONE.h * s); endY = box.top + box.h / 2;
+    }
+    const shrink = lerp(1, endShrink, c);
+    const phoneEnd = PHONE.w * s * endShrink;
+    const dx = stacked ? 0 : (w - edge - phoneEnd / 2 - (x + (PHONE.x + PHONE.w / 2) * s)) * c;
+    const dy = (endY - mid) * c;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
@@ -191,15 +229,12 @@
     }
 
     rests.forEach((el) => { el.style.opacity = reduce ? 1 : 1 - span(p, 0.12, 0.3); });
-    if (reduce || !document.documentElement.classList.contains("js-pin")) return;
+    if (!live) return;
 
     // 폰 화면: 카메라가 정면에 올 때 켜지고, 그 뒤로는 휴대폰을 따라다닌다
     const b = PHONE.inset * s * shrink, z = s * shrink;
     screen.style.opacity = ease(span(p, 0.67, 0.73));
     screen.style.transform = `translate(${px + b}px, ${py + b}px) scale(${(z * (PHONE.w - 2 * PHONE.inset)) / SCREEN_W})`;
-    const q = span(total(), STORY_FROM, 1);
-    const n = q <= 0 ? 0 : Math.min(STEPS.length - 1, 1 + Math.floor(q * (STEPS.length - 1)));
-    show(n);
     keep.style.opacity = n > 0 ? 0 : 1;
   };
 
@@ -226,6 +261,7 @@
   // scroll.js가 --p를 갱신한 다음에 그린다
   addEventListener("scroll", () => requestAnimationFrame(() => { draw(); wake(); }), { passive: true });
   addEventListener("resize", request);
+  pin.addEventListener("transitionend", (e) => { if (e.target.closest(".panel")) request(); });
   document.addEventListener("visibilitychange", wake);
   document.fonts?.ready.then(request);
   wake();
