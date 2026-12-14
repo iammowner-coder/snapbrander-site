@@ -25,7 +25,7 @@
   };
 
   // 상품 상자: 앞 화면의 휴대폰에서 나와, 스크롤을 따라 구매 여정의 제자리로 내려온다(되감기 가능)
-  const slot = pl.querySelector(".float .box"), phone = document.querySelector(".film-pin .screen");
+  const slot = pl.querySelector(".float .pbox"), phone = document.querySelector(".film-pin .screen");
   let fly = null;
   if (slot && phone) {
     fly = document.createElement("div");

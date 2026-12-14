@@ -155,16 +155,16 @@
 @keyframes cm-blink{50%{opacity:0}}
 
 /* 구매 여정 상품 카드 */
-.jtop{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:24px;align-items:center}
-.float{position:relative;width:440px;height:270px}
+.jtop{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:24px;align-items:center}
+.float{position:relative;width:480px;height:280px}
 .float svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#cfe0fb;stroke-width:1.5}
-.float .box{position:absolute;left:125px;top:35px;width:190px;height:190px;border-radius:32px;background:#f7f9fc;box-shadow:0 26px 50px -30px rgba(0,27,55,.35);display:grid;place-items:center}
+.float .pbox{position:absolute;left:145px;top:35px;width:190px;height:190px;border-radius:32px;background:#f7f9fc;box-shadow:0 26px 50px -30px rgba(0,27,55,.35);display:grid;place-items:center}
 .float img{width:166px;mix-blend-mode:multiply;animation:fl 4.5s ease-in-out infinite}
 @keyframes fl{50%{transform:translateY(-7px)}}
 .float .node{position:absolute;padding:9px 13px;border-radius:14px;background:#fff;box-shadow:0 10px 24px -12px rgba(0,27,55,.35);font-size:13px;font-weight:700;white-space:nowrap}
-.float .n1{left:0;top:36px}.float .n2{right:-6px;top:112px}.float .n3{left:6px;bottom:30px}
+.float .n1{left:0;top:4px}.float .n2{right:0;top:4px}.float .n3{right:0;top:236px}
 /* 상자는 휴대폰에서 날아온 것(.fly)이 내려앉은 뒤에 보이고, 선은 상자에서 뻗은 다음 말풍선이 붙는다 */
-.pl.live .float .box{opacity:0;transform:none;transition:none}.pl.live .float .box.landed{opacity:1}
+.pl.live .float .pbox{opacity:0;transform:none;transition:none}.pl.live .float .pbox.landed{opacity:1}
 .pl.live .float path{opacity:0;transform:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s ease,opacity 0s .45s}
 .pl.live .float path.in{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .45s ease}
 .pl.live .float .node{transform:scale(.85);transition:opacity .2s,transform .2s}
