@@ -83,7 +83,9 @@
       const order = [0, 4, 1, 5, 2, 6, 3, 7];
       order.forEach((f, i) => figs[f].classList.toggle("skipped", t > 0.2 + i * 0.09 && t < 0.38 + i * 0.09));
     }
-    bar.style.transform = `scaleX(${y / total})`;
+    // 진행바는 마지막(전환) 장면 앞에서 다 차고, 전환 화면에서는 사라진다
+    bar.style.transform = `scaleX(${clamp(y / starts[scenes.length - 1])})`;
+    pl.classList.toggle("outro", n === scenes.length - 1);
     hint.style.visibility = y < 0.3 ? "" : "hidden";
   };
 

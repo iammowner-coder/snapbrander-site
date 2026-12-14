@@ -201,6 +201,14 @@
 .xp .front{top:26px}
 .xp .xb{font-size:10px}.xp .xt{margin-top:5px;font-size:12px}.xp .xd{margin-top:5px;font-size:10px}.xp .xc{padding:6px 8px;font-size:9.5px}.xp .xc b{font-size:8.5px}}
 @media(prefers-reduced-motion:reduce){.xp .xpc{animation:none}}
+
+/* 마지막 전환 장면: 파란 화면이 아래에서 번지듯 덮고, 그대로 밀려 올라가며 서비스로 넘어간다 */
+.sc[data-theme=blue]{--bg:#3182f6;--fg:#fff;--mut:#e3eeff;--acc:#fff}
+.sc[data-theme=blue] h2,.sc[data-theme=blue] .q span{color:#fff}
+.sc[data-theme=blue] .q em{color:#cfe3ff}
+.pl.live .sc[data-theme=blue]{clip-path:circle(0% at 50% 100%);transition:clip-path .7s ease,opacity .5s,visibility 0s .7s}
+.pl.live .sc[data-theme=blue].cur{clip-path:circle(150% at 50% 100%);transition:clip-path .9s cubic-bezier(.4,0,.2,1),opacity .2s}
+.pl.live .hud{transition:opacity .3s}.pl.live.outro .hud{opacity:0}
 </style>
 <style>
 .screen .cnt{position:absolute;transform:translate(-50%,-50%);font-size:10px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:1}
