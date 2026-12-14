@@ -206,28 +206,6 @@
 .pl.live .sc[data-theme=blue]{clip-path:circle(0% at 50% 100%);transition:clip-path .7s ease,opacity .5s,visibility 0s .7s}
 .pl.live .sc[data-theme=blue].cur{clip-path:circle(150% at 50% 100%);transition:clip-path .9s cubic-bezier(.4,0,.2,1),opacity .2s}
 .pl.live .hud{transition:opacity .3s}.pl.live.outro .hud{opacity:0}
-
-/* 검색량 구간: 빈자리에 떠다니는 브랜드 앱 아이콘 */
-.pl .apps,.pl.live .apps{position:absolute;inset:0;margin:0;pointer-events:none;transform:none}
-.apps .app{position:absolute;display:grid;place-items:center;border-radius:24%;background:linear-gradient(160deg,#fff 55%,#e9eef7);box-shadow:inset 0 1px 0 #fff,0 3px 0 #b9c4da,0 18px 26px -10px rgba(0,0,0,.6);animation:appf 5s ease-in-out infinite}
-.apps .app img{width:78%;max-height:56%;height:auto!important;object-fit:contain}
-@keyframes appf{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -10px;rotate:3deg}}
-.apps .app2{left:586px;top:70px;width:74px;height:74px;animation-duration:5.2s;animation-delay:-1.8s}
-.apps .app3{left:706px;top:8px;width:62px;height:62px;animation-duration:6s;animation-delay:-2.7s}
-.apps .app4{left:806px;top:88px;width:80px;height:80px;animation-duration:5.6s;animation-delay:-3.6s}
-.apps .app5{left:930px;top:18px;width:72px;height:72px;animation-duration:4.8s;animation-delay:-4.5s}
-.apps .app1{left:-84px;top:96px;width:76px;height:76px;animation-duration:5.8s;animation-delay:-0.9s}
-.apps .app6{left:-66px;top:420px;width:62px;height:62px;animation-duration:5s;animation-delay:-5.4s}
-.apps .app7{left:1028px;top:290px;width:76px;height:76px;animation-duration:6.4s;animation-delay:-6.3s}
-@media(max-width:1239px){.apps .app1,.apps .app6,.apps .app7{display:none}}
-@media(max-width:1050px){.apps .app2{display:none}}
-@media(max-width:900px){.apps .app{display:none}
-.apps .app2,.apps .app5,.apps .app1,.apps .app4{display:grid}
-.apps .app2{left:auto;right:18px;top:2px;width:50px;height:50px}
-.apps .app5{left:auto;right:70px;top:48px;width:38px;height:38px}
-.apps .app1{left:22px;top:auto;bottom:56px;width:48px;height:48px}
-.apps .app4{left:auto;right:22px;top:auto;bottom:60px;width:48px;height:48px}}
-@media(prefers-reduced-motion:reduce){.apps .app{animation:none}}
 </style>
 <style>
 .screen .cnt{position:absolute;transform:translate(-50%,-50%);font-size:10px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:1}
