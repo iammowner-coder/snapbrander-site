@@ -181,6 +181,26 @@
 .cta-row{margin:22px 0 0;text-align:center}
 .cta-row a{display:inline-block;padding:16px 30px;border-radius:16px;background:#3182f6;color:#fff;font-size:17px;font-weight:800;text-decoration:none;box-shadow:0 16px 34px -16px rgba(49,130,246,.9)}
 .pl.live .cta-row:not(.in) a{pointer-events:none}
+
+/* 후기 구간: 기울어진 3D 커뮤니티 글 카드 */
+.sc-in{position:relative}
+.xp{position:absolute;right:26px;top:-6px;width:376px;height:234px;perspective:1000px;pointer-events:none;text-align:left}
+.xp .xpc{position:absolute;box-sizing:border-box;width:202px;height:202px;padding:16px 14px;border-radius:26px;background:#fff;color:#191f28;box-shadow:1px 1px 0 #d7dce5,3px 3px 0 #c9cfda,5px 5px 0 #b9c0cd,7px 8px 0 #a7afbd,0 34px 50px -16px rgba(0,0,0,.75);transform:var(--t);animation:xpf 6s ease-in-out infinite;display:flex;flex-direction:column}
+.xp .back{right:0;top:0;--t:rotateY(-22deg) rotateX(10deg) rotate(6deg)}
+.xp .front{left:0;top:34px;--t:rotateY(-16deg) rotateX(9deg) rotate(-5deg);animation-delay:-3s}
+.xp p{margin:0;line-height:1.45}
+.xp .xb{font-size:11px;font-weight:700;color:#3182f6}
+.xp .xt{margin-top:8px;font-size:14px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.xp .xd{margin-top:7px;font-size:12px;color:#4e5968;white-space:nowrap}
+.xp .xc{margin-top:auto;padding:9px 10px;border-radius:12px;background:#f2f4f6;font-size:11.5px;color:#333d4b;white-space:nowrap}
+.xp .xc b{display:block;font-size:10px;color:#8b95a1}
+@media(min-width:901px){.xp .back{padding-left:34px}}
+@keyframes xpf{0%,100%{transform:var(--t) translateY(0)}50%{transform:var(--t) translateY(-9px)}}
+@media(max-width:900px){.xp{position:relative;right:auto;top:auto;width:330px;height:196px;max-width:100%;margin:0 auto 18px}
+.xp .xpc{width:168px;height:168px;padding:12px 11px;border-radius:20px}
+.xp .front{top:26px}
+.xp .xb{font-size:10px}.xp .xt{margin-top:5px;font-size:12px}.xp .xd{margin-top:5px;font-size:10px}.xp .xc{padding:6px 8px;font-size:9.5px}.xp .xc b{font-size:8.5px}}
+@media(prefers-reduced-motion:reduce){.xp .xpc{animation:none}}
 </style>
 <style>
 .screen .cnt{position:absolute;transform:translate(-50%,-50%);font-size:10px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:1}
