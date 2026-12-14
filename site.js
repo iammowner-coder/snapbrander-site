@@ -15,8 +15,7 @@
     ["home", "투비브랜더", ""],
     ["snapbrander", "스냅브랜더", "snapbrander/"],
     ["marketing", "마케팅", "marketing/"],
-    ["work", "작업", "work/", "needs-asset"],
-    ["contact", "Contact", "contact/"],
+    ["work", "성과", "work/"],
   ];
   // 투비브랜더 쪽에는 스냅브랜더를 담지 않는다(독립 페이지)
   const links = MENU.filter(([key]) => isSnap || key !== "snapbrander").map(([key, name, path, cls = ""]) =>

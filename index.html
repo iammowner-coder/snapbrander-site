@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+  
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>tobebrander · 바이럴 마케팅 에이전시</title>
@@ -17,13 +18,193 @@
   <link rel="stylesheet" href="story.css?v=20261214p" />
   <link rel="stylesheet" href="needs.css?v=1" />
   <link rel="stylesheet" href="flow.css?v=12" />
+<style>.film-pin:not(.tb-svc) .panel[data-panel="ask"]{transition:opacity .35s,visibility .35s;transition-delay:0s}
+.js-pin .film-pin:not(.tb-svc) .panel[data-panel="ask"],.js-pin .film-pin:not(.tb-svc) .panel[data-panel="ask"].on{transform:translateY(-50%)}
+.js-pin .film-pin:not(.tb-svc).stack .panel[data-panel="ask"],.js-pin .film-pin:not(.tb-svc).stack .panel[data-panel="ask"].on{transform:none}
+.film-pin .panel[data-panel="ask"] h2{font-size:clamp(30px,3.9vw,54px);line-height:1.36}
+.film-pin:is(.stack,.compact) .panel[data-panel="ask"] h2{font-size:27px}
+.js-pin .mo-slot{visibility:hidden}
+.panel[data-panel="ask"] .w{display:inline-block}
+.tb-svc .screen{box-shadow:0 0 0 10px #111113,0 30px 70px 6px rgba(20,20,30,.18)}
+.js-pin .film-pin.tb-svc .pin-stage{display:block;padding:0;width:100%;background:#fff}
+.film-pin.tb-svc{width:100%}
+.pl{word-break:keep-all;color:#191f28}
+.sc{--bg:#fff;--fg:#191f28;--mut:#4e5968;--card:#f2f4f6;--acc:#3182f6;background:var(--bg);color:var(--fg);box-sizing:border-box}
+.sc[data-theme=dark]{--bg:#101216;--fg:#fff;--mut:#b0b8c1;--card:#1c1f26;--acc:#6ea8ff}
+.sc[data-theme=navy]{--bg:#0b1b3f;--fg:#fff;--mut:#b7c6e8;--card:#14295a;--acc:#6ea8ff}
+.sc[data-theme=tint]{--bg:#f3f7ff;--card:#fff}
+.sc-in{width:100%;max-width:1020px;margin:0 auto;padding:60px 22px;box-sizing:border-box}
+.pl h2{margin:0 0 18px;font-size:clamp(27px,3.9vw,46px);line-height:1.32;letter-spacing:-.03em;color:var(--fg)}
+.pl .k{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--acc)}
+.pl .p{margin:0 0 12px;font-size:clamp(15px,1.5vw,17px);line-height:1.75;color:var(--mut)}
+.pl .faint{margin:-6px 0 16px;font-size:12.5px;color:var(--mut);opacity:0}
+.pl .src{margin:14px 0 0;font-size:11.5px;line-height:1.6;color:var(--mut)}
+.pl .end{margin:26px 0 0;text-align:center;font-size:clamp(16px,2vw,21px);font-weight:700}
+.pl em{font-style:normal;color:var(--acc)}.pl em.sky{color:#62c6ff}
+.pl .mid .sc-in,.pl .sc.mid .sc-in{text-align:center}
+.pl .q{font-size:clamp(28px,4.6vw,56px);margin:0}.pl .q span{display:block}
+
+.jr{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.jr li{padding:16px 6px;border-radius:18px;background:var(--card);text-align:center}
+.jr i{display:block;width:24px;height:24px;margin:0 auto 8px;border-radius:50%;background:var(--acc);color:#fff;font-style:normal;font-size:12px;font-weight:800;line-height:24px}
+.jr b{display:block;font-size:15px;margin-bottom:8px}
+.jr span{display:block;font-size:13px;line-height:1.55;color:var(--mut)}
+
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
+.ads{height:min(62vh,520px);display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.ads .col{display:flex;flex-direction:column;gap:10px;will-change:transform}
+.ads figure{position:relative;margin:0;border-radius:12px;overflow:hidden;aspect-ratio:16/9;flex:none;transition:opacity .4s,filter .4s}
+.ads img{display:block;width:100%;height:100%;object-fit:cover}
+.ads b{position:absolute;left:7px;top:7px;padding:2px 6px;border-radius:5px;background:#ffd84d;color:#222;font-size:10px}
+.ads em{position:absolute;right:7px;bottom:7px;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.72);color:#fff;font-size:10.5px;font-weight:700;transition:.3s}
+.ads figure.skipped{opacity:.3;filter:grayscale(1)}.ads figure.skipped em{background:#fff;color:#111}
+.bars{margin-top:18px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:76px minmax(0,1fr) 62px;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.bar s{height:12px;border-radius:99px;background:var(--card);overflow:hidden;text-decoration:none}
+.bar u{display:block;height:100%;width:0;border-radius:99px;background:var(--acc);text-decoration:none;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.bars.in u{width:var(--v)}
+.bar b{font-size:18px;color:var(--fg);text-align:right;font-variant-numeric:tabular-nums}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.stat{padding:22px 20px;border-radius:22px;background:var(--card)}
+.stat b{display:block;font-size:clamp(36px,4.6vw,56px);letter-spacing:-.04em;color:var(--acc);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin:6px 0 10px;font-size:14px;font-weight:600;line-height:1.55}
+.stat small{font-size:11.5px;color:var(--mut)}
+
+.lay{margin-top:26px;display:flex;flex-direction:column-reverse;align-items:center;gap:8px}
+.lay>div{box-sizing:border-box;width:100%;padding:17px 22px;border-radius:18px;background:var(--card);box-shadow:0 14px 34px -22px rgba(0,27,55,.4);display:grid;grid-template-columns:70px 100px minmax(0,1fr);align-items:center;gap:12px}
+.lay>.l1{width:88%;background:var(--acc);color:#fff}
+.lay>.l2{width:74%;background:transparent;box-shadow:none;border:2px dashed #9dbfee}
+.lay i{font-style:normal;font-size:12px;font-weight:800;opacity:.7}.lay b{font-size:17px}.lay span{font-size:13.5px;line-height:1.55;opacity:.85}
+
+.cmp{margin-top:20px;padding:22px;border-radius:24px;background:var(--card);text-align:center}
+.cmp .tag{display:inline-block;padding:4px 10px;border-radius:99px;background:#ffd84d;color:#3d2f00;font-size:11.5px;font-weight:800}
+.cmp h3{margin:10px 0 4px;font-size:15px;color:var(--fg)}
+.cmp .up{display:block;font-size:clamp(40px,6vw,64px);letter-spacing:-.04em;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1.2}
+.cmp-row{display:flex;justify-content:center;gap:46px;height:min(22vh,190px);margin-top:8px}
+.cmp .c{width:110px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12.5px;color:var(--mut)}
+.cmp .c i{display:block;height:0;border-radius:14px 14px 4px 4px;background:#3a5085;transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
+.cmp .c.hi i{background:#4d96ff;transition-delay:.45s}
+.cmp.in .c i{height:calc((100% - 26px)*var(--h))}
+.cmp .c span{margin-top:8px}
+
+.fw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:center;margin-top:18px}
+.wheel{position:relative;width:min(100%,300px,34vh);aspect-ratio:1;margin:0 auto}
+.wheel>em{position:absolute;inset:13%;border-radius:50%;background:conic-gradient(#e8f3ff,#3182f6,#e8f3ff);-webkit-mask:radial-gradient(closest-side,transparent 80%,#000 81%);mask:radial-gradient(closest-side,transparent 80%,#000 81%);transform:rotate(calc(var(--t,0)*900deg))}
+.wheel .w{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;padding:9px 13px;border-radius:99px;background:#fff;box-shadow:0 10px 26px -10px rgba(0,27,55,.35);font-weight:800;font-size:13.5px;white-space:nowrap}
+.grow{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.grow li{padding:13px 18px;border-radius:16px;background:var(--card);border-left:5px solid var(--acc)}
+.grow b{display:block;font-size:12.5px;color:var(--acc);margin-bottom:3px}.grow span{font-size:14.5px;font-weight:700;line-height:1.5}
+.hud{display:none}
+
+/* 재생 모드 */
+.pl.live .pl-stage{position:sticky;top:var(--nav,62px);height:calc(100vh - var(--nav,62px));height:calc(100svh - var(--nav,62px));overflow:hidden;background:#fff}
+.pl.live .sc{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.pl.live .sc.cur{opacity:1;visibility:visible;transition:opacity .5s;z-index:1}
+.pl.live .sc-in{padding:12px 22px 52px;transform:scale(var(--fit,1))}
+.pl.live .s{opacity:0;transform:translateY(20px);transition:opacity .55s,transform .55s cubic-bezier(.2,.7,.2,1)}
+.pl.live .s.in{opacity:1;transform:none}
+.pl.live .faint.in{opacity:.55}
+.pl.live .lay>.s{transform:translateY(-46px)}.pl.live .lay>.s.in{transform:none}
+.pl.live .wheel .w{transform:scale(.6)}.pl.live .wheel .w.in{transform:none}
+.pl.live .hud{display:flex;position:absolute;z-index:2;left:0;right:0;bottom:14px;justify-content:center;align-items:center;gap:12px;font-size:12px;font-weight:700;color:#8b95a1;pointer-events:none}
+.hud .track{width:min(240px,34vw);height:3px;border-radius:9px;background:rgba(139,149,161,.28);overflow:hidden}
+.hud i{display:block;height:100%;width:100%;background:#3182f6;transform-origin:0 0;transform:scaleX(0)}
+
+@media(max-width:759px){
+.pl .sc-in{padding-left:20px;padding-right:20px}
+.pl h2{font-size:clamp(24px,7vw,30px);margin-bottom:12px}
+.pl .q{font-size:clamp(25px,7.4vw,34px)}
+.pl .p{font-size:14px;line-height:1.65;margin-bottom:9px}
+.pl .p br{display:none}
+.pl .src{font-size:10.5px;margin-top:10px}
+.jr{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.jr li{padding:10px 4px}.jr i{display:none}.jr b{margin-bottom:3px;font-size:12.5px;color:var(--acc)}.jr span{font-size:13.5px;color:var(--fg);font-weight:700}
+.pl .end{margin-top:14px;font-size:15px}
+.two,.fw{grid-template-columns:1fr;gap:12px}
+.ads{display:block;height:auto;-webkit-mask:none;mask:none;margin-top:4px}
+.ads .col{flex-direction:row;gap:8px;margin-bottom:8px}
+.ads figure{width:42%}
+.bars{margin-top:8px}
+.stats{grid-template-columns:1fr;gap:8px;margin-top:14px}
+.stat{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:10px;padding:12px 16px;align-items:center}
+.stat b{grid-row:span 2;font-size:31px}.stat span{margin:0;font-size:13px}
+.lay>div,.lay>.l1,.lay>.l2{width:100%;grid-template-columns:auto 1fr;padding:12px 16px;gap:4px 10px}
+.lay span{grid-column:1/-1;font-size:12.5px}
+.wheel{width:min(58vw,28vh)}.wheel .w{padding:7px 10px;font-size:12px}
+.grow li{padding:9px 14px}.grow span{font-size:13px}
+.cmp{padding:16px;margin-top:12px}
+.hud .hint{display:none}
+}
+
+/* 커뮤니티 화면 댓글 타이핑(질문 장면) */
+.screen .cm{position:absolute;left:0;right:0;top:417px;bottom:0;background:#fff;display:flex;flex-direction:column;text-align:left;font-size:10.5px;color:#191f28}
+.screen .cm-list{flex:1;overflow:hidden}
+.screen .cm-list>div{padding:8px 12px;border-bottom:1px solid #eef0f2;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
+.screen .cm-list .c2{padding-left:28px;background:#fafbfc}
+.screen .cm-list b{display:block;font-size:10px}.screen .cm-list .c2 b{color:#00a495}
+.screen .cm-list p{margin:3px 0 0;line-height:1.4}
+.screen .cm.posted .c1,.screen .cm.replied .c2{opacity:1;transform:none}
+.screen .cm-bar{display:flex;align-items:center;gap:7px;padding:8px 10px 14px;border-top:1px solid #e5e8eb}
+.screen .cm-in{flex:1;display:flex;align-items:center;height:30px;padding:0 11px;border-radius:99px;background:#f2f4f6;font-size:11.5px;white-space:nowrap}
+.screen .cm-in i{width:1.5px;height:14px;margin-left:1px;background:#3182f6;animation:cm-blink 1s steps(1) infinite}
+.screen .cm-in em{margin-left:5px;font-style:normal;color:#8b95a1}
+.screen .cm.typing .cm-in{background:#fff;box-shadow:inset 0 0 0 1.5px #3182f6}
+.screen .cm.typing .cm-in em,.screen .cm.posted .cm-in i{display:none}
+.screen .cm strong{font-size:11.5px;color:#b0b8c1}.screen .cm.typing strong{color:#3182f6}
+@keyframes cm-blink{50%{opacity:0}}
+
+/* 구매 여정 상품 카드 */
+.jtop{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:24px;align-items:center}
+.float{position:relative;width:440px;height:270px}
+.float svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#cfe0fb;stroke-width:1.5}
+.float .box{position:absolute;left:125px;top:35px;width:190px;height:190px;border-radius:32px;background:#f7f9fc;box-shadow:0 26px 50px -30px rgba(0,27,55,.35);display:grid;place-items:center}
+.float img{width:92%;mix-blend-mode:multiply;animation:fl 4.5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-7px)}}
+.float .node{position:absolute;padding:9px 13px;border-radius:14px;background:#fff;box-shadow:0 10px 24px -12px rgba(0,27,55,.35);font-size:13px;font-weight:700;white-space:nowrap}
+.float .n1{left:0;top:36px}.float .n2{right:-6px;top:112px}.float .n3{left:6px;bottom:30px}
+/* 상자는 휴대폰에서 날아온 것(.fly)이 내려앉은 뒤에 보이고, 선은 상자에서 뻗은 다음 말풍선이 붙는다 */
+.pl.live .float .box{opacity:0;transform:none;transition:none}.pl.live .float .box.landed{opacity:1}
+.pl.live .float path{opacity:0;transform:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s ease,opacity 0s .45s}
+.pl.live .float path.in{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .45s ease}
+.pl.live .float .node{transform:scale(.85);transition:opacity .2s,transform .2s}
+.pl.live .float .node.in{transform:none;transition:opacity .3s .4s,transform .4s .4s cubic-bezier(.2,1.4,.4,1)}
+.fly{position:fixed;left:0;top:0;z-index:5;width:190px;height:190px;border-radius:32px;background:#f7f9fc;box-shadow:0 26px 50px -30px rgba(0,27,55,.35);display:grid;place-items:center;transform-origin:0 0;pointer-events:none;visibility:hidden}
+.fly img{width:92%;mix-blend-mode:multiply}
+.cmp h3{margin:0 0 4px}
+.cmp .lbl{margin:0;font-size:12.5px;color:var(--mut)}
+.cmp .c{width:130px}
+@media(max-width:900px){.jtop{display:block}.float{display:none}}
+</style>
+<style>
+.screen .cnt{position:absolute;transform:translate(-50%,-50%);font-size:10px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:1}
+.screen .cnt.w{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.screen .cnt.k{color:#111;font-size:10.5px}
+.screen .cnt.g{color:#8b95a1;font-size:9.5px}.screen .cnt.s{font-size:8.6px}
+.screen .heart{position:absolute;width:21px;height:21px;transform:translate(-50%,-50%) scale(.4);fill:#ff3040;opacity:0;transition:.35s cubic-bezier(.2,1.6,.4,1);z-index:1}
+.screen .liked .heart{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.big{display:flex;align-items:center;justify-content:center;gap:14px;margin:30px 0 0;text-align:left}.big strong{font-size:clamp(52px,8vw,84px);line-height:1;letter-spacing:-.04em;color:#3182f6}.big span{font-size:19px;font-weight:800;color:#191f28;line-height:1.4}.big small{display:block;font-size:13px;font-weight:500;color:#6b7684}
+.logos{overflow:hidden;margin:34px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.logos .track{display:flex;width:max-content;animation:logos var(--dur,33s) linear infinite}.logos:hover .track{animation-play-state:paused}
+.logos ul,.brandz .logos ul{list-style:none;display:flex;flex-wrap:nowrap;align-items:center;gap:14px;margin:0;padding:0 14px 0 0;max-width:none}
+.logos li,.brandz .logos li{display:flex;align-items:center;justify-content:center;min-width:168px;height:84px;padding:0 24px;box-sizing:border-box;border-radius:18px;background:#fff;border:1px solid #eef0f3;box-shadow:none;font-weight:800;font-size:16px;color:#4e5968;white-space:nowrap}
+.logos img{width:auto;max-width:150px;object-fit:contain;display:block}
+@keyframes logos{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.logos .track{animation:none;width:auto}.logos ul,.brandz .logos ul{flex-wrap:wrap;justify-content:center}.logos ul[aria-hidden]{display:none}}
+.brandz{background:#f7f9fc;padding:96px 22px;text-align:center;word-break:keep-all}
+.brandz h2{margin:0 0 14px;font-size:clamp(26px,3.6vw,42px);line-height:1.35;letter-spacing:-.03em;color:#191f28}
+.brandz p{margin:0;color:#4e5968;font-size:16px;line-height:1.75}
+.brandz ul{list-style:none;margin:34px auto;padding:0;max-width:860px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.brandz li{padding:13px 20px;border-radius:14px;background:#fff;font-weight:800;font-size:15px;color:#4e5968;box-shadow:0 8px 22px -16px rgba(0,27,55,.35)}
+.brandz a{display:inline-block;padding:14px 24px;border-radius:14px;background:#3182f6;color:#fff;font-weight:700;text-decoration:none}
+</style>
 </head>
 <body data-page="home">
 
   <header id="site-header" class="nav"></header>
 
   <main id="top">
-    <section class="pin film-pin" style="--len:16" data-pin data-dot="투비브랜더">
+    <section class="pin film-pin" style="--len:9" data-pin data-dot="투비브랜더">
       <div class="pin-stage">
         <canvas role="img" aria-label="밝은 카페에서 휴대폰을 보는 사람. 카메라가 어깨 뒤로 돌아 휴대폰 화면으로 들어갑니다."></canvas>
         <video src="assets/hero/loop.mp4?v=20261213p" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
@@ -33,99 +214,327 @@
         </div>
         <div class="screen" aria-hidden="true">
           <div class="ph-bar"><span>9:41</span><em></em></div>
-          <div class="view mock" data-view="find"><div class="m-top"><span>9:41</span><i></i></div><h5>크리에이터 탐색 중</h5><dl class="m-cond"><div><dt>광고 상품</dt><dd>온식탁 밀키트 2인분</dd></div><div><dt>찾는 분위기</dt><dd>일상 · 자취 요리</dd></div></dl><ul class="m-list long"><li><img class="av" src="assets/viral/p_kitchen.jpg?v=12" alt=""><div><b>yuna.table</b><small>자취 저녁 기록</small></div><em class="ok">잘 맞음</em></li><li><img class="av" src="assets/viral/p_desk.jpg?v=12" alt=""><div><b>jun.desk</b><small>살림 · 정리</small></div><em class="hold">검토 필요</em></li><li><i style="background:#c58b6e">h</i><div><b>haru.kitchen</b><small>간단 요리 · 도시락</small></div><em class="ok">잘 맞음</em></li><li><img class="av" src="assets/viral/p_mirror.jpg?v=12" alt=""><div><b>minu.daily</b><small>데일리룩</small></div><em class="no">맞지 않음</em></li><li><i style="background:#7a8aa8">s</i><div><b>sora.home</b><small>원룸 살림</small></div><em class="hold">검토 필요</em></li><li><i style="background:#8a9a7b">e</i><div><b>eat.woo</b><small>야식 · 편의점</small></div><em class="ok">잘 맞음</em></li><li><i style="background:#a98aa8">d</i><div><b>dami.log</b><small>일상 브이로그</small></div><em class="hold">검토 필요</em></li><li><i style="background:#b0a07a">c</i><div><b>chan.fit</b><small>운동 · 식단</small></div><em class="hold">검토 필요</em></li></ul></div>
-          <div class="view mock" data-view="dm"><div class="m-top"><span>9:41</span><i></i></div><h5>yuna.table</h5><p class="m-sub">협업 제안</p><div class="m-chat"><p class="me">안녕하세요, 온식탁 밀키트 소개를 부탁드리고 싶어요. 가이드를 먼저 보내드릴 테니 확인하고 말씀해 주세요.</p><p>좋아요! 촬영은 다음 주부터 바로 가능해요.</p><p class="me">그럼 화요일 촬영, 금요일 게시로 요청드립니다.</p><p>네, 확인했어요 :)</p></div><div class="m-card"><b>일정</b><span>가이드 전달 · 월</span><span>촬영 · 화</span><span>게시 · 금</span></div></div>
-          <div class="view mock" data-view="recruit"><div class="m-top"><span>9:41</span><i></i></div><h5>체험단 모집</h5><p class="m-sub">모아뷰티 수분 세럼</p><img class="m-hero" src="assets/viral/p_serum.jpg?v=17" alt=""><ul class="m-info"><li><span>제공</span>세럼 30ml 본품</li><li><span>요청</span>2주 사용 후 사진 3장과 후기</li><li><span>인원</span>10명</li><li><span>신청</span>2027년 1월 4일 ~ 10일</li><li><span>게시</span>2027년 1월 25일 ~ 31일</li></ul><p class="m-btn">신청하기</p></div>
-          <div class="view" data-view="feed"><div class="feed"><article class="post now"><img class="full" src="assets/viral/s_mattress.webp?v=12" alt=""></article><article class="post"><img class="full" src="assets/viral/s_mirror.webp?v=12" alt=""></article><article class="post"><img class="full" src="assets/viral/s_kitchen.webp?v=12" alt=""></article></div></div>
-          <div class="view" data-view="site"><img class="full" src="assets/viral/blog.webp?v=15" alt=""></div>
-          <div class="view" data-view="buy"><img class="full" src="assets/viral/cafe.webp?v=19" alt=""></div>
-          <div class="view" data-view="blog2"><img class="full" src="assets/viral/blog2.webp?v=13" alt=""></div>
-          <div class="view" data-view="thread2"><img class="full" src="assets/viral/thread2.webp?v=18" alt=""></div>
-          <div class="view" data-view="x2"><img class="full" src="assets/viral/x2.webp?v=18" alt=""></div>
-          <div class="view" data-view="comm"><img class="full" src="assets/viral/comm.webp?v=18" alt=""></div>
-          <div class="view" data-view="later"><img class="full" src="assets/viral/thread.webp?v=18" alt=""></div>
+          <div class="view mock" data-view="find"><div class="m-top"><span>9:41</span><i></i></div><h5>크리에이터 탐색 중</h5><dl class="m-cond"><div><dt>광고 상품</dt><dd>B밀키트 2인분</dd></div><div><dt>찾는 분위기</dt><dd>일상 · 자취 요리</dd></div></dl><ul class="m-list long"><li><img class="av" src="assets/viral/p_kitchen.jpg?v=12" alt=""><div><b>yuna.table</b><small>자취 저녁 기록</small></div><em class="ok">잘 맞음</em></li><li><img class="av" src="assets/viral/p_desk.jpg?v=12" alt=""><div><b>jun.desk</b><small>살림 · 정리</small></div><em class="hold">검토 필요</em></li><li><i style="background:#c58b6e">h</i><div><b>haru.kitchen</b><small>간단 요리 · 도시락</small></div><em class="ok">잘 맞음</em></li><li><img class="av" src="assets/viral/p_mirror.jpg?v=12" alt=""><div><b>minu.daily</b><small>데일리룩</small></div><em class="no">맞지 않음</em></li><li><i style="background:#7a8aa8">s</i><div><b>sora.home</b><small>원룸 살림</small></div><em class="hold">검토 필요</em></li><li><i style="background:#8a9a7b">e</i><div><b>eat.woo</b><small>야식 · 편의점</small></div><em class="ok">잘 맞음</em></li><li><i style="background:#a98aa8">d</i><div><b>dami.log</b><small>일상 브이로그</small></div><em class="hold">검토 필요</em></li><li><i style="background:#b0a07a">c</i><div><b>chan.fit</b><small>운동 · 식단</small></div><em class="hold">검토 필요</em></li></ul></div>
+          <div class="view mock" data-view="dm"><div class="m-top"><span>9:41</span><i></i></div><h5>yuna.table</h5><p class="m-sub">협업 제안</p><div class="m-chat"><p class="me">안녕하세요, B밀키트 소개를 부탁드리고 싶어요. 가이드를 먼저 보내드릴 테니 확인하고 말씀해 주세요.</p><p>좋아요! 촬영은 다음 주부터 바로 가능해요.</p><p class="me">그럼 화요일 촬영, 금요일 게시로 요청드립니다.</p><p>네, 확인했어요 :)</p></div><div class="m-card"><b>일정</b><span>가이드 전달 · 월</span><span>촬영 · 화</span><span>게시 · 금</span></div></div>
+          <div class="view mock" data-view="recruit"><div class="m-top"><span>9:41</span><i></i></div><h5>체험단 모집</h5><p class="m-sub">B뷰티 수분 세럼</p><img class="m-hero" src="assets/viral/p_serum.jpg?v=17" alt=""><ul class="m-info"><li><span>제공</span>세럼 30ml 본품</li><li><span>요청</span>2주 사용 후 사진 3장과 후기</li><li><span>인원</span>10명</li><li><span>신청</span>2027년 1월 4일 ~ 10일</li><li><span>게시</span>2027년 1월 25일 ~ 31일</li></ul><p class="m-btn">신청하기</p></div>
+          <div class="view" data-view="feed"><div class="feed"><article class="post now"><img class="full" src="assets/main/s_mattress_c.webp" alt=""><span class="cnt w" style="left:91.67%;top:50.97%" data-a="298" data-b="1284" data-q0="0.02" data-q1="0.14" data-pre="" data-heart="1">298</span><span class="cnt w" style="left:91.67%;top:58.88%" data-a="52" data-b="187" data-q0="0.02" data-q1="0.14" data-pre="">52</span><span class="cnt w" style="left:91.67%;top:66.79%" data-a="14" data-b="96" data-q0="0.02" data-q1="0.14" data-pre="">14</span><span class="cnt w" style="left:91.67%;top:74.64%" data-a="47" data-b="312" data-q0="0.02" data-q1="0.14" data-pre="">47</span><span class="cnt w" style="left:91.67%;top:82.55%" data-a="160" data-b="643" data-q0="0.02" data-q1="0.14" data-pre="">160</span><svg class="heart" viewBox="0 0 24 24" style="left:91.67%;top:47.83%"><path d="M12 21C5 15.5 2 12 2 8.2 2 5.3 4.3 3 7.2 3c1.9 0 3.7 1 4.8 2.7C13.1 4 14.900 3 16.800 3 19.700 3 22 5.300 22 8.200 22 12 19 15.500 12 21z"/></svg></article><article class="post"><img class="full" src="assets/main/s_mirror_c.webp" alt=""><span class="cnt w" style="left:91.67%;top:50.97%" data-a="412" data-b="2031" data-q0="0.16" data-q1="0.27" data-pre="" data-heart="1">412</span><span class="cnt w" style="left:91.67%;top:58.88%" data-a="37" data-b="164" data-q0="0.16" data-q1="0.27" data-pre="">37</span><span class="cnt w" style="left:91.67%;top:66.79%" data-a="19" data-b="88" data-q0="0.16" data-q1="0.27" data-pre="">19</span><span class="cnt w" style="left:91.67%;top:74.64%" data-a="54" data-b="276" data-q0="0.16" data-q1="0.27" data-pre="">54</span><span class="cnt w" style="left:91.67%;top:82.55%" data-a="126" data-b="590" data-q0="0.16" data-q1="0.27" data-pre="">126</span><svg class="heart" viewBox="0 0 24 24" style="left:91.67%;top:47.83%"><path d="M12 21C5 15.5 2 12 2 8.2 2 5.3 4.3 3 7.2 3c1.9 0 3.7 1 4.8 2.7C13.1 4 14.900 3 16.800 3 19.700 3 22 5.300 22 8.200 22 12 19 15.500 12 21z"/></svg></article><article class="post"><img class="full" src="assets/viral/s_kitchen.webp?v=30" alt=""></article></div></div>
+          <div class="view" data-view="site"><img class="full" src="assets/viral/blog.webp?v=30" alt=""></div>
+          <div class="view" data-view="buy"><img class="full" src="assets/viral/cafe.webp?v=30" alt=""></div>
+          <div class="view" data-view="blog2"><img class="full" src="assets/main/blog2_c.webp" alt=""><span class="cnt k" style="left:15.13%;top:90.16%" data-a="31" data-b="214" data-q0="0.86" data-q1="0.98" data-pre="">31</span><span class="cnt k" style="left:29.36%;top:90.16%" data-a="8" data-b="46" data-q0="0.86" data-q1="0.98" data-pre="">8</span><span class="cnt k" style="left:42.95%;top:90.16%" data-a="3" data-b="29" data-q0="0.86" data-q1="0.98" data-pre="">3</span></div>
+          <div class="view" data-view="thread2"><img class="full" src="assets/main/thread2_c.webp" alt=""><span class="cnt g" style="left:24.36%;top:9.66%" data-a="3918" data-b="12480" data-q0="0.72" data-q1="0.84" data-pre="조회 ">조회 3,918</span><span class="cnt k" style="left:13.59%;top:68.00%" data-a="126" data-b="864" data-q0="0.72" data-q1="0.84" data-pre="">126</span><span class="cnt k" style="left:29.62%;top:68.00%" data-a="3" data-b="41" data-q0="0.72" data-q1="0.84" data-pre="">3</span><span class="cnt k" style="left:43.85%;top:68.00%" data-a="7" data-b="58" data-q0="0.72" data-q1="0.84" data-pre="">7</span><span class="cnt k" style="left:58.46%;top:68.00%" data-a="11" data-b="97" data-q0="0.72" data-q1="0.84" data-pre="">11</span></div>
+          <div class="view" data-view="x2"><img class="full" src="assets/viral/x2.webp?v=30" alt=""></div>
+          <div class="view" data-view="comm"><img class="full" src="assets/main/comm_c.webp" alt=""><span class="cnt g s" style="left:42.31%;top:17.69%" data-a="3417" data-b="9862" data-q0="0.3" data-q1="0.68" data-pre="조회 ">조회 3,417</span><span class="cnt g s" style="left:55.38%;top:17.69%" data-a="58" data-b="231" data-q0="0.3" data-q1="0.68" data-pre="추천 ">추천 58</span><div class="cm"><div class="cm-list"><div class="c1"><b>익인1</b><p>이 제품 어디서 구매했어?</p></div><div class="c2"><b>글쓴이</b><p>B뷰티 수분 세럼! 공홈에서 삼</p></div></div><div class="cm-bar"><span class="cm-in"><span class="cm-text"></span><i></i><em>댓글을 입력하세요</em></span><strong>등록</strong></div></div></div>
+          <div class="view" data-view="later"><img class="full" src="assets/viral/thread.webp?v=30" alt=""></div>
         </div>
         <div class="story">
+          <section class="panel" data-panel="ask">
+            <h2><span class="w w1">고객의</span> <span class="mo-slot">모든 순간</span><br><span class="w w2">여러분의 브랜드는</span><br><em class="w w3">제대로 노출되고 있나요?</em></h2>
+            <p class="body w w4">잠재고객은 하루에도 여러 번 피드를 넘기고, 후기를 찾고, 커뮤니티에서 소통합니다.<br> <br> <b>그 많은 순간 가운데, 사장님의 브랜드는<br> 몇 번이나 이야기되고 있을까요?</b></p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="pl" id="story" aria-label="투비브랜더 이야기"><div class="pl-stage"><article class="sc " data-theme="white" data-ch="구매 여정" data-len="2.6"><div class="sc-in"><div class="jtop"><div><p class="s k" data-at="0">고객의 구매 여정</p><h2 class="s " data-at="0">고객은 한 번에<br>구매하지 않습니다</h2><p class="s p" data-at="0.07">처음 인지하고, 궁금해하고, 탐색하고, 확신한 뒤에야 지갑을 엽니다.<br> 그리고 상품이 마음에 들면 다른 사람에게 추천하기 시작합니다.</p></div><div class="float" aria-hidden="true"><svg viewBox="0 0 440 270"><path class="s" data-at="0.2" pathLength="1" d="M220 130L70 55"/><path class="s" data-at="0.42" pathLength="1" d="M220 130L370 130"/><path class="s" data-at="0.64" pathLength="1" d="M220 130L85 225"/></svg><div class="s box" data-at="0"><img src="assets/main/mattress3d.webp" alt=""></div><span class="s node n1" data-at="0.2">매트리스 뭐 써요?</span><span class="s node n2" data-at="0.42">2주 써 봤는데 편해요</span><span class="s node n3" data-at="0.64">저도 이걸로 샀어요</span></div></div><ol class="jr"><li class="s " data-at="0.16"><i>1</i><b>인지</b><span>이런 게<br>있었구나</span></li><li class="s " data-at="0.27"><i>2</i><b>관심</b><span>괜찮아<br>보이는데?</span></li><li class="s " data-at="0.38"><i>3</i><b>탐색</b><span>다른 사람들은<br>뭐라고 하지?</span></li><li class="s " data-at="0.49"><i>4</i><b>확신</b><span>후기가<br>좋은 편이네</span></li><li class="s " data-at="0.6"><i>5</i><b>구매</b><span>이걸로<br>구매하자</span></li><li class="s " data-at="0.71"><i>6</i><b>추천</b><span>후회 없는<br>구매였어</span></li></ol><p class="s end" data-at="0.84">이런 모든 순간마다 고객이 생각하는 것은 조금씩 다릅니다.</p></div></article><article class="sc mid" data-theme="white" data-ch="구매 여정" data-len="0.8"><div class="sc-in"><h2 class="q"><span class="s " data-at="0.0">그렇다면 광고만으로</span><span class="s " data-at="0.22">구매 여정을 <em>완성할 수 있을까요?</em></span></h2></div></article><article class="sc " data-theme="dark" data-ch="광고" data-len="2.6"><div class="sc-in"><div class="two"><div><h2 class="s " data-at="0">광고는 여전히 필요합니다<br>다만, 좋은 인식을 주기는<br>더욱 어려워졌습니다</h2><p class="s p" data-at="0.14">매체광고는 여전히 좋은 마케팅 수단입니다.</p><p class="s p" data-at="0.2">투비브랜더도 매체 광고 서비스를 제공합니다.</p><p class="s p" data-at="0.34">하지만 고객의 기억에 좋게 남는 광고는 많지 않습니다.<br> 긍정적으로 기억나는 광고가 없다는 답이 이렇게 많았습니다.</p><div class="s bars" data-at="0.42"><div class="bar"><span>유튜브</span><s><u style="--v:72.3%"></u></s><b data-to="72.3" data-suf="%" data-from=".42" data-end=".72">0%</b></div><div class="bar"><span>인스타그램</span><s><u style="--v:68.3%"></u></s><b data-to="68.3" data-suf="%" data-from=".42" data-end=".72">0%</b></div></div><p class="s src" data-at="0.42">출처: 오픈서베이 소셜미디어 트렌드 리포트 2026 · 국내 15~59세</p></div><div class="ads" aria-hidden="true"><div class="col"><figure><img src="assets/main/ad1.webp" alt="" loading="lazy"><b>광고</b><em>건너뛰기 ›</em></figure><figure><img src="assets/main/ad3.webp" alt="" loading="lazy"><b>광고</b><em>건너뛰기 ›</em></figure><figure><img src="assets/main/ad5.webp" alt="" loading="lazy"><b>광고</b><em>건너뛰기 ›</em></figure><figure><img src="assets/main/ad7.webp?v=2" alt="" loading="lazy"><b>광고</b><em>건너뛰기 ›</em></figure></div><div class="col"><figure><img src="assets/main/ad2.webp" alt="" loading="lazy"><b>광고</b><em>건너뛰기 ›</em></figure><figure><img src="assets/main/ad4.webp" alt="" loading="lazy"><b>광고</b><em>건너뛰기 ›</em></figure><figure><img src="assets/main/ad6.webp" alt="" loading="lazy"><b>광고</b><em>건너뛰기 ›</em></figure><figure><img src="assets/main/ad8.webp" alt="" loading="lazy"><b>광고</b><em>건너뛰기 ›</em></figure></div></div></div></div></article><article class="sc mid" data-theme="dark" data-ch="광고" data-len="0.8"><div class="sc-in"><h2 class="q"><span class="s " data-at="0.0">그렇다면 고객은 무엇을 보고</span><span class="s " data-at="0.22"><em>구매를 결정할까요?</em></span></h2></div></article><article class="sc " data-theme="dark" data-ch="후기와 추천" data-len="2.2"><div class="sc-in"><p class="s k" data-at="0">마음이 움직이는 곳</p><h2 class="s " data-at="0">고객은 결국<br><em class="sky">경험</em>을 신뢰합니다</h2><p class="s p" data-at="0.12">광고보다는 지인의 추천을, 상세 페이지보다는 구매자의 후기를 찾습니다.<br> 그래서 검색했을 때 후기가 있는 상품과 없는 상품은, 같은 상품이어도 다르게 보입니다.</p><div class="stats"><div class="s stat" data-at="0.3"><b data-to="88" data-suf="%" data-from="0.3" data-end="0.52">0%</b><span>다른 어떤 채널보다 아는 사람의 추천을 신뢰</span><small>닐슨 2021</small></div><div class="s stat" data-at="0.46"><b data-to="270" data-suf="%" data-from="0.46" data-end="0.68">0%</b><span>후기 0개보다 5개일 때 높아진 구매 가능성</span><small>노스웨스턴대 스파이겔 연구센터 2017</small></div><div class="s stat" data-at="0.62"><b data-to="59.9" data-suf="%" data-from="0.62" data-end="0.84">0%</b><span>구독자가 적어도 도움 되는 인플루언서를 팔로우</span><small>엠브레인 2024</small></div></div><p class="s src" data-at="0.62">출처: 닐슨 2021 광고 신뢰도 조사 · 글로벌 / 노스웨스턴대 스파이겔 연구센터 2017 / 엠브레인 트렌드모니터 2024 · 국내 SNS 이용자 1,000명</p></div></article><article class="sc " data-theme="navy" data-ch="언급량" data-len="2.4"><div class="sc-in"><p class="s k" data-at="0">언급량</p><h2 class="s " data-at="0">사람들 입에 오르내리는 것,<br>늘 중요했던 일입니다</h2><p class="s p" data-at="0.1">더 많이 이야기되고 더 많이 찾아질수록, 고객이 고를 때 브랜드가 떠오를 기회도 늘어납니다.</p><div class="s cmp" data-at="0.24"><h3>패션 플랫폼 카카오스타일 · 커뮤니티 게시물 211건</h3><strong class="up" data-to="30.0" data-pre="+" data-suf="%" data-from=".34" data-end=".74">+0.0%</strong><p class="lbl">네이버 브랜드 검색량 일평균</p><div class="cmp-row"><div class="c"><i style="--h:0.769"></i><span>직전 동기간 10,776</span></div><div class="c hi"><i style="--h:1"></i><span>캠페인 기간 14,008</span></div></div></div><p class="s end" data-at="0.74">캠페인이 끝난 뒤 5일도 직전 같은 요일보다 15.7% 높았습니다.</p><p class="s src" data-at="0.74">네이버 검색량 · 2026.11.16~12.02와 10.26~11.11 비교 · 블랙프라이데이 프로모션이 함께 진행된 기간입니다.</p></div></article><div class="hud" aria-hidden="true"><span class="ch"></span><div class="track"><i></i></div><span class="hint">스크롤하면 이어집니다</span></div></div></section>
+<section class="pin film-pin tb-svc" style="--len:14" aria-label="인플루언서·커뮤니티 서비스">
+<div class="pin-stage">
+<div class="screen" aria-hidden="true">
+          <div class="ph-bar"><span>9:41</span><em></em></div>
+          <div class="view mock" data-view="find"><div class="m-top"><span>9:41</span><i></i></div><h5>크리에이터 탐색 중</h5><dl class="m-cond"><div><dt>광고 상품</dt><dd>B밀키트 2인분</dd></div><div><dt>찾는 분위기</dt><dd>일상 · 자취 요리</dd></div></dl><ul class="m-list long"><li><img class="av" src="assets/viral/p_kitchen.jpg?v=12" alt=""><div><b>yuna.table</b><small>자취 저녁 기록</small></div><em class="ok">잘 맞음</em></li><li><img class="av" src="assets/viral/p_desk.jpg?v=12" alt=""><div><b>jun.desk</b><small>살림 · 정리</small></div><em class="hold">검토 필요</em></li><li><i style="background:#c58b6e">h</i><div><b>haru.kitchen</b><small>간단 요리 · 도시락</small></div><em class="ok">잘 맞음</em></li><li><img class="av" src="assets/viral/p_mirror.jpg?v=12" alt=""><div><b>minu.daily</b><small>데일리룩</small></div><em class="no">맞지 않음</em></li><li><i style="background:#7a8aa8">s</i><div><b>sora.home</b><small>원룸 살림</small></div><em class="hold">검토 필요</em></li><li><i style="background:#8a9a7b">e</i><div><b>eat.woo</b><small>야식 · 편의점</small></div><em class="ok">잘 맞음</em></li><li><i style="background:#a98aa8">d</i><div><b>dami.log</b><small>일상 브이로그</small></div><em class="hold">검토 필요</em></li><li><i style="background:#b0a07a">c</i><div><b>chan.fit</b><small>운동 · 식단</small></div><em class="hold">검토 필요</em></li></ul></div>
+          <div class="view mock" data-view="dm"><div class="m-top"><span>9:41</span><i></i></div><h5>yuna.table</h5><p class="m-sub">협업 제안</p><div class="m-chat"><p class="me">안녕하세요, B밀키트 소개를 부탁드리고 싶어요. 가이드를 먼저 보내드릴 테니 확인하고 말씀해 주세요.</p><p>좋아요! 촬영은 다음 주부터 바로 가능해요.</p><p class="me">그럼 화요일 촬영, 금요일 게시로 요청드립니다.</p><p>네, 확인했어요 :)</p></div><div class="m-card"><b>일정</b><span>가이드 전달 · 월</span><span>촬영 · 화</span><span>게시 · 금</span></div></div>
+          <div class="view mock" data-view="recruit"><div class="m-top"><span>9:41</span><i></i></div><h5>체험단 모집</h5><p class="m-sub">B뷰티 수분 세럼</p><img class="m-hero" src="assets/viral/p_serum.jpg?v=17" alt=""><ul class="m-info"><li><span>제공</span>세럼 30ml 본품</li><li><span>요청</span>2주 사용 후 사진 3장과 후기</li><li><span>인원</span>10명</li><li><span>신청</span>2027년 1월 4일 ~ 10일</li><li><span>게시</span>2027년 1월 25일 ~ 31일</li></ul><p class="m-btn">신청하기</p></div>
+          <div class="view" data-view="feed"><div class="feed"><article class="post now"><img class="full" src="assets/viral/s_mattress.webp?v=12" alt=""></article><article class="post"><img class="full" src="assets/viral/s_mirror.webp?v=12" alt=""></article><article class="post"><img class="full" src="assets/viral/s_kitchen.webp?v=30" alt=""></article></div></div>
+          <div class="view" data-view="site"><img class="full" src="assets/viral/blog.webp?v=30" alt=""></div>
+          <div class="view" data-view="buy"><img class="full" src="assets/viral/cafe.webp?v=30" alt=""></div>
+          <div class="view" data-view="blog2"><img class="full" src="assets/viral/blog2.webp?v=30" alt=""></div>
+          <div class="view" data-view="thread2"><img class="full" src="assets/viral/thread2.webp?v=18" alt=""></div>
+          <div class="view" data-view="x2"><img class="full" src="assets/viral/x2.webp?v=30" alt=""></div>
+          <div class="view" data-view="comm"><img class="full" src="assets/viral/comm.webp?v=30" alt=""></div>
+          <div class="view" data-view="later"><img class="full" src="assets/viral/thread.webp?v=30" alt=""></div>
+        </div>
+<div class="story">
           <section class="panel" data-panel="reels">
             <p class="chapter">인플루언서 콘텐츠</p>
             <h2>피드를 넘기다 만난<br>우리 브랜드의 새 얼굴</h2>
-            <p class="body">크리에이터의 시선으로 담은 콘텐츠로 만나요.</p>
+            <p class="body">크리에이터의 시선으로 담은 콘텐츠로 고객을 만납니다.</p>
           </section>
           <section class="panel" data-panel="viral">
             <p class="chapter">커뮤니티 바이럴</p>
             <h2>광고는 넘겨도<br>후기는 찾아 읽으니까</h2>
-            <p class="body">살까 말까 할 때 먼저 찾는 건 써 본 사람의 이야기죠. <br>블로그·카페·스레드에서 그 이야기를 만나게 해 보세요.</p>
+            <p class="body">살까 말까 망설일 때 먼저 찾는 것은 써 본 사람의 이야기입니다.<br> 블로그·카페·스레드에서 고객이 그 이야기를 만나도록 해 드립니다.</p>
           </section>
           <section class="panel" data-panel="inf">
             <p class="chapter">인플루언서 마케팅</p>
             <h2>우리 브랜드 이야기를<br>잘 어울리는 사람의 콘텐츠로</h2>
             <ol class="steps">
-              <li><b>어울리는 크리에이터 찾기</b><p>팔로워 수만으론 우리와 맞을지 모르죠.<br>투비브랜더가 글과 영상을 보고 매칭해요.</p></li>
-              <li><b>제안하고 일정 맞추기</b><p>제안부터 촬영까지 손이 많이 가죠.<br>투비브랜더가 게시 일정까지 조율해 드려요.</p></li>
-              <li><b>콘텐츠로 자연스러운 확산</b><p>일상에 담긴 소개는 편하게 읽혀요.<br>처음 본 사람도 “나도 써 볼까?” 하게 만들죠.</p></li>
+              <li><b>어울리는 크리에이터 찾기</b><p>팔로워 수만으로는 우리 브랜드와 맞을지 알기 어렵습니다.<br> 투비브랜더가 글과 영상을 직접 보고 매칭합니다.</p></li>
+              <li><b>제안하고 일정 맞추기</b><p>제안부터 촬영까지는 손이 많이 가는 일입니다.<br> 투비브랜더가 게시 일정까지 조율해 드립니다.</p></li>
+              <li><b>콘텐츠로 자연스러운 확산</b><p>일상에 담긴 소개는 편하게 읽힙니다.<br> 처음 본 사람도 “나도 써 볼까?” 하고 관심을 갖게 됩니다.</p></li>
             </ol>
             <a class="more" href="marketing/#influencer">인플루언서 마케팅 자세히</a>
-            <p class="also">숏폼·카드뉴스 제작도 함께할 수 있어요.</p>
+            <p class="also">숏폼·카드뉴스 제작도 함께 맡을 수 있습니다.</p>
           </section>
           <section class="panel" data-panel="com">
             <p class="chapter">커뮤니티 마케팅</p>
             <h2>써 본 사람의 한마디가<br>살 이유가 되도록</h2>
             <ol class="steps">
-              <li><b>써 볼 사람 모으기</b><p>직접 찾아 연락하려면 손이 가죠.<br>투비브랜더가 체험할 분을 모아 드려요.</p></li>
-              <li><b>블로그 마케팅</b><p>검색했는데 후기가 없으면 망설여져요.<br>투비브랜더가 믿을 수 있는 후기를 쌓아 드려요.</p></li>
-              <li><b>스레드·X 마케팅</b><p>소비자도 이제는 광고에 예민하죠.<br>투비브랜더가 살아있는 리뷰를 퍼뜨려 드려요.</p></li>
-              <li><b>커뮤니티 플랫폼 마케팅</b><p>“이 상품 어디서 구했어?”라는 댓글이 달리는 곳.<br>투비브랜더가 한 번에 세팅해 드려요.</p></li>
+              <li><b>써 볼 사람 모으기</b><p>직접 찾아 연락하려면 손이 많이 갑니다.<br> 투비브랜더가 체험할 분을 모아 드립니다.</p></li>
+              <li><b>블로그 마케팅</b><p>검색했는데 후기가 없으면 고객은 망설입니다.<br> 투비브랜더가 믿을 수 있는 후기를 쌓아 드립니다.</p></li>
+              <li><b>스레드·X 마케팅</b><p>요즘 소비자는 광고에 예민합니다.<br> 투비브랜더가 살아 있는 리뷰를 퍼뜨려 드립니다.</p></li>
+              <li><b>커뮤니티 플랫폼 마케팅</b><p>“이 상품 어디서 구했어?”라는 댓글이 달리는 곳입니다.<br> 투비브랜더가 한 번에 세팅해 드립니다.</p></li>
             </ol>
             <a class="more" href="marketing/#community">커뮤니티 마케팅 자세히</a>
           </section>
+</div></div></section>
+<section class="brandz"><h2>저희가 한 일을<br>숫자 그대로 보여드립니다</h2><p>사장님이 판단하실 수 있도록, 실제로 확인한 결과만 부풀리지 않고 정리했습니다.</p><p class="big"><strong>200+</strong><span>캠페인<br><small>공동대표의 경력을 포함한 팀의 수행 건수</small></span></p><div class="logos" style="--dur:33s"><div class="track"><ul><li><img src="assets/main/logos/musinsa.svg" alt="무신사" style="height:18px"></li><li><img src="assets/main/logos/kakaostyle.svg" alt="카카오스타일" style="height:26px"></li><li><img src="assets/main/logos/hanwhalife.svg" alt="한화생명" style="height:34px"></li><li><img src="assets/main/logos/kyobo.svg" alt="교보문고" style="height:38px"></li><li><img src="assets/main/logos/coupangplay.webp" alt="쿠팡플레이" style="height:26px"></li><li><img src="assets/main/logos/drg.png" alt="닥터지" style="height:46px"></li><li><img src="assets/main/logos/realbarrier.svg" alt="리얼베리어" style="height:22px"></li><li><span>원진치과</span></li><li><span>막마드</span></li><li><span>아메리칸트레이</span></li><li><span>닭갈비제작소</span></li></ul><ul aria-hidden="true"><li><img src="assets/main/logos/musinsa.svg" alt="무신사" style="height:18px"></li><li><img src="assets/main/logos/kakaostyle.svg" alt="카카오스타일" style="height:26px"></li><li><img src="assets/main/logos/hanwhalife.svg" alt="한화생명" style="height:34px"></li><li><img src="assets/main/logos/kyobo.svg" alt="교보문고" style="height:38px"></li><li><img src="assets/main/logos/coupangplay.webp" alt="쿠팡플레이" style="height:26px"></li><li><img src="assets/main/logos/drg.png" alt="닥터지" style="height:46px"></li><li><img src="assets/main/logos/realbarrier.svg" alt="리얼베리어" style="height:22px"></li><li><span>원진치과</span></li><li><span>막마드</span></li><li><span>아메리칸트레이</span></li><li><span>닭갈비제작소</span></li></ul></div></div><a href="work/">성과 보기 →</a></section>
+<style>
+.v3{--ink:#191f28;--txt:#4e5968;--sub:#8b95a1;--soft:#f2f4f6;--line:#e5e8eb;--blue:#3182f6;--blue-soft:#e8f3ff;--vi:#7c4dff;--vi-soft:#f3efff;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.v3 *{box-sizing:border-box}
+.v3-m{max-width:1080px;margin:0 auto;padding:clamp(64px,10vw,120px) 20px 0;display:grid;gap:32px}
+.v3-m:last-child{padding-bottom:clamp(64px,10vw,120px)}
+.v3 h2{margin:0 0 22px;font-size:clamp(26px,3.2vw,40px);line-height:1.34;font-weight:700;letter-spacing:-.025em}
+.v3 h3{margin:0 0 8px;font-size:clamp(18px,2vw,21px);line-height:1.4;font-weight:700;letter-spacing:-.02em}
+.v3-p{margin:0;font-size:clamp(16px,1.5vw,17px);line-height:1.8;color:var(--txt)}
+.v3-p+.v3-p{margin-top:14px}
+.v3-beat+.v3-beat{margin-top:clamp(36px,14vh,140px)}
+.v3-next{margin:0;font-size:clamp(18px,2vw,21px);line-height:1.55;font-weight:700}
+.v3-next::after{content:"↓";display:block;margin-top:8px;color:var(--blue)}
+.v3-cap{margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--sub);text-align:center}
+/* 화면 */
+.v3-vis{margin:0}
+.v3-stage{display:flex;flex-direction:column;align-items:center;padding:24px 14px;border-radius:28px;background:var(--soft)}
+.v3-phones{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:340px}
+.v3-phone{aspect-ratio:780/1656;border:6px solid #15171a;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(25,31,40,.14)}
+.v3-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.v3-card{position:relative;z-index:1;width:100%;max-width:320px;margin-top:14px;padding:16px;border-radius:20px;background:#fff;box-shadow:0 12px 32px rgba(25,31,40,.1);font-size:14px;line-height:1.45}
+.v3-card small{display:block;font-size:12px;color:var(--sub)}
+.v3-acc{display:flex;gap:10px;align-items:center;padding:8px 0;transition:opacity .4s}
+.v3-acc img,.v3-acc i{flex:none;width:36px;height:36px;border-radius:50%;object-fit:cover}
+.v3-acc i{display:grid;place-items:center;background:#b0b8c1;color:#fff;font-style:normal;font-weight:700}
+.v3-acc div{flex:1;min-width:0}
+.v3-acc em{padding:5px 9px;border-radius:8px;background:var(--soft);font-style:normal;font-size:11px;font-weight:700;color:var(--txt);transition:background .4s,color .4s}
+.v3-stage[data-step="2"] .v3-good em{background:var(--blue-soft);color:var(--blue)}
+.v3-stage[data-step="2"] .v3-acc:not(.v3-good){opacity:.4}
+.v3-bar{padding:10px 12px;border-radius:12px;background:var(--soft);font-weight:700}
+.v3-hits{list-style:none;margin:6px 0 0;padding:0}
+.v3-hits li{padding:9px 2px;border-top:1px solid var(--line)}
+.v3-hits li:first-child{border-top:0}
+.v3-empty{margin:0;padding:22px 0 12px;text-align:center;color:var(--sub)}
+.v3-s2,.v3-stage[data-step="2"] .v3-s1{display:none}
+.v3-stage[data-step="2"] .v3-s2{display:block;animation:v3-in .45s ease both}
+.v3-js .v3-stage[data-step="1"] .v3-s1{animation:v3-in .45s ease both}
+@keyframes v3-in{from{opacity:0;transform:translateY(8px)}}
+.v3-card b{display:block;margin:4px 0 2px}
+.v3-reply{margin-top:12px;padding:10px 12px;border:1.5px dashed var(--blue);border-radius:12px;color:var(--blue);font-size:13px;font-weight:600}
+/* 직접 해 보기 */
+.v3-try{margin:20px 0 0;padding:18px;border-radius:18px;background:var(--soft)}
+.v3-try label{display:block;margin-bottom:10px;font-size:14px;font-weight:700}
+.v3-try div{display:flex;gap:8px}
+.v3-try input{flex:1;min-width:0;height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.v3-try input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.v3-try button{flex:none;height:46px;padding:0 16px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.v3-try small{display:block;margin-top:8px;font-size:12px;line-height:1.5;color:var(--sub)}
+/* 대시보드 */
+.v3-link{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1.2fr) 16px minmax(0,1fr);align-items:center;width:100%;margin-bottom:14px}
+.v3-node{padding:10px 4px;border-radius:14px;background:#fff;text-align:center;font-size:14px;font-weight:700}
+.v3-node small{display:block;font-size:11px;font-weight:500;color:var(--sub)}
+.v3-hub{background:var(--vi);color:#fff;box-shadow:0 10px 24px rgba(124,77,255,.28)}
+.v3-hub small{color:rgba(255,255,255,.85)}
+.v3-wire{position:relative;height:2px;background:#d9cdfd}
+.v3-wire::after{content:"";position:absolute;top:-3px;left:-4px;width:8px;height:8px;border-radius:50%;background:var(--vi);opacity:0;animation:v3-run 2.4s ease-in-out infinite}
+.v3-w2::after{animation-delay:1.2s}
+@keyframes v3-run{0%{left:-4px;opacity:0}20%,80%{opacity:1}100%{left:calc(100% - 4px);opacity:0}}
+.v3-board{width:100%;padding:18px 16px;border-radius:20px;background:#fff;font-size:13px}
+.v3-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.v3-top b{display:block;font-size:16px}
+.v3-badge{display:inline-block;margin-left:4px;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--sub);font-size:11px;font-weight:700}
+.v3-dev{background:var(--vi-soft);color:var(--vi)}
+.v3-steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:16px 0;padding:0;text-align:center;font-size:12px;color:var(--sub)}
+.v3-steps li{position:relative;padding-top:24px}
+.v3-steps li::before{content:"";position:absolute;z-index:1;top:4px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--line)}
+.v3-steps li::after{content:"";position:absolute;top:9px;right:50%;width:100%;height:2px;background:var(--line)}
+.v3-steps li:first-child::after{display:none}
+.v3-steps .on{color:var(--ink)}
+.v3-steps .on::before,.v3-steps .on::after{background:var(--blue)}
+.v3-steps .now{font-weight:700;color:var(--blue)}
+.v3-steps .now::before{box-shadow:0 0 0 4px var(--blue-soft)}
+.v3-tb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.v3-tb th,.v3-tb td{padding:9px 2px;border-top:1px solid var(--line);text-align:right;font-weight:500;white-space:nowrap}
+.v3-tb th:first-child{text-align:left;white-space:normal}
+.v3-tb thead th{border-top:0;font-size:12px;color:var(--sub)}
+.v3-tb tbody th b{display:block;font-size:13px}
+.v3-tb small{display:block;font-size:11px;color:var(--sub)}
+.v3-tb .wait td{text-align:center;color:var(--sub)}
+/* PC 2단 */
+@media (min-width:760px){
+  .v3-m{grid-template-columns:minmax(0,1fr) minmax(300px,400px);column-gap:clamp(40px,6vw,88px);row-gap:44px;align-items:start}
+  .v3-vis{grid-column:2;grid-row:1/3;position:sticky;top:calc(var(--header-h,68px) + 24px)}
+  .v3-phones{grid-template-columns:1fr;max-width:230px}
+  .v3-phone{grid-area:1/1;border-width:8px;border-radius:36px;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .v3-phone+.v3-phone,.v3-stage[data-step="2"] .v3-phone:first-child{opacity:0;transform:translateY(14px) scale(.97)}
+  .v3-stage[data-step="2"] .v3-phone+.v3-phone{opacity:1;transform:none}
+  .v3-card{margin-top:-64px;max-width:300px}
+}
+/* 나타나기: 스크립트가 있을 때만 숨김 */
+.v3-js .v3-rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.v3-js .v3-rv.v3-on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.v3 *,.v3 *::after{transition:none!important;animation:none!important}.v3-wire::after{display:none}}
+@media(max-width:759px){.v3-beat+.v3-beat{margin-top:4px}.v3-m{gap:26px;padding-top:56px}}
+</style><style>
+.film-pin .keep{transition:opacity .35s}
+.film-pin .panel[data-panel="ask"] h2{font-size:clamp(30px,3.9vw,54px);line-height:1.36}
+.v4-sec{max-width:1080px;margin:0 auto;padding:clamp(72px,10vw,120px) 20px 0;word-break:keep-all;color:#191f28}
+.v4-sec h2,.v4-value h2{margin:0 0 18px;font-size:clamp(27px,3.4vw,42px);line-height:1.34;letter-spacing:-.03em}
+.v4-k{margin:0 0 12px;font-size:15px;font-weight:700;color:#3182f6}
+.v4-p{margin:0 0 36px;max-width:620px;font-size:17px;line-height:1.75;color:#4e5968}
+.v4-value{padding-bottom:0;word-break:keep-all}
+.v4-value .need p{margin:8px 4px 0;font-size:15px;line-height:1.65;color:#4e5968}
+.v4-flow ol{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.v4-flow li{padding:20px 18px;border-radius:20px;background:#f2f4f6}
+.v4-flow i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#3182f6;color:#fff;font-style:normal;font-size:13px;font-weight:700}
+.v4-flow b{display:block;margin:14px 0 6px;font-size:16px}
+.v4-flow p{margin:0;font-size:14px;line-height:1.65;color:#4e5968}
+.v4-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.v4-chips button{font:inherit;font-size:15px;font-weight:600;border:1px solid #d1d6db;border-radius:14px;padding:12px 16px;background:#fff;color:#333d4b;cursor:pointer}
+.v4-chips button[aria-pressed="true"]{background:#191f28;border-color:#191f28;color:#fff}
+.v4-res{padding:clamp(22px,4vw,36px);border-radius:28px;background:#f2f6ff}
+.v4-res h3{margin:0 0 10px;font-size:22px}
+.v4-res p{margin:0;max-width:640px;font-size:16px;line-height:1.75;color:#4e5968}
+.v4-res ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px;padding:0}
+.v4-res li{padding:8px 13px;border-radius:99px;background:#fff;font-size:14px;font-weight:700;color:#1b64da}
+.v4-go{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:14px;padding:14px 20px;background:#3182f6;color:#fff;cursor:pointer}
+.mo-picked{margin:-12px 0 20px;padding:12px 14px;border-radius:12px;background:#e8f3ff;color:#1b64da;font-size:14px;font-weight:700}
+@media(max-width:900px){.v4-flow ol{grid-template-columns:1fr}.v4-flow li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px}.v4-flow i{grid-row:1/3}.v4-flow b{margin:3px 0 4px}}
+</style>
+<section class="needs v4-value"><p class="v4-k">맡기신 뒤에 남는 것</p><h2>한 번 스치는 노출보다<br>오래 남는 이야기</h2><p class="v4-p">캠페인이 끝난 뒤에도 콘텐츠와 후기는 고객이 다시 찾아볼 수 있는 이야기로 남습니다. 그 이야기가 우리 브랜드를 만나는 길이 됩니다.</p><div class="need-row"><div class="need"><div class="art a1"><img src="assets/viral/s_kitchen.webp?v=30" alt="예시 릴스 화면" loading="lazy"></div><h3>우리와 어울리는 목소리</h3><p>브랜드와 결이 맞는 크리에이터가 우리 이야기를 자기 말로 전합니다.</p></div><div class="need"><div class="art a2"><div class="ui search"><div class="bar">T매트리스 후기</div><div class="hit"><b>2주 써본 솔직 후기</b><small>블로그 · 후기</small></div><div class="hit"><b>자취방 슈퍼싱글 골랐어요</b><small>카페 · 후기</small></div><div class="hit"><b>박스 옮길 땐 둘이 하세요</b><small>커뮤니티 · 후기</small></div></div></div><h3>찾았을 때 보이는 후기</h3><p>고객이 검색하고 물어보는 순간, 참고할 수 있는 써 본 사람의 이야기가 쌓입니다.</p></div><div class="need"><div class="art a3"><div class="ui report"><b>다음 캠페인 메모 (예시)</b><table><tr><th>콘텐츠</th><th>많았던 반응</th></tr><tr class="top"><td>착용 릴스</td><td>저장</td></tr><tr><td>블로그 후기</td><td>클릭</td></tr><tr><td>카페 글</td><td>댓글</td></tr></table></div></div><h3>다음을 위한 기록</h3><p>어떤 콘텐츠에 어떤 반응이 있었는지 정리해, 다음 캠페인을 정하는 기준으로 쓰실 수 있습니다.</p></div></div></section>
+<section class="v3" id="dashboard"><div class="v3-m"><div><p class="v4-k">숨기지 않는 진행</p><h2>무엇을 했는지<br>그대로 보여 드리겠습니다</h2><p class="v3-p">마케팅을 맡기고 나면 지금 무엇이 진행되는지 알기 어려울 때가 많습니다. 투비브랜더는 섭외부터 게시, 반응까지 그 과정을 숨기지 않고 보여 드리려 합니다.</p><p class="v3-p">이를 위해 진행 절차와 결과를 한눈에 확인하실 수 있는 자체 대시보드를 개발할 예정입니다. 브랜드와 고객 사이를 잇는 링크로서, 그 연결을 투명하게 보여 드리겠습니다.</p></div><figure class="v3-vis">
+    <div class="v3-stage">
+      <div class="v3-link">
+        <div class="v3-node">브랜드<small>클라이언트</small></div>
+        <span class="v3-wire" aria-hidden="true"></span>
+        <div class="v3-node v3-hub">투비브랜더<small>섭외 · 가이드 · 정리</small></div>
+        <span class="v3-wire v3-w2" aria-hidden="true"></span>
+        <div class="v3-node">고객<small>소비자</small></div>
+      </div>
+      <div class="v3-board">
+        <div class="v3-top">
+          <div><small>B밀키트</small><b>자취 저녁 캠페인</b></div>
+          <div><span class="v3-badge">예시</span><span class="v3-badge v3-dev">개발 예정</span></div>
         </div>
+        <ol class="v3-steps">
+          <li class="on">제안</li><li class="on">섭외</li><li class="on">가이드</li>
+          <li class="on now" aria-current="step">게시<small>3/4건</small></li><li>반응 정리</li>
+        </ol>
+        <table class="v3-tb">
+          <thead><tr><th scope="col">게시물</th><th scope="col">조회</th><th scope="col">저장</th><th scope="col">클릭</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><b>yuna.table</b><small>인스타그램 릴스</small></th><td>12,400</td><td>380</td><td>96</td></tr>
+            <tr><th scope="row"><b>블로그 후기</b><small>네이버 블로그</small></th><td>2,860</td><td>54</td><td>73</td></tr>
+            <tr><th scope="row"><b>카페 후기</b><small>자취 커뮤니티</small></th><td>1,240</td><td>–</td><td>18</td></tr>
+            <tr class="wait"><th scope="row"><b>스레드 후기</b><small>스레드</small></th><td colspan="3">게시 예정</td></tr>
+          </tbody>
+        </table>
       </div>
-    </section>
+    </div>
+    <figcaption class="v3-cap">예시 화면 · 이름과 숫자는 설명을 위해 만든 것입니다</figcaption>
+  </figure></div></section>
+<section class="v4-sec v4-flow"><p class="v4-k">일의 흐름</p><h2>상담부터 정리까지<br>이렇게 진행됩니다</h2><ol><li><i>1</i><b>상담 접수</b><p>제품, 셀링포인트, 캠페인 기간, 예산을 알려 주시면 됩니다.</p></li><li><i>2</i><b>제안서·일정표 전달</b><p>5영업일 안에 마케팅 캠페인 제안서와 캠페인 일정표를 보내 드립니다.</p></li><li><i>3</i><b>섭외·체험 모집</b><p>어울리는 크리에이터를 섭외하고, 제품을 써 볼 분을 모읍니다.</p></li><li><i>4</i><b>콘텐츠 게시</b><p>조율한 일정에 맞춰 콘텐츠와 후기가 게시됩니다.</p></li><li><i>5</i><b>반응 정리</b><p>게시 뒤 어떤 반응이 있었는지 정리해 전해 드립니다.</p></li></ol></section>
+<section class="v4-sec v4-filter" id="v4-filter"><p class="v4-k">우리 브랜드에 맞는 조합</p><h2>지금 상황에 맞는<br>서비스를 추천해 드립니다</h2><p class="v4-p">가장 가까운 상황을 고르시면, 필요한 서비스 조합을 바로 보여 드립니다.</p><div class="v4-chips"><button type="button" aria-pressed="true">막 출시한 신제품이 있어서</button><button type="button" aria-pressed="false">검색하면 후기가 별로 없어서</button><button type="button" aria-pressed="false">광고를 돌려도 반응이 약해서</button><button type="button" aria-pressed="false">올릴 콘텐츠가 늘 부족해서</button><button type="button" aria-pressed="false">예산이 크지 않은 작은 브랜드</button></div><div class="v4-res"><h3>첫인상 만들기 조합</h3><p>처음 나온 제품은 고객이 검색해도 볼 수 있는 이야기가 많지 않습니다. 콘텐츠로 먼저 알리고, 써 본 사람의 후기로 믿음을 더합니다.</p><ul><li>인플루언서 마케팅</li><li>커뮤니티 마케팅</li></ul><button type="button" class="v4-go" data-pick="첫인상 만들기 조합 (인플루언서 마케팅, 커뮤니티 마케팅)">이 조합으로 상담받기</button></div><div class="v4-res" hidden><h3>후기 쌓기 조합</h3><p>살까 말까 할 때 고객은 후기부터 찾습니다. 써 볼 분을 모아 블로그와 커뮤니티에 써 본 사람의 이야기를 쌓습니다.</p><ul><li>커뮤니티 마케팅</li></ul><button type="button" class="v4-go" data-pick="후기 쌓기 조합 (커뮤니티 마케팅)">이 조합으로 상담받기</button></div><div class="v4-res" hidden><h3>콘텐츠 보강 조합</h3><p>광고는 넘겨도 사람의 이야기는 찾아 읽습니다. 크리에이터 콘텐츠와 숏폼으로 새 소재를 만들고, 광고 운영까지 함께 맞춥니다.</p><ul><li>인플루언서 마케팅</li><li>숏폼·카드뉴스 제작</li><li>광고 운영</li></ul><button type="button" class="v4-go" data-pick="콘텐츠 보강 조합 (인플루언서 마케팅, 숏폼·카드뉴스 제작, 광고 운영)">이 조합으로 상담받기</button></div><div class="v4-res" hidden><h3>콘텐츠 채우기 조합</h3><p>꾸준히 올릴 콘텐츠를 만드는 데는 손이 많이 갑니다. 숏폼과 카드뉴스를 제작하고, 크리에이터의 시선으로 볼거리를 넓힙니다.</p><ul><li>숏폼·카드뉴스 제작</li><li>인플루언서 마케팅</li></ul><button type="button" class="v4-go" data-pick="콘텐츠 채우기 조합 (숏폼·카드뉴스 제작, 인플루언서 마케팅)">이 조합으로 상담받기</button></div><div class="v4-res" hidden><h3>가볍게 시작하는 조합</h3><p>50만 원 미만의 예산부터 상담합니다. 예산에 맞춰 지금 가장 필요한 것부터 시작하는 방법을 제안해 드립니다.</p><ul><li>커뮤니티 마케팅</li></ul><button type="button" class="v4-go" data-pick="가볍게 시작하는 조합 (커뮤니티 마케팅)">이 조합으로 상담받기</button></div></section>
+<style>
+.mo-start{max-width:760px;margin:0 auto;padding:120px 20px;word-break:keep-all;color:#191f28}
+.mo-start h2{font-size:clamp(25px,4.6vw,40px);line-height:1.35;letter-spacing:-.02em;margin:0 0 16px}
+.mo-lead{font-size:17px;line-height:1.75;color:#4e5968;margin:0 0 28px}
+.mo-flow{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 20px;font-size:14px;font-weight:600;color:#4e5968}
+.mo-flow li{background:#f2f4f6;border-radius:99px;padding:8px 14px}
+.mo-card{border:1px solid #e5e8eb;border-radius:28px;padding:clamp(22px,5vw,40px);box-shadow:0 20px 50px -30px rgba(0,27,55,.25)}
+.mo-card h3{font-size:21px;margin:0 0 24px}
+.mo-card h3 em{font-style:normal;color:#3182f6;margin-right:8px}
+.mo-f{display:block;margin:0 0 24px;border:0;padding:0}
+.mo-f>b,.mo-f legend{display:block;font-size:16px;font-weight:700;margin-bottom:10px;padding:0}
+.mo-f small,.mo-f b small{font-weight:500;color:#8b95a1;font-size:13px}
+.mo-card input[type=text],.mo-card input[type=email],.mo-card input[type=tel],.mo-card textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:1px solid #d1d6db;border-radius:14px;padding:14px 16px;background:#fff;color:inherit}
+.mo-card input+input{margin-top:8px}
+.mo-chips{display:flex;flex-wrap:wrap;gap:8px}
+.mo-chips label{cursor:pointer}
+.mo-chips input{position:absolute;opacity:0}
+.mo-chips span{display:block;border:1px solid #d1d6db;border-radius:14px;padding:12px 16px;font-size:15px}
+.mo-chips input:checked+span{background:#191f28;border-color:#191f28;color:#fff}
+.mo-chips input:focus-visible+span{outline:3px solid #3182f6;outline-offset:2px}
+.mo-consent{display:block;font-size:14px;color:#4e5968;margin:0 0 20px;line-height:1.6}
+.mo-btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:14px;padding:16px 24px;background:#3182f6;color:#fff;cursor:pointer}
+.mo-btn.mo-sub{background:#f2f4f6;color:#4e5968;margin-right:8px}
+.mo-err{color:#e8590c;font-size:14px;margin:0 0 12px;min-height:1em}
+.mo-done dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:20px 0;padding:20px;background:#f2f4f6;border-radius:18px}
+.mo-done dt{color:#8b95a1}.mo-done dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.mo-note{font-size:13px;color:#8b95a1;margin:18px 0 0}
+</style>
+<section class="mo-start" id="mo-start">
+  <h2>우리 브랜드에 맞는 캠페인,<br>먼저 제안해 드리겠습니다</h2>
+  <p class="mo-lead">제품, 셀링포인트, 캠페인 기간, 예산을 남겨 주시면 5영업일 안에 마케팅 캠페인 제안서와 캠페인 일정표를 보내 드립니다.<br> 50만 원 미만의 작은 예산도 상담합니다.</p>
+  <form class="mo-card" id="mo-form" novalidate>
+    <div data-step="1">
+      <h3><em>1 / 2</em>캠페인 정보</h3>
+      <p class="mo-picked" hidden></p>
+      <input type="hidden" name="service">
+      <label class="mo-f"><b>알리고 싶은 제품</b><input type="text" name="product" required placeholder="예: B밀키트 연어 샐러드 파스타"><input type="text" name="link" placeholder="상품 링크 (선택)"></label>
+      <label class="mo-f"><b>이 제품의 셀링포인트</b><textarea name="point" rows="2" required placeholder="예: 재료가 나눠 담겨 있어 10분이면 저녁이 완성됩니다"></textarea></label>
+      <fieldset class="mo-f"><legend>캠페인 기간</legend><div class="mo-chips" data-name="period"></div></fieldset>
+      <fieldset class="mo-f"><legend>마케팅 예산</legend><div class="mo-chips" data-name="budget"></div></fieldset>
+      <p class="mo-err" role="alert"></p>
+      <button type="button" class="mo-btn" data-next>다음</button>
+    </div>
+    <div data-step="2" hidden>
+      <h3><em>2 / 2</em>받으실 곳</h3>
+      <label class="mo-f"><b>브랜드명</b><input type="text" name="brand" required autocomplete="organization"></label>
+      <label class="mo-f"><b>제안서를 받을 메일</b><input type="email" name="email" required autocomplete="email"></label>
+      <label class="mo-f"><b>연락처 <small>선택</small></b><input type="tel" name="phone" autocomplete="tel"></label>
+      <label class="mo-f"><b>브랜드 인스타그램 <small>선택</small></b><input type="text" name="instagram" placeholder="@"></label>
+      <label class="mo-f"><b>추가 전달 사항 <small>선택</small></b><textarea name="message" rows="3"></textarea></label>
+      <label class="mo-consent"><input type="checkbox" name="consent"> 개인정보 수집·이용에 동의합니다 (필수)<br><small>항목: 제품, 관심 서비스, 상품 링크, 셀링포인트, 기간, 예산, 브랜드명, 메일, 연락처, 인스타그램 · 목적: 상담 확인과 답변 · 보관: 1년, 요청 시 바로 삭제</small></label>
+      <p class="mo-err" role="alert"></p>
+      <button type="button" class="mo-btn mo-sub" data-back>이전</button><button type="submit" class="mo-btn">제안서 받기</button>
+    </div>
+    <div class="mo-done" data-step="3" hidden></div>
+  </form>
+  <p class="mo-note">성과를 드릴 수 있는 곳에 양심껏 연락드립니다.</p>
+</section>
+<script>
+(()=>{const f=document.getElementById('mo-form');
+const opts={period:['이번 달','1~2달 안','그 뒤','미정'],budget:['50만 원 미만','50~100만 원','100~300만 원','300~1,000만 원','1,000만 원 이상','미정 (제안 요청)']};
+f.querySelectorAll('.mo-chips').forEach(c=>c.innerHTML=opts[c.dataset.name].map(v=>`<label><input type="radio" name="${c.dataset.name}" value="${v}"><span>${v}</span></label>`).join(''));
+const step=n=>{f.querySelectorAll('[data-step]').forEach(d=>d.hidden=d.dataset.step!=n);const t=f.getBoundingClientRect().top;if(t<0)scrollBy(0,t-90)};
+const val=n=>new FormData(f).get(n)?.toString().trim()||'';
+const check=(box,list)=>{const miss=list.find(([n])=>!val(n));box.querySelector('.mo-err').textContent=miss?miss[1]:'';return !miss};
+f.querySelector('[data-next]').onclick=()=>{if(check(f.querySelector('[data-step="1"]'),[['product','제품을 입력해 주십시오.'],['point','셀링포인트를 한 줄만 입력해 주십시오.'],['period','기간을 선택해 주십시오. 미정도 괜찮습니다.'],['budget','예산을 선택해 주십시오. 미정도 괜찮습니다.']]))step(2)};
+f.querySelector('[data-back]').onclick=()=>step(1);
+f.onsubmit=e=>{e.preventDefault();const box=f.querySelector('[data-step="2"]');
+if(!check(box,[['brand','브랜드명을 입력해 주십시오.'],['email','메일 주소를 입력해 주십시오.'],['consent','개인정보 수집·이용 동의가 필요합니다.']]))return;
+if(!/^\S+@\S+\.\S+$/.test(val('email'))){box.querySelector('.mo-err').textContent='메일 주소를 다시 확인해 주십시오.';return}
+const rows=[['브랜드명','brand'],['메일','email'],['연락처','phone'],['인스타그램','instagram'],['관심 서비스','service'],['제품','product'],['상품 링크','link'],['셀링포인트','point'],['기간','period'],['예산','budget'],['추가 전달 사항','message']];
+const text=rows.filter(([,n])=>val(n)).map(([k,n])=>k+': '+val(n)).join('\n');
+const href='mailto:tobebrander@gmail.com?subject='+encodeURIComponent('[상담 신청] '+val('brand'))+'&body='+encodeURIComponent(text);
+const d=f.querySelector('.mo-done');d.innerHTML='<h3>마지막으로 메일을 보내 주십시오</h3><p>아래 버튼을 누르면 적으신 내용이 메일 앱에 채워집니다.<br><b>메일에서 보내기를 눌러야 접수됩니다.</b></p><a class="mo-btn" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">메일 앱으로 보내기</a><button type="button" class="mo-btn mo-sub">내용 복사</button><p class="mo-note">메일 앱이 열리지 않으면 내용을 복사해 tobebrander@gmail.com 으로 보내 주십시오.</p>';
+d.querySelector('a').href=href;const c=d.querySelector('button');c.onclick=()=>navigator.clipboard.writeText(text).then(()=>c.textContent='복사했습니다',()=>c.textContent='복사하지 못했습니다');
+step(3)};
+})();
+</script>
 
-
-    <section class="needs">
-      <h2>알리고, 후기를 쌓고,<br>무엇이 통했는지 보여드려요</h2>
-      <div class="need-row">
-        <a class="need" href="contact/?topic=meet">
-          <div class="art a1"><p class="say">아무도 우리 신제품을 몰라요</p><img src="assets/viral/s_mirror.webp?v=12" alt="" loading="lazy"></div>
-          <h3>인플루언서 콘텐츠로<br>고관여 소비자에게 닿게 해요</h3><span>상담하기</span>
-        </a>
-        <a class="need" href="contact/?topic=visit">
-          <div class="art a2"><p class="say">검색해도 후기가 없어요</p>
-            <div class="ui search"><div class="bar">잠결 매트리스 후기</div>
-              <div class="hit"><b>2주 써본 솔직 후기</b><small>블로그 · 후기</small></div>
-              <div class="hit"><b>자취방 슈퍼싱글 골랐어요</b><small>카페 · 후기</small></div>
-              <div class="hit"><b>박스 옮길 땐 둘이 하세요</b><small>커뮤니티 · 후기</small></div></div></div>
-          <h3>체험단과 커뮤니티로<br>검색하면 보이는 후기를 쌓아요</h3><span>상담하기</span>
-        </a>
-        <a class="need" href="contact/?topic=again">
-          <div class="art a3"><p class="say">뭐가 먹혔는지 모르겠어요</p>
-            <div class="ui report"><b>이번 달 게시물 반응</b>
-              <table><tr><th>게시물</th><th>조회</th><th>저장</th><th>클릭</th></tr>
-              <tr class="top"><td>착용 릴스</td><td>12,480</td><td>310</td><td>96</td></tr>
-              <tr><td>후기 카드뉴스</td><td>4,120</td><td>188</td><td>41</td></tr>
-              <tr><td>신상 소개</td><td>3,050</td><td>52</td><td>17</td></tr></table></div></div>
-          <h3>게시물마다 반응을 대시보드로 정리해서<br>다음엔 어디에 쓸지 고를 수 있어요</h3><span>상담하기</span>
-        </a>
-      </div>
-    </section>
-    <section class="dash" id="dashboard">
-      <p class="kicker">투비브랜더 마케팅 대시보드</p>
-      <h2>캠페인 진행과 반응을<br>한 화면에서</h2>
-      <div class="dash-stage" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>개발 예정</span></div>
-    </section>
-    <section class="closing">
-      <h2>우리 브랜드 이야기,<br>이제 함께 시작해요.</h2>
-      <p>인플루언서 · 커뮤니티 · 콘텐츠 제작 · 광고 운영</p>
-      <a href="contact/">마케팅 문의</a>
-    </section>
-
+<script>
+(()=>{const sec=document.getElementById('v4-filter'),chips=[...sec.querySelectorAll('.v4-chips button')],res=[...sec.querySelectorAll('.v4-res')];
+chips.forEach((c,i)=>c.onclick=()=>{chips.forEach((x,j)=>x.setAttribute('aria-pressed',i===j));res.forEach((x,j)=>x.hidden=i!==j)});
+sec.querySelectorAll('.v4-go').forEach(b=>b.onclick=()=>{const f=document.getElementById('mo-form'),p=f.querySelector('.mo-picked');
+f.elements.service.value=b.dataset.pick;p.textContent='선택한 조합: '+b.dataset.pick;p.hidden=false;
+document.getElementById('mo-start').scrollIntoView({behavior:'smooth'})})})();
+</script>
+  <script src="assets/main/svc.js?v=8"></script>
+<script src="assets/main/player.js?v=5"></script>
   </main>
 
   <footer id="site-footer" class="footer"></footer>
 
-  <script src="site.js?v=20261214q" data-root=""></script>
+  <script src="site.js?v=20261214s" data-root=""></script>
   <script src="scroll.js?v=20261213c"></script>
-  <script src="hero.js?v=20261214q"></script>
+  <script src="assets/main/hero6.js?v=4"></script>
 </body>
 </html>
