@@ -45,8 +45,10 @@
       k = Math.min((h - from - 14) / H, (w - 56) / W);
       x = (w - W * k) / 2; y = from;
     } else {
-      k = Math.min((h * 0.9) / H, (w - 2 * edge - panelW - 32) / W);
-      x = w - edge - W * k; y = (h - H * k) / 2;
+      // 위쪽(히어로) 휴대폰과 같은 크기: 틀 315x626, 테두리 9, 배경 1600x900 기준 배율의 1.1배를 넘지 않는다(hero6.js와 같은 식)
+      const z = Math.min(1.1 * Math.max(w / 1600, h / 900), (h * 0.9) / 626, (w - 2 * edge - panelW - 32) / 315);
+      k = (z * 297) / W;
+      x = w - edge - 306 * z; y = (h - H * k) / 2;
     }
     screen.style.opacity = 1;
     screen.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
