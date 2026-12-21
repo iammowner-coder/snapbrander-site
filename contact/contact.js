@@ -1,5 +1,5 @@
 // 회사 이메일. 바꾸면 Contact 페이지에 반영된다
-const CONTACT_EMAIL = "tobebrander@gmail.com";
+const CONTACT_EMAIL = "wavelander@naver.com";
 
 if (CONTACT_EMAIL) {
   const link = document.getElementById("mail-link");

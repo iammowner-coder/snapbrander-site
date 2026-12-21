@@ -24,7 +24,7 @@ form.addEventListener("submit", async (e) => {
       list.append(li);
     }
   } catch (err) {
-    msg.textContent = /알 수 없는 요청/.test(err.message) ? "조회 기능을 준비하고 있어요. tobebrander@gmail.com으로 문의해 주세요." : `확인하지 못했어요. ${err.message}`;
+    msg.textContent = /알 수 없는 요청/.test(err.message) ? "조회 기능을 준비하고 있어요. wavelander@naver.com으로 문의해 주세요." : `확인하지 못했어요. ${err.message}`;
   } finally {
     form.querySelector("button").disabled = false;
   }

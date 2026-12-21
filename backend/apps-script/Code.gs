@@ -210,7 +210,7 @@ function finish_(req) {
 
   if (CFG.NOTIFY_OWNER) {
     try {
-      MailApp.sendEmail(Session.getEffectiveUser().getEmail(), "[tobebrander] 새 신청 " + req.orderId,
+      MailApp.sendEmail(Session.getEffectiveUser().getEmail(), "[snapbrander] 새 신청 " + req.orderId,
       (st.order.test ? "[테스트] " : "") + st.order.brand + " · " + st.order.category.name + " · 사진 " + files.length + "장\n" + folder.getUrl());
     } catch (e) { console.error(e); } // 메일 한도를 넘어도 접수는 성공이다
   }
@@ -228,9 +228,9 @@ function sendReceipt_(order, receipt) {
   if (!ids.length) return;
   MailApp.sendEmail({
     to: order.email,
-    name: "tobebrander",
-    replyTo: "tobebrander@gmail.com",
-    subject: (order.test ? "[테스트] " : "") + "[tobebrander] 신청이 접수됐어요",
+    name: "snapbrander",
+    replyTo: "wavelander@naver.com",
+    subject: (order.test ? "[테스트] " : "") + "[snapbrander] 신청이 접수됐어요",
     body: [
       "신청해 주셔서 감사합니다.",
       "",
@@ -241,7 +241,7 @@ function sendReceipt_(order, receipt) {
       "1. 사진을 확인한 뒤 결제 금액과 입금 계좌를 이메일로 안내해 드립니다.",
       "2. 입금이 확인되면 제작을 시작해 5영업일 이내에 전달해 드립니다.",
       "",
-      "문의: tobebrander@gmail.com",
+      "문의: wavelander@naver.com",
       "신청하신 적이 없다면 이 메일은 무시해 주세요.",
     ].join("\n"),
   });
