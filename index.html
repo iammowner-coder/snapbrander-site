@@ -467,9 +467,9 @@ details[open] .plus{transform:rotate(45deg)}
 <a href="#mprice" style="display: flex; justify-content: center; align-items: center; gap: 6px; height: 32px; background: #2B2BFF; color: #FFFFFF; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 10px">12월 한정 · <b style="font-weight: 500">풀 패키지 399,000원</b> <span aria-hidden="true">→</span></a>
 
 <!-- 헤더 -->
-<header style="position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 12px 0 20px; background: rgba(255,255,255,0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06)">
-<a href="#mtop" aria-label="snapbrander 홈" style="text-decoration: none"><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; font-size: 14px; position: relative; display: inline-block; letter-spacing: 0.02em; color: #0A0A0A"><span style="display: inline-block; filter: blur(0.07em); opacity: 0.55">S</span><span style="display: inline-block; filter: blur(0.045em); opacity: 0.72">N</span><span style="display: inline-block; filter: blur(0.025em); opacity: 0.88">A</span>PBRANDER<span class="laser" aria-hidden="true"></span></span></a>
-<button type="button" onClick="{{toggleMenu}}" aria-label="메뉴" aria-expanded="{{menuOpen}}" style="width: 44px; height: 44px; border: 0; background: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer"><span style="width: 18px; height: 1.5px; background: #0A0A0A"></span><span style="width: 18px; height: 1.5px; background: #0A0A0A"></span></button>
+<header style="position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 12px 0 20px; background: {{hdrBg}}; backdrop-filter: {{hdrBlur}}; -webkit-backdrop-filter: {{hdrBlur}}; border-bottom: 1px solid {{hdrLine}}; transition: background .3s ease, border-color .3s ease">
+<a href="#mtop" aria-label="snapbrander 홈" style="text-decoration: none"><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; font-size: 14px; position: relative; display: inline-block; letter-spacing: 0.02em; color: {{hdrFg}}; transition: color .3s ease"><span style="display: inline-block; filter: blur(0.07em); opacity: 0.55">S</span><span style="display: inline-block; filter: blur(0.045em); opacity: 0.72">N</span><span style="display: inline-block; filter: blur(0.025em); opacity: 0.88">A</span>PBRANDER<span class="laser" aria-hidden="true"></span></span></a>
+<button type="button" onClick="{{toggleMenu}}" aria-label="메뉴" aria-expanded="{{menuOpen}}" style="width: 44px; height: 44px; border: 0; background: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer"><span style="width: 18px; height: 1.5px; background: {{hdrFg}}; transition: background .3s ease"></span><span style="width: 18px; height: 1.5px; background: {{hdrFg}}; transition: background .3s ease"></span></button>
 </header>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
 <nav aria-label="모바일 메뉴" style="position: sticky; top: 56px; z-index: 9; background: #FFFFFF; border-bottom: 1px solid #E4E4E7; padding: 8px 20px 16px; display: flex; flex-direction: column">
@@ -484,6 +484,7 @@ details[open] .plus{transform:rotate(45deg)}
 <div id="mtopw" style="position: relative; margin-top: -56px; height: calc(680px + 260px); height: calc(max(600px, min(100svh, 900px)) + 260px)">
 <section id="mtop" style="position: sticky; top: 0; height: 680px; height: max(600px, min(100svh, 900px)); overflow: hidden; background: #0A0A0A">
 <video ref="{{setVideo}}" src="assets/landing/hero.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" onTimeUpdate="{{onTime}}" onLoadedMetadata="{{onMeta}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%"></video>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 160px; background: linear-gradient(to bottom, rgba(10,10,10,0.6) 0%, rgba(10,10,10,0) 100%)"></div>
 
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 380px; background: linear-gradient(to bottom, rgba(10,10,10,0) 0%, rgba(10,10,10,0.55) 45%, rgba(10,10,10,0.88) 100%)"></div>
 <div style="position: absolute; left: 20px; right: 20px; top: 46%; transform: translateY(-50%); display: flex; align-items: center; justify-content: space-between; gap: 12px">
@@ -800,7 +801,7 @@ return Component;
 })(),
 m: (() => {
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { tab: 'concept', menuOpen: false, barOpen: true, faqMore: false, vt: 0, dur: 0, playing: true, heroP: 0 }; }
+  constructor(props) { super(props); this.state = { tab: 'concept', menuOpen: false, barOpen: true, faqMore: false, vt: 0, dur: 0, playing: true, heroP: 0, onHero: true }; }
   componentDidMount() {
     let reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     this.onScroll = () => {
@@ -810,6 +811,9 @@ class Component extends DCLogic {
         const se = document.scrollingElement || document.documentElement;
         const hp = reduce ? 1 : Math.max(0, Math.min(1, se.scrollTop / 160));
         if (Math.abs(hp - this.state.heroP) > 0.01) this.setState({ heroP: hp });
+        const sec = document.getElementById('mtop');
+        const onHero = sec ? sec.getBoundingClientRect().bottom > 56 : false;
+        if (onHero !== this.state.onHero) this.setState({ onHero });
       });
     };
     window.addEventListener('scroll', this.onScroll, { passive: true });
@@ -830,6 +834,7 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
       dashes, smallDashes,
       leftLabel: 'Your clothes', rightLabel: 'Arriving',
+      ...(() => { const dark = this.state.onHero && !this.state.menuOpen; return { hdrBg: dark ? 'rgba(10,10,10,0)' : 'rgba(255,255,255,0.92)', hdrBlur: dark ? 'none' : 'blur(12px)', hdrLine: dark ? 'rgba(255,255,255,0)' : 'rgba(0,0,0,0.06)', hdrFg: dark ? '#FFFFFF' : '#0A0A0A' }; })(),
       heroTextOp: this.state.heroP.toFixed(2), heroTextY: ((1 - this.state.heroP) * 24).toFixed(1), heroTextPE: this.state.heroP > 0.3 ? 'auto' : 'none',
       spinClass: this.state.playing ? 'spin' : '',
       timeLabel: fmt(this.state.vt) + ' / ' + fmt(this.state.dur),
