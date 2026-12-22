@@ -13,35 +13,83 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../base.css?v=20261213n" />
   <link rel="stylesheet" href="../styles.css?v=20261210k" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+  <link rel="stylesheet" href="../snap.css?v=20261222" />
+  <style>
+    .mk-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; padding: 96px 0 72px; }
+    .mk-sub { margin-top: 6px; font-size: 13px; color: var(--b400); }
+    .mk-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .mk-btns .btn { height: 50px; padding: 0 24px; gap: 10px; }
+    .mk-vis { position: relative; height: 360px; background: linear-gradient(180deg, #F4F4F5, #E9E9EE); display: flex; align-items: center; justify-content: center; gap: 28px; }
+    .mk-vis .label { margin: 0; }
+    .mk-vis p { position: absolute; left: 20px; bottom: 16px; font-family: var(--mono); font-size: 10px; color: var(--b400); }
+    .mk-load { position: relative; animation: mkspin 2.4s linear infinite; }
+    .mk-load span { position: absolute; top: 0; border-radius: 2px; background: var(--blue); }
+    @keyframes mkspin { to { transform: rotate(360deg); } }
+    .mk-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px; padding-bottom: 28px; }
+    .mk-head h2 { font-size: 22px; }
+    .mk-head p { font-family: var(--mono); font-size: 10px; color: var(--b400); }
+    .mk-svc { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; padding: 56px 0; border-top: 1px solid var(--b200); }
+    .mk-panel { position: relative; overflow: hidden; background: var(--blue); color: #fff; padding: 40px 36px 120px; min-height: 340px; }
+    .mk-no { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; opacity: .8; margin-bottom: 10px; }
+    .mk-kind { font-size: 13px; color: rgba(255,255,255,.85); }
+    .mk-panel h2 { margin-top: 4px; font-size: 24px; line-height: 1.4; }
+    .mk-panel svg { position: absolute; left: 36px; right: 36px; bottom: 0; width: calc(100% - 72px); height: 96px; }
+    .mk-panel text { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; font-size: 92px; fill: rgba(255,255,255,.16); }
+    .mk-body { padding-top: 8px; }
+    .mk-why { font-size: 15px; color: var(--b600); line-height: 1.7; }
+    .mk-body ul { list-style: none; margin-top: 20px; border-top: 1px solid var(--b800); }
+    .mk-body li { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--b200); font-size: 15px; }
+    .mk-body li span { width: 14px; height: 2px; background: var(--blue); flex: none; }
+    .mk-fit { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; margin-top: 20px; font-size: 13px; color: var(--b600); }
+    .mk-fit b { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); }
+    .mk-cta { margin-top: 40px; background: var(--b800); color: #fff; text-align: center; padding: 96px 24px; display: flex; flex-direction: column; align-items: center; }
+    .mk-cta h2 { margin-top: 24px; font-size: 22px; line-height: 1.5; }
+    .mk-blue { display: inline-flex; align-items: center; gap: 10px; height: 48px; margin-top: 26px; padding: 0 22px; background: var(--blue); color: #fff; text-decoration: none; font-size: 14px; font-weight: 500; transition: background .3s, color .3s; }
+    .mk-blue:hover { background: #fff; color: var(--b800); }
+    .mk-cta p { margin-top: 14px; font-family: var(--mono); font-size: 10px; color: #B8B8B8; }
+    @media (max-width: 860px) {
+      .mk-hero { grid-template-columns: 1fr; padding: 40px 0 32px; gap: 32px; }
+      .mk-vis { display: none; }
+      .mk-btns .btn { flex: 1 1 100%; }
+      .mk-svc { grid-template-columns: 1fr; gap: 20px; padding: 36px 0; }
+      .mk-panel { padding: 28px 22px 88px; min-height: 200px; }
+      .mk-panel h2 { font-size: 20px; }
+      .mk-panel svg { left: 22px; right: 22px; width: calc(100% - 44px); height: 64px; }
+      .mk-cta { padding: 72px 20px; }
+      .mk-cta h2 { font-size: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .mk-load { animation: none; } }
+  </style>
 </head>
 <body data-page="marketing">
   <header id="site-header" class="nav"></header>
-  <main class="cta">
-    <section class="section">
-      <div class="wrap center">
-        <h1 class="nudge"><span>잘 만든 옷, 누가 보게 될까요?</span><span>보여지는 곳까지 함께합니다</span></h1>
+  <main>
+    <section class="wrap mk-hero">
+      <div>
+        <span class="label">Marketing</span>
+        <h1>잘 만든 옷, 누가 보게 될까요?<br />보여지는 곳까지 함께합니다</h1>
         <p class="body">패키지 소재를 그대로 이어 써도,<br />마케팅만 맡기셔도 좋습니다.</p>
-        <p class="body">시즌 오픈 룩북과 마케팅을 함께 맡기실 수 있어요.</p>
-        <div class="btn-row"><a class="btn" href="../contact/?topic=marketing">마케팅 상담 신청</a></div>
+        <p class="mk-sub">시즌 오픈 룩북과 마케팅을 함께 맡기실 수 있어요.</p>
+        <div class="mk-btns"><a class="btn" href="../contact/?topic=marketing">마케팅 상담 신청 <span aria-hidden="true">→</span></a><a class="btn btn-gray" href="../">콘텐츠부터 만들기</a></div>
       </div>
+      <div class="mk-vis" aria-hidden="true"><span class="label">Your clothes</span><div class="mk-load" aria-hidden="true" style="width:44px;height:44px"><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(0.0deg);opacity:0.20"></span><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(22.5deg);opacity:0.25"></span><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(45.0deg);opacity:0.31"></span><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(67.5deg);opacity:0.36"></span><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(90.0deg);opacity:0.41"></span><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(112.5deg);opacity:0.47"></span><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(135.0deg);opacity:0.52"></span><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(157.5deg);opacity:0.57"></span><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(180.0deg);opacity:0.63"></span><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(202.5deg);opacity:0.68"></span><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(225.0deg);opacity:0.73"></span><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(247.5deg);opacity:0.79"></span><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(270.0deg);opacity:0.84"></span><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(292.5deg);opacity:0.89"></span><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(315.0deg);opacity:0.95"></span><span style="left:20px;width:4px;height:11px;transform-origin:2px 22px;transform:rotate(337.5deg);opacity:1.00"></span></div><span class="label">Being seen</span><p>META · NAVER · COMMUNITY · INFLUENCER</p></div>
     </section>
-    <section class="section wrap">
-      <article class="svc" data-reveal>
-        <div><p class="k">01</p><p class="name">메타 광고 · 네이버 검색광고</p><h2 class="t">소재부터 광고 운영까지</h2><p class="why">광고는 시작했는데 옷의 매력이 소재에 담기지 않아, 무엇을 바꿀지 막막할 때가 있습니다.</p></div>
-        <div><ul><li>메타 광고 세팅과 운영</li><li>네이버 검색광고 운영</li><li>의류 콘텐츠를 광고 소재로 연결</li></ul><p class="fit">이런 브랜드에 권합니다 · 광고를 하고 싶은데 쓸 만한 소재가 부족한 곳</p></div>
-      </article>
-      <article class="svc" data-reveal>
-        <div id="community"><p class="k">02</p><p class="name">커뮤니티 바이럴 · 체험단</p><h2 class="t">광고에 이야기를 더합니다</h2><p class="why">광고로 만난 옷에 후기와 이야기가 더해지면, 고객은 한 번 더 확신합니다.</p></div>
-        <div><ul><li>바이럴 콘텐츠 제작</li><li>커뮤니티 바이럴 원고 작성</li><li>체험단 연결</li></ul><p class="fit">이런 브랜드에 권합니다 · 이름은 알렸지만 후기와 입소문이 부족한 곳</p></div>
-      </article>
-      <article class="svc" data-reveal>
-        <div id="influencer"><p class="k">03</p><p class="name">인플루언서 마케팅</p><h2 class="t">브랜드에 어울리는 인플루언서</h2><p class="why">팔로워 수만 보고 고르면 브랜드 분위기와 맞지 않는 콘텐츠가 나오기 쉽습니다.</p></div>
-        <div><ul><li>브랜드 분위기에 맞는 인플루언서 찾기</li><li>섭외 제안</li><li>조건 조율</li></ul><p class="fit">이런 브랜드에 권합니다 · 브랜드의 결을 지키며 함께하고 싶은 곳</p></div>
-      </article>
+    <section class="wrap mk-list">
+      <div class="mk-head"><div><span class="label">What we do</span><h2>세 가지로 함께합니다</h2></div><p>상담 후 안내 · 필요한 것만 골라 맡기세요</p></div>
+      <article class="mk-svc" data-reveal><div class="mk-panel"><p class="mk-no">01 · Meta · Naver</p><p class="mk-kind">메타 광고 · 네이버 검색광고</p><h2>소재부터 광고 운영까지</h2><svg aria-hidden="true" viewBox="0 0 300 72" preserveAspectRatio="xMinYMax meet"><text x="0" y="83" textLength="300" lengthAdjust="spacingAndGlyphs">META</text></svg></div><div class="mk-body"><p class="mk-why">광고는 시작했는데 옷의 매력이 소재에 담기지 않아,<br>무엇을 바꿀지 막막할 때가 있습니다.</p><ul><li><span aria-hidden="true"></span>메타 광고 세팅과 운영</li><li><span aria-hidden="true"></span>네이버 검색광고 운영</li><li><span aria-hidden="true"></span>의류 콘텐츠를 광고 소재로 연결</li></ul><p class="mk-fit"><b>Fit</b>이런 브랜드에 권합니다 · 광고를 하고 싶은데 쓸 만한 소재가 부족한 곳</p></div></article>
+<article class="mk-svc" data-reveal id="community"><div class="mk-panel"><p class="mk-no">02 · Viral · Review</p><p class="mk-kind">커뮤니티 바이럴 · 체험단</p><h2>광고에 이야기를 더합니다</h2><svg aria-hidden="true" viewBox="0 0 300 72" preserveAspectRatio="xMinYMax meet"><text x="0" y="83" textLength="300" lengthAdjust="spacingAndGlyphs">VIRAL</text></svg></div><div class="mk-body"><p class="mk-why">광고로 만난 옷에 후기와 이야기가 더해지면,<br>고객은 한 번 더 확신합니다.</p><ul><li><span aria-hidden="true"></span>바이럴 콘텐츠 제작</li><li><span aria-hidden="true"></span>커뮤니티 바이럴 원고 작성</li><li><span aria-hidden="true"></span>체험단 연결</li></ul><p class="mk-fit"><b>Fit</b>이런 브랜드에 권합니다 · 이름은 알렸지만 후기와 입소문이 부족한 곳</p></div></article>
+<article class="mk-svc" data-reveal id="influencer"><div class="mk-panel"><p class="mk-no">03 · Influencer</p><p class="mk-kind">인플루언서 마케팅</p><h2>브랜드에 어울리는 인플루언서</h2><svg aria-hidden="true" viewBox="0 0 300 72" preserveAspectRatio="xMinYMax meet"><text x="0" y="83" textLength="300" lengthAdjust="spacingAndGlyphs">CREATOR</text></svg></div><div class="mk-body"><p class="mk-why">팔로워 수만 보고 고르면<br>브랜드 분위기와 맞지 않는 콘텐츠가 나오기 쉽습니다.</p><ul><li><span aria-hidden="true"></span>브랜드 분위기에 맞는 인플루언서 찾기</li><li><span aria-hidden="true"></span>섭외 제안</li><li><span aria-hidden="true"></span>조건 조율</li></ul><p class="mk-fit"><b>Fit</b>이런 브랜드에 권합니다 · 브랜드의 결을 지키며 함께하고 싶은 곳</p></div></article>
+    </section>
+    <section class="mk-cta">
+      <div class="mk-load" aria-hidden="true" style="width:36px;height:36px"><span style="left:16px;width:4px;height:9px;transform-origin:2px 18px;transform:rotate(0.0deg);opacity:0.20"></span><span style="left:16px;width:4px;height:9px;transform-origin:2px 18px;transform:rotate(30.0deg);opacity:0.27"></span><span style="left:16px;width:4px;height:9px;transform-origin:2px 18px;transform:rotate(60.0deg);opacity:0.35"></span><span style="left:16px;width:4px;height:9px;transform-origin:2px 18px;transform:rotate(90.0deg);opacity:0.42"></span><span style="left:16px;width:4px;height:9px;transform-origin:2px 18px;transform:rotate(120.0deg);opacity:0.49"></span><span style="left:16px;width:4px;height:9px;transform-origin:2px 18px;transform:rotate(150.0deg);opacity:0.56"></span><span style="left:16px;width:4px;height:9px;transform-origin:2px 18px;transform:rotate(180.0deg);opacity:0.64"></span><span style="left:16px;width:4px;height:9px;transform-origin:2px 18px;transform:rotate(210.0deg);opacity:0.71"></span><span style="left:16px;width:4px;height:9px;transform-origin:2px 18px;transform:rotate(240.0deg);opacity:0.78"></span><span style="left:16px;width:4px;height:9px;transform-origin:2px 18px;transform:rotate(270.0deg);opacity:0.85"></span><span style="left:16px;width:4px;height:9px;transform-origin:2px 18px;transform:rotate(300.0deg);opacity:0.93"></span><span style="left:16px;width:4px;height:9px;transform-origin:2px 18px;transform:rotate(330.0deg);opacity:1.00"></span></div>
+      <h2>만든 콘텐츠가<br />보여지는 곳까지, 함께 가겠습니다</h2>
+      <a class="mk-blue" href="../contact/?topic=marketing">마케팅 상담 신청 <span aria-hidden="true">→</span></a>
+      <p>룩북 패키지와 함께 상담할 수 있어요</p>
     </section>
   </main>
 
   <footer id="site-footer" class="footer"></footer>
-  <script src="../site.js?v=20261221" data-root="../"></script>
+  <script src="../site.js?v=20261222" data-root="../"></script>
 </body>
 </html>

@@ -149,7 +149,7 @@ function renderGarment() {
 }
 function exampleSvg(id) { // 예시 사진 자리: 그림의 그 부위를 확대
   const whole = { full_front: "front", full_back: "back", full_side: "front" }[id];
-  if (whole) return `<div class="ex"><svg viewBox="0 0 400 440"><path d="${draw[whole].outline}" fill="rgba(47,107,255,.18)" stroke="#0b0b0b" stroke-width="9" ${id === "full_side" ? 'transform="translate(200 0) scale(.45 1) translate(-200 0)"' : ""}/></svg><span>예시</span></div>`;
+  if (whole) return `<div class="ex"><svg viewBox="0 0 400 440"><path d="${draw[whole].outline}" fill="rgba(43,43,255,.10)" stroke="#0A0A0A" stroke-width="4" ${id === "full_side" ? 'transform="translate(200 0) scale(.45 1) translate(-200 0)"' : ""}/></svg><span>예시</span></div>`;
   const fc = draw.front.regions[id] ? "front" : draw.back.regions[id] ? "back" : null;
   if (!fc) return "";
   const tmp = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -157,7 +157,7 @@ function exampleSvg(id) { // 예시 사진 자리: 그림의 그 부위를 확�
   tmp.innerHTML = draw[fc].regions[id].map((d) => `<path d="${d}"/>`).join("");
   const b = tmp.getBBox(); tmp.remove();
   const pad = Math.max(b.width, b.height) * 0.6 + 14, cx = b.x + b.width / 2, cy = b.y + b.height / 2, w = Math.max(b.width, b.height) + pad * 2;
-  return `<div class="ex"><svg viewBox="${cx - w / 2} ${cy - w / 2} ${w} ${w}"><path d="${draw[fc].outline}" fill="#fff" stroke="#0b0b0b" stroke-width="5"/>${draw[fc].regions[id].map((d) => `<path d="${d}" fill="rgba(47,107,255,.35)" stroke="#2f6bff" stroke-width="2"/>`).join("")}</svg><span>예시</span></div>`;
+  return `<div class="ex"><svg viewBox="${cx - w / 2} ${cy - w / 2} ${w} ${w}"><path d="${draw[fc].outline}" fill="#fff" stroke="#0A0A0A" stroke-width="2.6"/>${draw[fc].regions[id].map((d) => `<path d="${d}" fill="rgba(43,43,255,.28)" stroke="#2B2BFF" stroke-width="1.6"/>`).join("")}</svg><span>예시</span></div>`;
 }
 const NEED = { req: "필수", ifany: "있으면 필수", opt: "선택" };
 function addHead(s) { // 부위 추가 칸: 이름 고르기 + 보는 방향
