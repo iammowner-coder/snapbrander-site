@@ -460,10 +460,6 @@ details[open] .plus{transform:rotate(45deg)}
 </nav>
 </footer>
 
-<!-- 하단 고정 신청 바 -->
-<sc-if value="{{barOpen}}" hint-placeholder-val="{{ true }}">
-<div style="position: sticky; bottom: 20px; z-index: 20; width: fit-content; margin: -76px auto 20px; display: flex; align-items: center; gap: 14px; height: 56px; padding: 0 6px 0 22px; border-radius: 28px; background: rgba(10,10,10,0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #FFFFFF"><span style="font-size: 13px"><b style="font-weight: 600">풀 패키지 399,000원</b> <span style="color: #B8B8B8">· 12월 한정 · 5영업일 이내</span></span><a href="./upload/?pkg=full" style="display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 22px; background: #2B2BFF; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 500">신청하기</a><button type="button" class="barx" onClick="{{closeBar}}" aria-label="신청 바 닫기" style="width: 44px; height: 44px; border: 0; background: none; color: #8A8A8A; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button></div>
-</sc-if>
 
 </div></template>
 <template id="tpl-m"><div style="width: 390px; background: #FFFFFF; color: #0A0A0A; font-family: 'Pretendard', sans-serif; font-size: 14px; line-height: 1.65; word-break: keep-all; position: relative">
@@ -627,13 +623,6 @@ details[open] .plus{transform:rotate(45deg)}
 <nav aria-label="하단 메뉴" style="display: flex; gap: 16px"><a href="./guide/" style="color: #5C5C5C">이용 안내</a><a href="./status/" style="color: #5C5C5C">내 신청 보기</a><a href="./privacy/" style="color: #5C5C5C">개인정보처리방침</a></nav>
 </footer>
 
-<!-- 하단 고정 신청 바 -->
-<sc-if value="{{barOpen}}" hint-placeholder-val="{{ true }}">
-<div style="position: sticky; bottom: 12px; z-index: 8; margin: -76px 12px 12px; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 2px 0 18px; border-radius: 26px; background: rgba(10,10,10,0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #FFFFFF">
-<span style="flex: 1; font-size: 12px"><b style="font-weight: 600">풀 패키지 399,000원</b> <span style="color: #B8B8B8">· 12월 한정</span></span>
-<a href="./upload/?pkg=full" style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 20px; background: #2B2BFF; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 500">신청하기</a><button type="button" class="barx" onClick="{{closeBar}}" aria-label="신청 바 닫기" style="width: 40px; height: 44px; margin-left: -6px; border: 0; background: none; color: #8A8A8A; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
-</div>
-</sc-if>
 
 </div></template>
 <script src="assets/landing/runtime.js"></script>
