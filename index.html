@@ -481,21 +481,24 @@ details[open] .plus{transform:rotate(45deg)}
 </sc-if>
 
 <!-- 히어로 -->
-<section id="mtop" style="position: relative; height: 680px; height: max(600px, min(100svh - 32px, 860px)); overflow: hidden; background: #0A0A0A; margin-top: -56px">
+<div id="mtopw" style="position: relative; margin-top: -56px; height: calc(680px + 260px); height: calc(max(600px, min(100svh, 900px)) + 260px)">
+<section id="mtop" style="position: sticky; top: 0; height: 680px; height: max(600px, min(100svh, 900px)); overflow: hidden; background: #0A0A0A">
 <video ref="{{setVideo}}" src="assets/landing/hero.mp4" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" onTimeUpdate="{{onTime}}" onLoadedMetadata="{{onMeta}}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%"></video>
 
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 380px; background: linear-gradient(to bottom, rgba(10,10,10,0) 0%, rgba(10,10,10,0.55) 45%, rgba(10,10,10,0.88) 100%)"></div>
-<div style="position: absolute; left: 0; right: 0; top: 230px; display: flex; flex-direction: column; align-items: center; gap: 14px">
-<p style="margin: 0; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; color: #2B2BFF; font-size: 11px">Your clothes</p>
-<div aria-label="당신의 옷을 입고 오는 중" role="img" class="{{spinClass}}" style="position: relative; width: 52px; height: 52px">
-<sc-for list="{{dashes}}" as="d" hint-placeholder-count="16"><span style="position: absolute; left: 24px; top: 0; width: 4px; height: 12px; border-radius: 2px; background: #2B2BFF; transform-origin: 2px 26px; transform: rotate({{d.deg}}deg); opacity: {{d.op}}"></span></sc-for>
+<div style="position: absolute; left: 20px; right: 20px; top: 46%; transform: translateY(-50%); display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<p style="margin: 0; flex: 1; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; color: #2B2BFF">{{leftLabel}}</p>
+<div aria-label="당신의 옷을 입고 오는 중" role="img" class="{{spinClass}}" style="position: relative; width: 36px; height: 36px; flex: none">
+<sc-for list="{{dashes}}" as="d" hint-placeholder-count="16"><span style="position: absolute; left: 16.5px; top: 0; width: 3px; height: 9px; border-radius: 1.5px; background: #2B2BFF; transform-origin: 1.5px 18px; transform: rotate({{d.deg}}deg); opacity: {{d.op}}"></span></sc-for>
 </div>
-<p style="margin: 0; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; color: #2B2BFF; font-size: 11px">Arriving</p>
+<p style="margin: 0; flex: 1; text-align: right; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; color: #2B2BFF">{{rightLabel}}</p>
 </div>
-<div style="position: absolute; left: 20px; right: 20px; bottom: 28px">
-<h1 style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.45; color: #FFFFFF">대충 찍은 옷 사진 한 장,<br>그 옷을 입은 당신의 브랜드가<br>찾아옵니다.</h1>
-<p style="margin: 8px 0 0; font-size: 13px; color: rgba(255,255,255,0.78)">휴대폰으로 찍어 보내 주세요.<br>누끼컷 7, 컨셉샷 5, 숏폼 1편으로<br>5영업일 안에 도착합니다.</p>
-<a href="./upload/" style="display: flex; align-items: center; justify-content: center; height: 50px; margin-top: 18px; background: #FFFFFF; color: #0A0A0A; text-decoration: none; font-size: 14px; font-weight: 500">사진 올리고 신청하기</a>
+<div style="position: absolute; left: 20px; right: 20px; bottom: 52px">
+<div style="opacity: {{heroTextOp}}; transform: translateY({{heroTextY}}px); transition: opacity .35s ease, transform .35s ease; pointer-events: {{heroTextPE}}">
+<h1 style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.45; color: #FFFFFF">대충 찍은 옷 사진 한 장,<br>그 옷을 입은 당신의 브랜드가<br>찾아옵니다.</h1>
+<p style="margin: 6px 0 0; font-size: 12px; line-height: 1.6; color: rgba(255,255,255,0.78)">휴대폰으로 찍어 보내 주세요.<br>누끼컷 7, 컨셉샷 5, 숏폼 1편으로<br>5영업일 안에 도착합니다.</p>
+<a href="./upload/" style="display: flex; align-items: center; justify-content: center; height: 44px; margin-top: 14px; background: #FFFFFF; color: #0A0A0A; text-decoration: none; font-size: 13px; font-weight: 500">사진 올리고 신청하기</a>
+</div>
 <div style="display: flex; align-items: center; gap: 6px; margin-top: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 10px">
 <button type="button" onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="width: 44px; height: 44px; margin-left: -14px; border: 0; background: none; color: #FFFFFF; cursor: pointer; display: inline-flex; align-items: center; justify-content: center">
 <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="2.6" height="10" fill="currentColor"></rect><rect x="7.4" y="1" width="2.6" height="10" fill="currentColor"></rect></svg></sc-if>
@@ -506,6 +509,7 @@ details[open] .plus{transform:rotate(45deg)}
 </div>
 </div>
 </section>
+</div>
 
 <!-- 시즌 스트립 -->
 <section aria-label="작업 예시" style="background: #F4F4F5; padding: 40px 0 40px">
@@ -796,8 +800,20 @@ return Component;
 })(),
 m: (() => {
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { tab: 'concept', menuOpen: false, barOpen: true, faqMore: false, vt: 0, dur: 0, playing: true }; }
+  constructor(props) { super(props); this.state = { tab: 'concept', menuOpen: false, barOpen: true, faqMore: false, vt: 0, dur: 0, playing: true, heroP: 0 }; }
   componentDidMount() {
+    let reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    this.onScroll = () => {
+      if (this.raf) return;
+      this.raf = requestAnimationFrame(() => {
+        this.raf = 0;
+        const se = document.scrollingElement || document.documentElement;
+        const hp = reduce ? 1 : Math.max(0, Math.min(1, se.scrollTop / 160));
+        if (Math.abs(hp - this.state.heroP) > 0.01) this.setState({ heroP: hp });
+      });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onScroll();
     try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ playing: false }); if (this.video) this.video.pause(); } } catch (e) {}
   }
   renderVals() {
@@ -813,6 +829,8 @@ class Component extends DCLogic {
       barOpen: this.state.barOpen, closeBar: () => this.setState({ barOpen: false }),
       toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
       dashes, smallDashes,
+      leftLabel: 'Your clothes', rightLabel: 'Arriving',
+      heroTextOp: this.state.heroP.toFixed(2), heroTextY: ((1 - this.state.heroP) * 24).toFixed(1), heroTextPE: this.state.heroP > 0.3 ? 'auto' : 'none',
       spinClass: this.state.playing ? 'spin' : '',
       timeLabel: fmt(this.state.vt) + ' / ' + fmt(this.state.dur),
       progress: this.state.dur ? Math.min(100, (this.state.vt / this.state.dur) * 100).toFixed(1) : 0,
