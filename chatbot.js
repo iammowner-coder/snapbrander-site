@@ -200,6 +200,9 @@
  #sbBot .sb-fab .txt{display:none}
  #sbBot[data-open="true"]{left:0;right:0;bottom:0 !important}
  #sbBot .sb-panel{width:100%;height:min(82vh,640px);height:min(82svh,640px);border-left:0;border-right:0;border-bottom:0}
+ #sbBot form{padding:12px 16px 8px}
+ #sbBot .sb-foot{padding:0 18px calc(22px + env(safe-area-inset-bottom, 0px));text-align:center}
+ #sbBot .sb-log{padding:16px 16px 10px}
 }
 @media (prefers-reduced-motion:reduce){#sbBot .sb-panel,#sbBot .typing i,#sbBot .sb-fab .mark{animation:none}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
