@@ -64,3 +64,19 @@
 #set[data-in] .cr[data-tab="concept"],#set[data-in] .cr[data-tab="video"]{transform:translateX(40px)}
 #mset[data-in] .mclients[data-tab="concept"],#mset[data-in] .mclients[data-tab="video"]{opacity:0;max-height:0;margin-top:14px;margin-bottom:0;transform:translateY(-12px)}
 @media (prefers-reduced-motion:reduce){.layer,.stage,#set .client,#mset .mclients{transition:none !important}.layer img,.sweep,.swap{animation:none !important}.grid4 button{transition:none !important}}
+/* 누끼컷: 결과 상자의 테두리·그림자 없이 카드 바탕에 자연스럽게 녹아들게 */
+.stage{transition:width .6s cubic-bezier(.4,0,.2,1),box-shadow .5s,border-radius .5s,background .5s}
+.stage[data-tab="cutout"]{box-shadow:none !important;border-radius:0;background:transparent}
+.stage .l-cutout{background:transparent;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
+/* 보내주신 사진: 평소엔 숨기고 버튼을 누르면 보인다 (누끼컷 탭에서만) */
+.origBtn{display:inline-flex;align-items:center;gap:10px;height:32px;margin:12px auto 0;padding:0 14px;border:1px solid #D4D4D8;border-radius:16px;background:transparent;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#3A3A3A;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.origBtn:hover,.origBtn[aria-expanded="true"]{border-color:#2B2BFF;color:#2B2BFF}
+.origBtn[data-tab="concept"],.origBtn[data-tab="video"]{display:none}
+#set[data-in] .client[data-orig="closed"]{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s,transform .5s,visibility 0s .5s}
+#set[data-in] .cl[data-orig="closed"]{transform:translateX(-40px)}
+#set[data-in] .cr[data-orig="closed"]{transform:translateX(40px)}
+#set[data-in] .client[data-orig="open"][data-tab="cutout"]{visibility:visible;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s}
+#mset .origBtn{display:flex;margin:10px auto 0}
+#mset .origBtn[data-tab="concept"],#mset .origBtn[data-tab="video"]{display:none}
+#mset .mclients{margin:14px 0}
+#mset[data-in] .mclients[data-orig="closed"]{opacity:0;max-height:0;margin-top:0;margin-bottom:14px;transform:translateY(-8px)}

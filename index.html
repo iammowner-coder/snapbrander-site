@@ -118,7 +118,7 @@ details[open] .plus{transform:rotate(45deg)}
 .mq2{display:flex;width:max-content;animation:mq 112s linear infinite}.look{transition:transform .4s}.look:hover{transform:translateY(-4px)}.scan{position:absolute;left:0;right:0;height:1px;background:rgba(43,43,255,.7);box-shadow:0 0 10px rgba(43,43,255,.45);animation:scan 5s ease-in-out infinite}@keyframes scan{0%{top:12%;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:88%;opacity:0}}.mq2:hover{animation-play-state:paused}.ftBro{transition:background .2s ease}.ftBro:hover{background:#0A0A0A !important}.look .bw{filter:grayscale(1) contrast(1.04)}.look .col{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.4,0,.2,1)}.look:hover .col{clip-path:inset(0 0 0 0)}.look .scan{animation:none;top:0;opacity:0;z-index:2}.look:hover .scan{animation:scanDown 1.1s cubic-bezier(.4,0,.2,1) forwards}@keyframes scanDown{0%{top:0;opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}@media (prefers-reduced-motion: reduce){.look .col{transition:none}}.mkt .mkt-dot{transition:transform .3s,background .3s}.mkt:hover .mkt-dot,.mkt:focus-visible .mkt-dot{transform:translateX(4px)}.mkt:hover h2,.mkt:focus-visible h2{color:#2B2BFF}.mkt h2{transition:color .3s}.promo-btn{transition:background .3s,color .3s}.promo-btn:hover,.promo-btn:focus-visible{background:#0A0A0A !important;color:#FFFFFF !important}.barx{transition:color .3s}.barx:hover{color:#FFFFFF !important}
 .faqbtn{transition:border-color .3s,color .3s}.faqbtn:hover,.faqbtn:focus-visible{border-color:#2B2BFF !important;color:#2B2BFF !important}
 </style>
-<link rel="stylesheet" href="work.css">
+<link rel="stylesheet" href="work.css?v=20261223b">
 </head>
 <body>
 <div id="app"></div>
@@ -212,20 +212,21 @@ details[open] .plus{transform:rotate(45deg)}
 </sc-for>
 </div>
 <div class="setgrid">
-<figure class="client cl" data-tab="{{tabKey}}" style="margin: 0; text-align: center">
+<figure class="client cl" data-tab="{{tabKey}}" data-orig="{{origKey}}" style="margin: 0; text-align: center">
 <span class="shot" data-tab="{{tabKey}}"><img src="assets/work/set-front.webp" alt="업체가 휴대폰으로 찍어 보낸 옷 앞면" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
 <figcaption style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px">보내주신 사진 · 앞</figcaption>
 </figure>
 <figure style="margin: 0; text-align: center">
 <div class="stage" data-tab="{{tabKey}}">
-<div class="layer l-cutout"><iframe src="assets/tee3d/index.html?v=2" title="돌려 볼 수 있는 3D 누끼컷" loading="lazy"></iframe></div>
+<div class="layer l-cutout"><iframe src="assets/tee3d/index.html?v=3&amp;bg={{teeBg}}" title="돌려 볼 수 있는 3D 누끼컷" loading="lazy"></iframe></div>
 <div class="layer l-concept"><div class="grid4"><button type="button" aria-label="컨셉샷 2 크게 보기"><img src="assets/work/set-c2.webp" alt="그 옷을 입은 모델 컨셉샷 2"></button><button type="button" aria-label="컨셉샷 1 크게 보기"><img src="assets/work/set-c1.webp" alt="그 옷을 입은 모델 컨셉샷 1"></button><button type="button" aria-label="컨셉샷 3 크게 보기"><img src="assets/work/set-c3.webp" alt="그 옷을 입은 모델 컨셉샷 3"></button><button type="button" aria-label="컨셉샷 4 크게 보기"><img src="assets/work/set-c4.webp" alt="그 옷을 입은 모델 컨셉샷 4"></button></div></div>
 <div class="layer l-video"><video src="assets/work/set-video.mp4" poster="assets/work/set-video.webp" muted="{{ true }}" loop="{{ true }}" preload="metadata" playsInline="{{ true }}" style="display: block; width: 100%; height: 100%; object-fit: cover"></video></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
 <figcaption class="swap" data-tab="{{tabKey}}" style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #2B2BFF">{{centerCaption}}</figcaption>
+<button type="button" class="origBtn" data-tab="{{tabKey}}" aria-expanded="{{origExp}}" onClick="{{toggleOrig}}"><span>{{origLabel}}</span><span aria-hidden="true">{{origSign}}</span></button>
 </figure>
-<figure class="client cr" data-tab="{{tabKey}}" style="margin: 0; text-align: center">
+<figure class="client cr" data-tab="{{tabKey}}" data-orig="{{origKey}}" style="margin: 0; text-align: center">
 <span class="shot" data-tab="{{tabKey}}"><img src="assets/work/set-back.webp" alt="업체가 휴대폰으로 찍어 보낸 옷 뒷면" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
 <figcaption style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px">보내주신 사진 · 뒤</figcaption>
 </figure>
@@ -517,14 +518,15 @@ details[open] .plus{transform:rotate(45deg)}
 <button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="min-height: 44px; padding: 0 2px; border: 0; border-bottom: 1px solid {{t.line}}; background: none; font-family: 'Pretendard', sans-serif; font-weight: 600; font-size: 13px; color: {{t.color}}; cursor: pointer">{{t.label}}</button>
 </sc-for>
 </div>
-<div class="mclients" data-tab="{{tabKey}}"><span class="shot" data-tab="{{tabKey}}"><img src="assets/work/set-front.webp" alt="업체가 찍어 보낸 옷 앞면" style="display: block; width: 100%; height: 100%; object-fit: cover"></span><span class="shot" data-tab="{{tabKey}}"><img src="assets/work/set-back.webp" alt="업체가 찍어 보낸 옷 뒷면" style="display: block; width: 100%; height: 100%; object-fit: cover"></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #5C5C5C">보내주신 사진<br>↓ 완성본</span></div>
 <div class="stage" data-tab="{{tabKey}}">
-<div class="layer l-cutout"><iframe src="assets/tee3d/index.html?v=2" title="돌려 볼 수 있는 3D 누끼컷" loading="lazy"></iframe></div>
+<div class="layer l-cutout"><iframe src="assets/tee3d/index.html?v=3&amp;bg={{teeBg}}" title="돌려 볼 수 있는 3D 누끼컷" loading="lazy"></iframe></div>
 <div class="layer l-concept"><div class="grid4"><button type="button" aria-label="컨셉샷 2 크게 보기"><img src="assets/work/set-c2.webp" alt="그 옷을 입은 모델 컨셉샷 2"></button><button type="button" aria-label="컨셉샷 1 크게 보기"><img src="assets/work/set-c1.webp" alt="그 옷을 입은 모델 컨셉샷 1"></button><button type="button" aria-label="컨셉샷 3 크게 보기"><img src="assets/work/set-c3.webp" alt="그 옷을 입은 모델 컨셉샷 3"></button><button type="button" aria-label="컨셉샷 4 크게 보기"><img src="assets/work/set-c4.webp" alt="그 옷을 입은 모델 컨셉샷 4"></button></div></div>
 <div class="layer l-video"><video src="assets/work/set-video.mp4" poster="assets/work/set-video.webp" muted="{{ true }}" loop="{{ true }}" preload="metadata" playsInline="{{ true }}" style="display: block; width: 100%; height: 100%; object-fit: cover"></video></div>
 <span class="sweep" aria-hidden="true"></span>
 </div>
-<p class="swap" data-tab="{{tabKey}}" style="margin: 0 0 14px; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #2B2BFF">{{centerCaption}}</p>
+<p class="swap" data-tab="{{tabKey}}" style="margin: 10px 0 0; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #2B2BFF">{{centerCaption}}</p>
+<button type="button" class="origBtn" data-tab="{{tabKey}}" aria-expanded="{{origExp}}" onClick="{{toggleOrig}}"><span>{{origLabel}}</span><span aria-hidden="true">{{origSign}}</span></button>
+<div class="mclients" data-tab="{{tabKey}}" data-orig="{{origKey}}"><span class="shot" data-tab="{{tabKey}}"><img src="assets/work/set-front.webp" alt="업체가 찍어 보낸 옷 앞면" style="display: block; width: 100%; height: 100%; object-fit: cover"></span><span class="shot" data-tab="{{tabKey}}"><img src="assets/work/set-back.webp" alt="업체가 찍어 보낸 옷 뒷면" style="display: block; width: 100%; height: 100%; object-fit: cover"></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #5C5C5C">보내주신 사진<br>앞 · 뒤</span></div>
 <div class="swap" data-tab="{{tabKey}}" style="background: #FFFFFF; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px">
 <div>
 <p style="margin: 0; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase">{{pc.label}}</p>
@@ -637,7 +639,7 @@ pc: (() => {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { phase: 4, tab: 'cutout', reveal: 15, calcOpen: false, priceIn: true, barOpen: true, faqMore: false, heroP: 1, mp: 0, vt: 0, dur: 0, playing: true, counts: { full: 1, image: 0, content: 0, nukki: 0, concept: 0 } };
+    this.state = { phase: 4, tab: 'cutout', orig: false, reveal: 15, calcOpen: false, priceIn: true, barOpen: true, faqMore: false, heroP: 1, mp: 0, vt: 0, dur: 0, playing: true, counts: { full: 1, image: 0, content: 0, nukki: 0, concept: 0 } };
     this.timers = [];
   }
   componentDidMount() {
@@ -777,6 +779,7 @@ class Component extends DCLogic {
       showConcept: this.state.tab === 'concept',
       showPlay: this.state.tab === 'video', tabKey: this.state.tab,
       centerCaption: captions[this.state.tab],
+      teeBg: 'f9f9fa', origKey: this.state.orig ? 'open' : 'closed', origLabel: this.state.orig ? '보내주신 사진 닫기' : '보내주신 사진 보기', origSign: this.state.orig ? '−' : '+', origExp: this.state.orig ? 'true' : 'false', toggleOrig: () => this.setState({ orig: !this.state.orig }),
       pc: ({
         cutout: { label: 'Cutout · 누끼 단품', price: '79,000원', hasStrike: false, strike: '', detail: '누끼 7컷 · 앞·뒤·디테일 5 · 5영업일', href: './upload/?pkg=nukki' },
         concept: { label: 'Concept · 컨셉샷 단품', price: '99,000원', hasStrike: false, strike: '', detail: '모델 컨셉샷 3컷 · 5영업일', href: './upload/?pkg=concept' },
@@ -801,7 +804,7 @@ return Component;
 })(),
 m: (() => {
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { tab: 'cutout', menuOpen: false, barOpen: true, faqMore: false, vt: 0, dur: 0, playing: true, heroP: 0, onHero: true, mp: 0 }; }
+  constructor(props) { super(props); this.state = { tab: 'cutout', orig: false, menuOpen: false, barOpen: true, faqMore: false, vt: 0, dur: 0, playing: true, heroP: 0, onHero: true, mp: 0 }; }
   componentDidMount() {
     let reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     this.onScroll = () => {
@@ -859,6 +862,7 @@ class Component extends DCLogic {
       tabs: tabsDef.map(([k, label]) => ({ label, selected: tab === k ? 'true' : 'false', line: tab === k ? '#2B2BFF' : 'transparent', color: tab === k ? '#2B2BFF' : '#0A0A0A', pick: () => this.setState({ tab: k }) })),
       showCutout: tab === 'cutout', showConcept: tab === 'concept', showPlay: tab === 'video', tabKey: tab,
       centerCaption: { cutout: 'CUTOUT', concept: 'LOOKBOOK', video: 'SHORT FILM' }[tab],
+      teeBg: 'fcfcfc', origKey: this.state.orig ? 'open' : 'closed', origLabel: this.state.orig ? '보내주신 사진 닫기' : '보내주신 사진 보기', origSign: this.state.orig ? '−' : '+', origExp: this.state.orig ? 'true' : 'false', toggleOrig: () => this.setState({ orig: !this.state.orig }),
       pc: ({
         cutout: { label: 'Cutout · 누끼 단품', price: '79,000원', hasStrike: false, strike: '', detail: '누끼 7컷 · 5영업일', href: U + 'nukki' },
         concept: { label: 'Concept · 컨셉샷 단품', price: '99,000원', hasStrike: false, strike: '', detail: '모델 컨셉샷 3컷 · 5영업일', href: U + 'concept' },

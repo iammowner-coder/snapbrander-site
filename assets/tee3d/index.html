@@ -12,7 +12,7 @@ html,body{margin:0;height:100%;background:#ECECEF}
 #tee.on canvas{opacity:1}
 #tee canvas.drag{cursor:grabbing}
 #tee canvas:focus-visible{box-shadow:inset 0 0 0 2px #7d8794}
-#tee p{position:absolute;left:0;right:0;bottom:3.2%;margin:0;text-align:center;font:500 12px/1.4 -apple-system,"Apple SD Gothic Neo",Pretendard,sans-serif;letter-spacing:.02em;color:#6d6f78;pointer-events:none;transition:opacity .5s}
+#tee p{position:absolute;left:0;right:0;bottom:7%;margin:0;text-align:center;font:500 12px/1.4 -apple-system,"Apple SD Gothic Neo",Pretendard,sans-serif;letter-spacing:.02em;color:#6d6f78;pointer-events:none;transition:opacity .5s}
 #tee.used p,#tee.fixed p{opacity:0}
 @media (prefers-reduced-motion:reduce){#tee canvas,#tee p{transition:none}}
 </style>
@@ -102,12 +102,13 @@ void main(){
 const BGV=`#version 300 es
 out vec2 u;void main(){u=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(u,.9999,1);}`;
 const BGF=`#version 300 es
-precision highp float;in vec2 u;uniform mat4 uIV;uniform vec3 uEye;uniform vec4 uF;uniform vec2 uR;out vec4 o;
+precision highp float;in vec2 u;uniform mat4 uIV;uniform vec3 uEye;uniform vec4 uF;uniform vec2 uR;uniform vec4 uBg;out vec4 o;
 float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 void main(){
   vec4 a=uIV*vec4(u,1,1);vec3 d=normalize(a.xyz/a.w-uEye);
   vec3 c=mix(vec3(.957,.957,.965),vec3(.918,.918,.930),smoothstep(-1.1,.7,u.y));
   c=mix(c,vec3(.965,.965,.972),.35*exp(-dot(u*vec2(.9,1.),u)*1.3));
+  if(uBg.w>0.)c=uBg.rgb;
   float t=(uF.x-uEye.y)/d.y;
   if(t>0.){vec3 p=uEye+d*t;vec2 q=vec2(uR.x*p.x-uR.y*p.z,uR.y*p.x+uR.x*p.z);
     float r=length(q/vec2(.27,.135)),r2=length((q-vec2(0))/vec2(.40,.26));
@@ -136,6 +137,8 @@ void main(){vec3 n,p=rot(posn(ivec2(gl_FragCoord.xy),n));n=rot(n);o=vec4(0);
 /* 3. 화면 */
 (()=>{
 const box=document.getElementById('tee'),cv=box.querySelector('canvas'),Q=new URLSearchParams(location.search);
+const BGH=/^[0-9a-f]{6}$/i.test(Q.get('bg')||'')?Q.get('bg'):'',BG=BGH?[0,2,4].map(i=>parseInt(BGH.slice(i,i+2),16)/255).concat(1):[0,0,0,0];
+if(BGH){document.documentElement.style.background=document.body.style.background='#'+BGH;box.style.setProperty('background','url(poster.webp?v=2) center/cover no-repeat, #'+BGH,'important');box.classList.add('flat');}
 const fixed=Q.has('yaw')?(+Q.get('yaw')||0)*Math.PI/180:null,still=matchMedia('(prefers-reduced-motion:reduce)');
 if(fixed!==null)box.classList.add('fixed');
 let TT=Q.has('t')?+Q.get('t')||0:null;
@@ -204,7 +207,7 @@ function draw(lift){
   const IV=new Float32Array([tn*as,0,0,0,0,tn*cp,-tn*sp,0,-z[0],-z[1],-z[2],0,eye[0],eye[1],eye[2],0]);IV[15]=1;IV[11]=0;
   const R=[cos(yaw),sin(yaw)];light(R);
   gl.viewport(0,0,w,h);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);gl.bindVertexArray(G.vao);
-  gl.useProgram(G.pb.p);gl.depthMask(false);gl.uniformMatrix4fv(G.pb.u.uIV,false,IV);gl.uniform3fv(G.pb.u.uEye,eye);gl.uniform4f(G.pb.u.uF,-G.hh-.055,1-lift*9,0,0);gl.uniform2fv(G.pb.u.uR,R);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthMask(true);
+  gl.useProgram(G.pb.p);gl.uniform4f(gl.getUniformLocation(G.pb.p,'uBg'),BG[0],BG[1],BG[2],BG[3]);gl.depthMask(false);gl.uniformMatrix4fv(G.pb.u.uIV,false,IV);gl.uniform3fv(G.pb.u.uEye,eye);gl.uniform4f(G.pb.u.uF,-G.hh-.055,1-lift*9,0,0);gl.uniform2fv(G.pb.u.uR,R);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthMask(true);
   gl.useProgram(G.pm.p);gl.uniformMatrix4fv(G.pm.u.uVP,false,mul(P,V));gl.uniform3fv(G.pm.u.uEye,eye);gl.uniform1f(G.pm.u.uLift,lift);
   gl.drawElements(gl.TRIANGLES,M.idx.length,gl.UNSIGNED_INT,0);
 }
