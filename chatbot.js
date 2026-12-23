@@ -158,9 +158,15 @@
 #sbBot *{box-sizing:border-box}
 #sbBot .sb-fab{display:flex;align-items:center;gap:0;height:52px;padding:0;border:0;border-radius:26px;background:rgba(10,10,10,0);color:#fff;font:600 13px/1 'Pretendard',sans-serif;cursor:pointer;transition:background .35s ease,transform .3s,opacity .35s}
 #sbBot .sb-fab .txt{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .4s cubic-bezier(.2,.7,.2,1),opacity .25s,padding .4s cubic-bezier(.2,.7,.2,1)}
-@media (hover:hover) and (pointer:fine){#sbBot .sb-fab:hover,#sbBot .sb-fab:focus-visible{background:#0A0A0A}#sbBot .sb-fab:hover .txt,#sbBot .sb-fab:focus-visible .txt{max-width:160px;opacity:1;padding:0 12px 0 20px}}
-#sbBot .sb-fab .dot{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#2B2BFF;box-shadow:0 12px 30px -12px rgba(43,43,255,.7)}
-#sbBot .sb-fab .dot::after{content:"";position:absolute;right:3px;top:3px;width:8px;height:8px;border-radius:50%;background:#7CFFB2;border:2px solid #0A0A0A}
+@media (hover:hover) and (pointer:fine){#sbBot .sb-fab:hover,#sbBot .sb-fab:focus-visible{background:#0A0A0A}#sbBot .sb-fab:hover .txt,#sbBot .sb-fab:focus-visible .txt{max-width:160px;opacity:1;padding:0 6px 0 22px;letter-spacing:-.01em}}
+#sbBot .sb-fab .dot{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#0A0A0A;box-shadow:0 10px 28px -12px rgba(10,10,20,.55),inset 0 0 0 1px rgba(255,255,255,.16);transition:box-shadow .3s}
+@media (hover:hover) and (pointer:fine){#sbBot .sb-fab:hover .dot,#sbBot .sb-fab:focus-visible .dot{box-shadow:none}}
+#sbBot .sb-fab .mark{width:24px;height:24px;animation:sbSpin 7s linear infinite;transition:transform .3s}
+#sbBot .sb-fab:hover .mark{animation-duration:2.4s}
+@keyframes sbSpin{to{transform:rotate(360deg)}}
+#sbBot .sb-fab{box-shadow:none}
+@media (hover:hover) and (pointer:fine){#sbBot .sb-fab:hover,#sbBot .sb-fab:focus-visible{box-shadow:0 10px 28px -12px rgba(10,10,20,.55)}}
+
 #sbBot[data-open="true"] .sb-fab{display:none}
 #sbBot.sb-hide .sb-fab{opacity:0;pointer-events:none;transform:translateY(12px)}
 #sbBot .sb-panel{display:none;flex-direction:column;width:360px;height:min(560px,calc(100vh - 40px));background:#fff;border:1px solid #E4E4E7;box-shadow:0 24px 60px -24px rgba(10,10,40,.45);overflow:hidden}
@@ -195,13 +201,13 @@
  #sbBot[data-open="true"]{left:0;right:0;bottom:0 !important}
  #sbBot .sb-panel{width:100%;height:min(82vh,640px);height:min(82svh,640px);border-left:0;border-right:0;border-bottom:0}
 }
-@media (prefers-reduced-motion:reduce){#sbBot .sb-panel,#sbBot .typing i{animation:none}}`;
+@media (prefers-reduced-motion:reduce){#sbBot .sb-panel,#sbBot .typing i,#sbBot .sb-fab .mark{animation:none}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   const box = document.createElement('div');
   box.id = 'sbBot'; box.dataset.open = 'false';
   box.innerHTML = `
-<button type="button" class="sb-fab" aria-label="궁금한 점 물어보기" aria-expanded="false"><span class="txt">궁금한 점 물어보기</span><span class="dot" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span></button>
+<button type="button" class="sb-fab" aria-label="궁금한 점 물어보기" aria-expanded="false"><span class="txt">궁금한 점 물어보기</span><span class="dot" aria-hidden="true"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="29" y="3" width="6" height="15" rx="3" fill="#2B2BFF" opacity="0.22" transform="rotate(0 32 32)"/><rect x="29" y="3" width="6" height="15" rx="3" fill="#2B2BFF" opacity="0.29" transform="rotate(30 32 32)"/><rect x="29" y="3" width="6" height="15" rx="3" fill="#2B2BFF" opacity="0.36" transform="rotate(60 32 32)"/><rect x="29" y="3" width="6" height="15" rx="3" fill="#2B2BFF" opacity="0.43" transform="rotate(90 32 32)"/><rect x="29" y="3" width="6" height="15" rx="3" fill="#2B2BFF" opacity="0.50" transform="rotate(120 32 32)"/><rect x="29" y="3" width="6" height="15" rx="3" fill="#2B2BFF" opacity="0.57" transform="rotate(150 32 32)"/><rect x="29" y="3" width="6" height="15" rx="3" fill="#2B2BFF" opacity="0.65" transform="rotate(180 32 32)"/><rect x="29" y="3" width="6" height="15" rx="3" fill="#2B2BFF" opacity="0.72" transform="rotate(210 32 32)"/><rect x="29" y="3" width="6" height="15" rx="3" fill="#2B2BFF" opacity="0.79" transform="rotate(240 32 32)"/><rect x="29" y="3" width="6" height="15" rx="3" fill="#2B2BFF" opacity="0.86" transform="rotate(270 32 32)"/><rect x="29" y="3" width="6" height="15" rx="3" fill="#2B2BFF" opacity="0.93" transform="rotate(300 32 32)"/><rect x="29" y="3" width="6" height="15" rx="3" fill="#2B2BFF" opacity="1.00" transform="rotate(330 32 32)"/></svg></span></button>
 <div class="sb-panel" role="dialog" aria-label="스냅브랜더 안내 챗봇">
   <div class="sb-head"><div><b>SNAPBRANDER</b><span>무엇이든 물어보세요 · 안내 챗봇</span></div><button type="button" class="sb-x" aria-label="챗봇 닫기">×</button></div>
   <div class="sb-log" aria-live="polite"></div>
