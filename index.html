@@ -714,7 +714,7 @@ class Component extends DCLogic {
       color: this.state.tab === k ? '#2B2BFF' : '#0A0A0A',
       pick: () => this.setState({ tab: k })
     }));
-    const captions = { cutout: 'CUTOUT · 7컷 (앞·뒤·디테일 5)', concept: 'LOOKBOOK · 모델 컨셉샷 5컷', video: 'SHORT FILM · 15~20초 · 9:16' };
+    const captions = { cutout: 'CUTOUT', concept: 'LOOKBOOK', video: 'SHORT FILM' };
 
     const P = [
       { key: 'full', name: '풀 패키지', desc: '누끼 7 + 컨셉 5 + 숏폼 1', price: 399000, cutout: 7, concept: 5, video: 1 },
@@ -858,7 +858,7 @@ class Component extends DCLogic {
       togglePlay: () => { const v = this.video; if (!v) return; if (v.paused) { v.play(); this.setState({ playing: true }); } else { v.pause(); this.setState({ playing: false }); } },
       tabs: tabsDef.map(([k, label]) => ({ label, selected: tab === k ? 'true' : 'false', line: tab === k ? '#2B2BFF' : 'transparent', color: tab === k ? '#2B2BFF' : '#0A0A0A', pick: () => this.setState({ tab: k }) })),
       showCutout: tab === 'cutout', showConcept: tab === 'concept', showPlay: tab === 'video', tabKey: tab,
-      centerCaption: { cutout: 'CUTOUT · 7컷 (앞·뒤·디테일 5)', concept: 'LOOKBOOK · 모델 컨셉샷', video: 'SHORT FILM · 15~20초 · 9:16' }[tab],
+      centerCaption: { cutout: 'CUTOUT', concept: 'LOOKBOOK', video: 'SHORT FILM' }[tab],
       pc: ({
         cutout: { label: 'Cutout · 누끼 단품', price: '79,000원', hasStrike: false, strike: '', detail: '누끼 7컷 · 5영업일', href: U + 'nukki' },
         concept: { label: 'Concept · 컨셉샷 단품', price: '99,000원', hasStrike: false, strike: '', detail: '모델 컨셉샷 3컷 · 5영업일', href: U + 'concept' },
