@@ -1,6 +1,1 @@
-/* 작업대 사진 위에 커서를 올리면 원 안에 완성 누끼컷이 보인다 */
-.reveal{position:absolute;inset:0;overflow:hidden;cursor:crosshair;touch-action:pan-y;--r:130px}
-.reveal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.reveal .cut{-webkit-mask-image:radial-gradient(circle var(--r) at var(--x,50%) var(--y,45%),#000 82%,transparent 100%);mask-image:radial-gradient(circle var(--r) at var(--x,50%) var(--y,45%),#000 82%,transparent 100%)}
-.reveal::after{content:"";position:absolute;left:var(--x,50%);top:var(--y,45%);width:calc(var(--r) * 1.82);height:calc(var(--r) * 1.82);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 6px 24px 2px rgba(20,24,40,.28),inset 0 0 18px rgba(20,24,40,.12);pointer-events:none}
-@media (max-width:640px){.reveal{--r:84px}}
+/* 작업 예시 이미지용 추가 스타일 */
