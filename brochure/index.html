@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>서비스 소개서 · snapbrander</title>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="snapbrander" />
+<meta property="og:title" content="서비스 소개서 · snapbrander" />
+<meta property="og:description" content="옷 사진 한 장으로 누끼컷·모델 컨셉샷·숏폼까지. 의류 브랜드를 위한 AI 시즌 콘텐츠, 스냅브랜더 서비스 소개서." />
+<meta property="og:url" content="https://snapbrander.pages.dev/brochure/" />
+<meta property="og:image" content="https://snapbrander.pages.dev/og-brochure.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="스냅브랜더 · 옷 사진 한 장으로 만드는 시즌 콘텐츠" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://snapbrander.pages.dev/og-brochure.jpg" />
+<meta name="description" content="옷 사진 한 장으로 누끼컷·모델 컨셉샷·숏폼까지. 의류 브랜드를 위한 AI 시즌 콘텐츠, 스냅브랜더 서비스 소개서." />
+<meta name="theme-color" content="#0A0A0A" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="preload" href="frames/d/001.webp" as="image" media="(min-width: 821px)" />
+<link rel="preload" href="frames/m/001.webp" as="image" media="(max-width: 820px)" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
+<style>
+@font-face { font-family: 'Pretendard'; src: url('../assets/landing/pretendard.woff2') format('woff2-variations'); font-weight: 45 920; font-display: swap; }
+:root { --blue: #2B2BFF; --ink: #0A0A0A; --pad: clamp(20px, 5vw, 64px); }
+* { box-sizing: border-box; }
+html { background: var(--ink); }
+body { margin: 0; background: var(--ink); color: #FFFFFF; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+a { color: inherit; }
+.mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+.label { margin: 0; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); }
+.label.w { color: rgba(255,255,255,.6); }
+
+/* 무대: 스크롤에 맞춰 그리는 영상 */
+#stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--ink); }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transform-origin: 50% 38%; will-change: transform; }
+#shade { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(10,10,10,.86) 0%, rgba(10,10,10,.55) 42%, rgba(10,10,10,.08) 75%); transition: opacity .5s ease; }
+#shadeBot { position: fixed; left: 0; right: 0; bottom: 0; height: 84px; z-index: 4; pointer-events: none; background: linear-gradient(to top, rgba(10,10,10,.95) 30%, rgba(10,10,10,0)); }
+#shadeTop { position: fixed; left: 0; right: 0; top: 0; height: 110px; z-index: 4; pointer-events: none; background: linear-gradient(to bottom, rgba(10,10,10,.92) 35%, rgba(10,10,10,0)); }
+
+/* 상단·하단 고정 */
+.bar { position: fixed; left: 0; right: 0; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 var(--pad); }
+.wordmark { position: relative; display: inline-block; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; font-size: 15px; letter-spacing: .02em; line-height: 1; color: #FFFFFF; text-decoration: none; }
+.wordmark i { font-style: normal; display: inline-block; }
+.wordmark i:nth-child(1) { filter: blur(.07em); opacity: .55; } .wordmark i:nth-child(2) { filter: blur(.045em); opacity: .72; }
+.wordmark i:nth-child(3) { filter: blur(.025em); opacity: .88; } .wordmark i:nth-child(4) { filter: blur(.02em); }
+.laser { position: absolute; top: 12%; bottom: 12%; left: -2%; width: 1px; background: rgba(43,43,255,.95); box-shadow: 0 0 4px rgba(43,43,255,.5); animation: laser 4s cubic-bezier(.4,0,.2,1) infinite; }
+@keyframes laser { 0% { left: -2%; opacity: 0 } 12% { opacity: .85 } 42% { left: 36%; opacity: .85 } 52% { left: 38%; opacity: 0 } 100% { left: 38%; opacity: 0 } }
+.bar-r { display: flex; align-items: center; gap: 22px; font-size: 11px; }
+.bar-r .chap { color: rgba(255,255,255,.7); letter-spacing: .02em; }
+.bar-r .chap b { color: #FFFFFF; font-weight: 500; }
+.bar-r a.cta { color: var(--blue); text-decoration: none; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.bar-r a.cta:hover { color: #FFFFFF; }
+.prog { position: fixed; left: var(--pad); right: var(--pad); bottom: 22px; z-index: 5; display: flex; align-items: center; gap: 14px; font-size: 10px; color: rgba(255,255,255,.6); }
+.prog .track { flex: 1; height: 1px; background: rgba(255,255,255,.2); position: relative; }
+.prog .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--blue); }
+.prog .spin { width: 14px; height: 14px; flex: none; animation: spin 2.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 장 */
+main { position: relative; z-index: 2; }
+.ch { position: relative; min-height: 100vh; min-height: 100svh; padding: 120px var(--pad) 120px; display: flex; flex-direction: column; justify-content: center; }
+.col { width: 100%; max-width: 560px; }
+.col.wide { max-width: 760px; }
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: clamp(26px, 3.4vw, 44px); line-height: 1.38; }
+h2 { font-size: clamp(22px, 2.5vw, 32px); line-height: 1.42; margin-top: 14px; }
+.lead { margin: 18px 0 0; font-size: 15px; line-height: 1.8; color: rgba(255,255,255,.78); }
+.small { font-size: 12px; line-height: 1.7; color: rgba(255,255,255,.6); }
+.num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: rgba(255,255,255,.5); }
+
+.list { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(255,255,255,.16); }
+.list li { display: flex; gap: 18px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.16); font-size: 15px; line-height: 1.6; }
+.list li .num { width: 28px; flex: none; }
+.list li p { margin: 4px 0 0; font-size: 13px; color: rgba(255,255,255,.62); }
+
+.cards { margin-top: 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.14); }
+.card { background: rgba(10,10,10,.82); padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; transition: background .25s ease; }
+a.card:hover { background: var(--blue); }
+a.card:hover .num, a.card:hover .src { color: rgba(255,255,255,.85); }
+.card .src { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: rgba(255,255,255,.55); }
+.card h3 { font-size: 15px; line-height: 1.5; }
+.card p { margin: 0; font-size: 13px; line-height: 1.7; color: rgba(255,255,255,.72); }
+
+.make { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.make .item { background: var(--blue); padding: 22px 20px 64px; position: relative; overflow: hidden; }
+.make .item b { display: block; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; font-size: 38px; line-height: 1; }
+.make .item h3 { margin-top: 14px; font-size: 15px; }
+.make .item p { margin: 8px 0 0; font-size: 12.5px; line-height: 1.7; color: rgba(255,255,255,.86); }
+.make .item .ghost { position: absolute; left: 20px; right: 20px; bottom: -6px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; font-size: 40px; line-height: 1; color: rgba(255,255,255,.16); text-transform: uppercase; }
+
+.steps { margin-top: 30px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,.2); }
+.steps div { padding: 18px 18px 0 0; }
+.steps div + div { padding-left: 18px; border-left: 1px solid rgba(255,255,255,.12); }
+.steps h3 { margin-top: 10px; font-size: 15px; }
+.steps p { margin: 8px 0 0; font-size: 12.5px; line-height: 1.7; color: rgba(255,255,255,.68); }
+.note { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
+.note span { padding: 8px 12px; border: 1px solid rgba(255,255,255,.22); font-size: 12px; color: rgba(255,255,255,.82); background: rgba(10,10,10,.5); }
+
+.price { margin-top: 28px; width: 100%; border-collapse: collapse; background: rgba(10,10,10,.82); }
+.price th, .price td { text-align: left; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 14px; vertical-align: baseline; }
+.price th { font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 10px; color: rgba(255,255,255,.5); text-transform: uppercase; }
+.price td:last-child, .price th:last-child { text-align: right; white-space: nowrap; }
+.price td small { display: block; margin-top: 3px; font-size: 12px; color: rgba(255,255,255,.55); }
+.price s { color: rgba(255,255,255,.4); font-size: 12px; margin-right: 8px; }
+.price tr.hi td { background: var(--blue); }
+.price tr.hi td small, .price tr.hi s { color: rgba(255,255,255,.8); }
+.tag { display: inline-block; margin-left: 10px; padding: 3px 8px; background: var(--blue); font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; }
+
+.layers { margin-top: 30px; display: grid; gap: 1px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.14); }
+.layer { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 20px; align-items: baseline; padding: 22px; background: rgba(10,10,10,.82); }
+.layer h3 { font-size: 16px; }
+.layer p { margin: 6px 0 0; font-size: 13px; line-height: 1.7; color: rgba(255,255,255,.68); }
+.layer .kind { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+.layer .how { font-size: 12px; color: rgba(255,255,255,.55); white-space: nowrap; }
+.flow { margin-top: 18px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: rgba(255,255,255,.7); flex-wrap: wrap; }
+.flow i { font-style: normal; color: var(--blue); }
+
+.team { margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.14); }
+.team div { padding: 20px 22px; background: rgba(10,10,10,.82); font-size: 15px; display: flex; align-items: center; gap: 12px; }
+.team div::before { content: ''; width: 6px; height: 6px; background: var(--blue); flex: none; }
+
+.end { min-height: 120vh; min-height: 120svh; justify-content: flex-end; padding-bottom: 96px; text-align: center; align-items: center; }
+.end .col { max-width: 720px; }
+.end h2 { font-size: clamp(24px, 3vw, 40px); }
+.btns { margin-top: 30px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 26px; text-decoration: none; font-size: 15px; font-weight: 500; transition: background .2s ease, color .2s ease; }
+.btn.w { background: #FFFFFF; color: var(--ink); }
+.btn.w:hover { background: var(--blue); color: #FFFFFF; }
+.btn.o { border: 1px solid rgba(255,255,255,.5); color: #FFFFFF; }
+.btn.o:hover { border-color: var(--blue); background: var(--blue); }
+.foot { margin-top: 34px; font-size: 11px; color: rgba(255,255,255,.55); }
+.foot a { text-decoration: none; }
+
+/* 나타나기 */
+.rv { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.rv.on { opacity: 1; transform: none; }
+.rv.d1 { transition-delay: .08s; } .rv.d2 { transition-delay: .16s; } .rv.d3 { transition-delay: .24s; }
+
+@media (max-width: 820px) {
+  #shade { background: linear-gradient(to bottom, rgba(10,10,10,.25) 0%, rgba(10,10,10,.55) 40%, rgba(10,10,10,.9) 78%); }
+  .bar { height: 56px; }
+  .bar-r .home { display: none; }
+  .ch { padding: 96px 20px 110px; justify-content: flex-end; }
+  .cards, .team { grid-template-columns: minmax(0, 1fr); }
+  .make { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .make .item { padding: 18px 18px 52px; }
+  .make .item b { font-size: 30px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .steps div:nth-child(n+3) { margin-top: 18px; border-top: 1px solid rgba(255,255,255,.12); }
+  .price th, .price td { padding: 12px 12px; font-size: 13px; }
+  .layer { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 18px; }
+  .layer .how { white-space: normal; }
+  .lead { font-size: 14px; }
+  .end { padding-bottom: 90px; }
+  .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .laser, .prog .spin { animation: none; }
+  .rv { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><canvas id="cv"></canvas></div>
+<div id="shade" aria-hidden="true"></div>
+<div id="shadeTop" aria-hidden="true"></div>
+<div id="shadeBot" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="wordmark" href="../" aria-label="스냅브랜더 홈"><i>S</i><i>N</i><i>A</i><i>P</i>BRANDER<span class="laser"></span></a>
+  <div class="bar-r">
+    <span class="chap mono" aria-hidden="true"><b id="chapNow">00</b> / 08</span>
+    <a class="cta home" href="../">Home</a>
+    <a class="cta" href="../upload/">Apply →</a>
+  </div>
+</header>
+
+<div class="prog mono" aria-hidden="true">
+  <svg class="spin" viewBox="0 0 64 64"><g fill="#2B2BFF"><rect x="28.5" y="2" width="7" height="17" rx="3.5" opacity=".25"/><rect x="28.5" y="2" width="7" height="17" rx="3.5" opacity=".32" transform="rotate(30 32 32)"/><rect x="28.5" y="2" width="7" height="17" rx="3.5" opacity=".39" transform="rotate(60 32 32)"/><rect x="28.5" y="2" width="7" height="17" rx="3.5" opacity=".45" transform="rotate(90 32 32)"/><rect x="28.5" y="2" width="7" height="17" rx="3.5" opacity=".52" transform="rotate(120 32 32)"/><rect x="28.5" y="2" width="7" height="17" rx="3.5" opacity=".59" transform="rotate(150 32 32)"/><rect x="28.5" y="2" width="7" height="17" rx="3.5" opacity=".66" transform="rotate(180 32 32)"/><rect x="28.5" y="2" width="7" height="17" rx="3.5" opacity=".73" transform="rotate(210 32 32)"/><rect x="28.5" y="2" width="7" height="17" rx="3.5" opacity=".8" transform="rotate(240 32 32)"/><rect x="28.5" y="2" width="7" height="17" rx="3.5" opacity=".86" transform="rotate(270 32 32)"/><rect x="28.5" y="2" width="7" height="17" rx="3.5" opacity=".93" transform="rotate(300 32 32)"/><rect x="28.5" y="2" width="7" height="17" rx="3.5" transform="rotate(330 32 32)"/></g></svg>
+  <span id="progLabel">YOUR CLOTHES</span>
+  <span class="track"><span class="fill" id="fill"></span></span>
+  <span>ARRIVING</span>
+</div>
+
+<main>
+  <!-- 00 표지 -->
+  <section class="ch" data-ch="00">
+    <div class="col">
+      <p class="label rv">Service introduction · 2027 S/S</p>
+      <h1 class="rv d1" style="margin-top: 16px">대충 찍은 옷 사진 한 장,<br>그 옷을 입은 당신의 브랜드가<br>찾아옵니다.</h1>
+      <p class="lead rv d2">의류 브랜드를 위한 AI 시즌 콘텐츠,<br>스냅브랜더를 소개합니다.</p>
+      <p class="small mono rv d3" style="margin-top: 36px">SCROLL ↓ 스크롤할수록 옷이 가까이 옵니다</p>
+    </div>
+  </section>
+
+  <!-- 01 문제 -->
+  <section class="ch" data-ch="01">
+    <div class="col">
+      <p class="label rv">01 · Why</p>
+      <h2 class="rv d1">옷은 준비됐는데,<br>보여줄 사진이 없습니다</h2>
+      <p class="lead rv d2">시즌이 바뀔 때마다 모델을 섭외하고 스튜디오를 잡고 촬영 일정을 맞춥니다.<br>작은 브랜드일수록 이 부담 때문에 휴대폰 사진으로 상세페이지를 채우곤 합니다.</p>
+      <ul class="list rv d3">
+        <li><span class="num">A</span><div>모델과 스튜디오 섭외<p>시즌마다 다시 찾고, 다시 맞춥니다.</p></div></li>
+        <li><span class="num">B</span><div>촬영부터 보정까지의 시간<p>옷은 나왔는데 콘텐츠가 늦어 판매 시작이 밀립니다.</p></div></li>
+        <li><span class="num">C</span><div>시즌마다 반복되는 비용<p>새 옷이 나올 때마다 같은 비용이 다시 듭니다.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02 시장 -->
+  <section class="ch" data-ch="02">
+    <div class="col wide">
+      <p class="label rv">02 · Market</p>
+      <h2 class="rv d1">AI로 만든 패션 콘텐츠,<br>이미 시장의 표준이 되고 있습니다</h2>
+      <p class="lead rv d2">국내외 브랜드가 AI 모델과 AI 화보를 실제 판매 콘텐츠에 쓰기 시작했습니다.</p>
+      <div class="cards rv d3">
+        <a class="card" href="https://www.newsis.com/view/NISX20260311_0003544362" target="_blank" rel="noopener"><span class="src">뉴시스 · 2026.03</span><h3>패션업계 'AI 경영' 속도</h3><p>보브·올리비아로렌·헤지스 등 국내 브랜드가 AI 모델과 화보를 콘텐츠 제작에 본격적으로 쓰기 시작했습니다.</p></a>
+        <a class="card" href="https://www.hankyung.com/article/2025111940441" target="_blank" rel="noopener"><span class="src">한국경제 · 2025.11</span><h3>AI로 옷 갈아입는 패션업</h3><p>일주일 걸리던 화보 작업이 몇 분 만에 끝나는 등, 생성형 AI가 패션 산업 전반을 바꾸고 있습니다.</p></a>
+        <a class="card" href="https://fashionunited.com/news/fashion/h-m-turns-to-ai-digital-twins-in-new-campaign-as-fashion-grapples-with-blurred-realities/2025070466982" target="_blank" rel="noopener"><span class="src">FashionUnited · 2025.07</span><h3>H&amp;M, AI 디지털 트윈 캠페인</h3><p>H&amp;M이 AI 디지털 트윈 모델로 캠페인을 내놓았고, 잘란도는 캠페인 제작 기간을 크게 줄였습니다.</p></a>
+        <a class="card" href="https://news.mtn.co.kr/news-detail/2025082616410890709" target="_blank" rel="noopener"><span class="src">머니투데이방송 · 2025.08</span><h3>인공지능 입는 패션</h3><p>화보 제작 시간과 비용이 크게 줄어, 시즌마다가 아니라 수시로 화보를 내는 시대가 됐습니다.</p></a>
+      </div>
+      <p class="small rv" style="margin-top: 12px">각 기사는 새 창에서 원문으로 열립니다.</p>
+    </div>
+  </section>
+
+  <!-- 03 결과물 -->
+  <section class="ch" data-ch="03">
+    <div class="col wide">
+      <p class="label rv">03 · What we make</p>
+      <h2 class="rv d1">옷 사진 한 장이,<br>한 시즌의 콘텐츠가 됩니다</h2>
+      <p class="lead rv d2">보내 주신 옷을 AI로 다시 그려, 상세페이지부터 화보와 영상까지 한 번에 만듭니다.</p>
+      <div class="make rv d3">
+        <div class="item"><b>7</b><h3>원단까지 살린 누끼컷</h3><p>앞·뒤 전체와 원단·로고·마감 디테일까지. 상세페이지에 바로 씁니다.</p><span class="ghost" aria-hidden="true">Cutout</span></div>
+        <div class="item"><b>5</b><h3>가상 모델 컨셉샷</h3><p>브랜드에 맞춘 가상 모델이 그 옷을 입은 시즌 화보. 섭외도 스튜디오도 필요 없습니다.</p><span class="ghost" aria-hidden="true">Concept</span></div>
+        <div class="item"><b>1</b><h3>브랜드 무드 숏폼</h3><p>같은 옷과 모델로 만든 15~20초 세로 영상. 릴스·쇼츠·광고에 그대로 씁니다.</p><span class="ghost" aria-hidden="true">Film</span></div>
+      </div>
+      <p class="small rv" style="margin-top: 14px">풀 패키지 기준 · 입금 확인 후 5영업일 안에 도착합니다.</p>
+    </div>
+  </section>
+
+  <!-- 04 진행 -->
+  <section class="ch" data-ch="04">
+    <div class="col wide">
+      <p class="label rv">04 · How it works</p>
+      <h2 class="rv d1">사진만 잘 보내 주시면 됩니다</h2>
+      <div class="steps rv d2">
+        <div><span class="num">STEP 1</span><h3>신청</h3><p>옷 종류를 고르면 찍어야 할 사진 칸이 나옵니다. 휴대폰으로 찍어 올리면 됩니다.</p></div>
+        <div><span class="num">STEP 2</span><h3>사진 확인</h3><p>디렉터가 보내 주신 사진을 확인합니다.</p></div>
+        <div><span class="num">STEP 3</span><h3>선결제</h3><p>금액과 입금 계좌를 이메일로 안내하고, 계좌이체 확인 후 제작을 시작합니다.</p></div>
+        <div><span class="num">STEP 4</span><h3>제작·전달</h3><p>5영업일 안에 결과물을 받습니다.</p></div>
+      </div>
+      <div class="note rv d3">
+        <span>디렉터가 원본 옷과 대조해 확인</span>
+        <span>실물과 다른 색·형태·디테일 수정 1회 무료</span>
+        <span>광고를 포함해 자유롭게 사용</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 가격 -->
+  <section class="ch" data-ch="05">
+    <div class="col wide">
+      <p class="label rv">05 · Price</p>
+      <h2 class="rv d1">옷 한 벌부터, 가격이 정해져 있습니다<span class="tag">12월 오픈 프로모션</span></h2>
+      <table class="price rv d2">
+        <thead><tr><th>상품</th><th>옷 1벌 기준</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td>풀 패키지<small>누끼 7 + 모델 컨셉샷 5 + 시즌 숏폼 1편</small></td><td><s>857,000원</s>399,000원</td></tr>
+          <tr><td>이미지 팩<small>누끼 7 + 모델 컨셉샷 5</small></td><td><s>208,000원</s>129,000원</td></tr>
+          <tr><td>콘텐츠 팩<small>15~20초 세로 숏폼 1편</small></td><td><s>649,000원</s>299,000원</td></tr>
+          <tr><td>단품<small>누끼 7컷 79,000원 · 모델 컨셉샷 3컷 99,000원</small></td><td>79,000원부터</td></tr>
+          <tr><td>시즌오픈 · 룩북 패키지<small>광고·바이럴·인플루언서 마케팅 상담 포함</small></td><td>상담 후 안내</td></tr>
+        </tbody>
+      </table>
+      <p class="small rv d3" style="margin-top: 12px">옷 5벌째부터 5%, 10벌째부터 10% 할인 · 계좌이체 선결제 · 12월 한정 오픈 프로모션가입니다.</p>
+    </div>
+  </section>
+
+  <!-- 06 비즈니스 -->
+  <section class="ch" data-ch="06">
+    <div class="col wide">
+      <p class="label rv">06 · Business</p>
+      <h2 class="rv d1">콘텐츠에서 마케팅까지,<br>한 브랜드와 시즌마다 함께 갑니다</h2>
+      <p class="lead rv d2">AI가 빠르게 만들고, 현업 PD와 디자이너가 품질을 지킵니다.<br>정해진 가격으로 시작해, 시즌과 마케팅까지 이어집니다.</p>
+      <div class="layers rv d3">
+        <div class="layer"><span class="kind">Start</span><div><h3>정찰제 콘텐츠</h3><p>옷 1벌 단위로 가격이 정해져 있어, 상담 없이 바로 신청합니다. 여러 벌일수록 할인됩니다.</p></div><span class="how">온라인 신청</span></div>
+        <div class="layer"><span class="kind">Season</span><div><h3>시즌오픈 · 룩북 패키지</h3><p>새 시즌이 열릴 때마다 룩북과 시즌 콘텐츠를 한 번에 준비합니다.</p></div><span class="how">시즌마다 반복</span></div>
+        <div class="layer"><span class="kind">Growth</span><div><h3>마케팅 대행</h3><p>만든 콘텐츠를 메타·네이버 광고, 커뮤니티 바이럴·체험단, 인플루언서 마케팅으로 연결합니다.</p></div><span class="how">상담 후 진행</span></div>
+      </div>
+      <p class="flow mono rv">PHOTO <i>→</i> CONTENT <i>→</i> SEASON <i>→</i> MARKETING</p>
+    </div>
+  </section>
+
+  <!-- 07 팀 -->
+  <section class="ch" data-ch="07">
+    <div class="col">
+      <p class="label rv">07 · Made by</p>
+      <h2 class="rv d1">현업 PD와 브랜드 디자이너가<br>직접 만듭니다</h2>
+      <div class="team rv d2">
+        <div>AI 콘텐츠 대기업 납품 기업</div>
+        <div>국가 행사·컨퍼런스 콘텐츠 납품 기업</div>
+        <div>현업 전문 PD</div>
+        <div>현업 의류 브랜드 디자이너</div>
+      </div>
+      <p class="lead rv d3">모든 결과물은 AI 도구로 만들고,<br>디렉터가 원본 사진과 대조해 색과 형태를 확인한 뒤 전달합니다.</p>
+    </div>
+  </section>
+
+  <!-- 08 끝 -->
+  <section class="ch end" data-ch="08">
+    <div class="col">
+      <p class="label rv">Next season · Your clothes</p>
+      <h2 class="rv d1">다음 시즌은,<br>당신의 옷을 입고 올 차례입니다</h2>
+      <div class="btns rv d2">
+        <a class="btn w" href="../upload/">사진 올리고 신청하기</a>
+        <a class="btn o" href="../contact/">비즈니스·제휴 문의</a>
+      </div>
+      <p class="foot mono rv d3">SNAPBRANDER · 의류 브랜드를 위한 AI 콘텐츠 · <a href="mailto:wavelander@naver.com">wavelander@naver.com</a></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const N = 123;
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const fill = document.getElementById('fill');
+  const chapNow = document.getElementById('chapNow');
+  const shade = document.getElementById('shade');
+  const mq = window.matchMedia('(max-width: 820px)');
+  let set = mq.matches ? 'm' : 'd';
+  let imgs = [], cur = -1, want = 0, zoom = 1, raf = 0;
+  const pad = n => String(n).padStart(3, '0');
+
+  function load() {
+    imgs = new Array(N);
+    const order = [];
+    // 먼저 성기게, 그다음 촘촘하게 불러 어느 위치든 가까운 장면이 빨리 보이게
+    for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < N; i += step) if (!order.includes(i)) order.push(i);
+    let k = 0;
+    const next = () => {
+      if (k >= order.length) return;
+      const i = order[k++];
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => { imgs[i] = im; if (cur < 0 || Math.abs(i - want) < Math.abs(cur - want)) draw(true); next(); };
+      im.onerror = next;
+      im.src = 'frames/' + set + '/' + pad(i + 1) + '.webp';
+    };
+    for (let c = 0; c < 4; c++) next();
+  }
+
+  function size() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+    draw(true);
+  }
+
+  function nearest(i) {
+    if (imgs[i]) return i;
+    for (let d = 1; d < N; d++) { if (imgs[i - d]) return i - d; if (imgs[i + d]) return i + d; }
+    return -1;
+  }
+
+  function draw(force) {
+    const i = nearest(want);
+    if (i < 0 || (!force && i === cur)) return;
+    cur = i;
+    const im = imgs[i], W = cv.width, H = cv.height;
+    const s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.fillStyle = '#0A0A0A'; ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(im, (W - w) / 2, (H - h) * 0.35, w, h);
+  }
+
+  function onScroll() {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      // 영상은 앞쪽 90% 동안 끝까지, 마지막엔 살짝 더 다가오게
+      want = Math.min(N - 1, Math.round(Math.min(1, p / 0.9) * (N - 1)));
+      zoom = 1 + Math.max(0, (p - 0.82) / 0.18) * 0.22;
+      cv.style.transform = 'scale(' + zoom.toFixed(3) + ')';
+      shade.style.opacity = p > 0.9 ? (1 - (p - 0.9) / 0.1 * 0.55).toFixed(2) : 1;
+      fill.style.width = (p * 100).toFixed(2) + '%';
+      draw(false);
+    });
+  }
+
+  // 지금 보는 장 번호
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.rv').forEach(el => el.classList.add('on'));
+        if (e.intersectionRatio > 0.35 || e.target.dataset.ch === '00') chapNow.textContent = e.target.dataset.ch;
+      }
+    });
+  }, { threshold: [0.12, 0.35] });
+  document.querySelectorAll('.ch').forEach(s => io.observe(s));
+
+  mq.addEventListener ? mq.addEventListener('change', () => { set = mq.matches ? 'm' : 'd'; cur = -1; load(); }) : null;
+  addEventListener('resize', size);
+  addEventListener('scroll', onScroll, { passive: true });
+  load(); size(); onScroll();
+})();
+</script>
+</body>
+</html>

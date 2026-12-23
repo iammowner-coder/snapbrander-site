@@ -38,7 +38,7 @@
     footer.innerHTML = `<div class="wrap footer-in">
       <div><a class="logo" href="${root || "./"}" aria-label="snapbrander 홈"><span class="wordmark" aria-hidden="true"><i>S</i><i>N</i><i>A</i><i>P</i>BRANDER<span class="laser"></span></span></a><p style="margin-top:12px">의류 브랜드를 위한 AI 콘텐츠</p>
         <p><a href="mailto:wavelander@naver.com">wavelander@naver.com</a></p></div>
-      <nav class="footer-links" aria-label="하단 메뉴">${links}${isSnap ? `<a href="${root}guide/">이용 안내</a><a href="${root}status/">내 신청 보기</a>` : ""}<a href="${root}privacy/"${page === "privacy" ? ' aria-current="page"' : ""}>개인정보처리방침</a></nav>
+      <nav class="footer-links" aria-label="하단 메뉴"><a class="footer-brochure" href="${root}brochure/">서비스 소개서 보기 →</a>${links}${isSnap ? `<a href="${root}guide/">이용 안내</a><a href="${root}status/">내 신청 보기</a>` : ""}<a href="${root}privacy/"${page === "privacy" ? ' aria-current="page"' : ""}>개인정보처리방침</a></nav>
       <p class="copy">© 2026 snapbrander</p>
     </div>`;
   }

@@ -246,3 +246,8 @@ details p { font-size: 13px; color: var(--b600); }
 @media (max-width: 991px) { :root { --header-h: 108px; } }
 /* 아주 좁은 화면: 보조 버튼(서비스 소개서)은 숨겨 한 줄에 들어가게 */
 @media (max-width: 400px) { .nav-cta .btn-gray { display: none; } }
+
+/* 하단: 서비스 소개서 링크를 눈에 띄게 */
+.footer-links { align-items: center; }
+.footer-links a.footer-brochure { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; background: #2B2BFF; color: #FFFFFF !important; text-decoration: none; font-weight: 600; transition: background .2s ease; }
+.footer-links a.footer-brochure:hover { background: #0A0A0A; }
