@@ -20,7 +20,7 @@ const TIP_ID = { full_front: "단색 바닥에 앞면을 펼쳐 정면 위에서
 const DIRS = ["앞", "뒤", "옆", "안쪽"];
 const EMPH_TYPES = ["봉제·스티치", "단추·부자재", "원단·소재", "프린트·자수", "핏·형태", "기타"];
 
-let cat, catCode, sil, draw, face = "front", active = null;
+let cat, catCode, sil, draw, face = "front", active = null, hover = null; // hover: 마우스가 올라간 부위(그때만 선을 보여 준다)
 let S = {}; // slotId -> {photos:[url], files:[Blob|null], none:false, emph:null|{type,memo,at}}
 let ADDS = [], placing = false, addSeq = 0; // 부위 추가: {id, part, name, dir, pin:{face,x,y}}
 const noColor = () => ({ main: "", accent: "", where: "" });
@@ -132,7 +132,7 @@ function renderGarment() {
   for (const [id, paths] of Object.entries(f.regions)) {
     if (!S[id]) continue;
     const st = stateOf(id);
-    h += paths.map((d) => `<path class="rg ${st} ${active === id ? "act" : ""}" data-id="${id}" d="${d}"><title>${esc(slotById(id)?.name || id)}</title></path>`).join("");
+    h += paths.map((d) => `<path class="rg ${st} ${hover === id ? "hv" : ""}" data-id="${id}" d="${d}"><title>${esc(slotById(id)?.name || id)}</title></path>`).join("");
   }
   $("#garment").innerHTML = h;
   for (const id of Object.keys(f.regions)) if (stateOf(id) === "s") {
@@ -232,6 +232,7 @@ function drawLeaders() {
   if (getComputedStyle(svg).display !== "none" && m) {
     document.querySelectorAll("#colL .card, #colR .card").forEach((c) => {
       const id = c.dataset.card, left = !!c.closest("#colL");
+      if (id !== hover) return;
       const a = regionBox(face, id, left ? "L" : "R"); if (!a) return;
       const p = new DOMPoint(a.cx, a.cy).matrixTransform(m);
       const r = c.getBoundingClientRect();
@@ -326,6 +327,14 @@ document.addEventListener("input", (e) => { const t = e.target; if (t.dataset.ac
     t.closest(".card").querySelector(".t b").textContent = addName(ADDS[i], i); renderCuts(); progress(); } });
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (screen === 2) render(); }, 80); });
 addEventListener("scroll", () => { if (screen === 2) drawLeaders(); }, { passive: true });
+document.addEventListener("pointerover", (e) => { // 부위나 그 칸에 마우스(터치)가 가면 그 하나만 옅게 표시
+  const el = e.target.closest?.("#garment .rg, #garment .pin, #colL .card, #colR .card");
+  const id = el ? el.dataset.id || el.dataset.card : null;
+  if (id === hover) return;
+  hover = id;
+  document.querySelectorAll("#garment .rg").forEach((p) => p.classList.toggle("hv", p.dataset.id === id));
+  if (screen === 2) drawLeaders();
+});
 
 // ---------- 옷 색상 (선택) ----------
 const SWATCHES = [["검정", "#111111"], ["차콜", "#3A3A3C"], ["회색", "#9A9A9E"], ["흰색", "#FFFFFF"], ["아이보리", "#F3EEE1"], ["베이지", "#CDB99A"],

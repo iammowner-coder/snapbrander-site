@@ -47,8 +47,8 @@ h3 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
 
 .stage { position: relative; display: grid; grid-template-columns: 1fr minmax(300px, 380px) 1fr; gap: 28px; margin-top: 24px; align-items: start; }
 .leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
-.leaders path { fill: none; stroke: var(--b800); stroke-width: 1.6; stroke-dasharray: 4 4; opacity: .55; }
-.leaders circle { fill: var(--b800); }
+.leaders path { fill: none; stroke: var(--b800); stroke-width: 1; opacity: .25; }
+.leaders circle { fill: var(--b800); opacity: .35; }
 .col { display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1; }
 .figure { position: sticky; top: 76px; background: var(--b100); border-radius: 20px; padding: 14px 14px 12px; z-index: 1; }
 .face { display: flex; background: var(--b200); border-radius: 10px; padding: 3px; width: max-content; margin: 0 auto; }
@@ -57,12 +57,11 @@ h3 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
 #garment { width: 100%; height: auto; display: block; margin-top: 6px; }
 #garment .ol { fill: var(--white); stroke: var(--b800); stroke-width: 7; stroke-linejoin: round; }
 #garment .dt { fill: none; stroke: var(--b800); stroke-width: 3; stroke-linecap: round; opacity: .35; }
-#garment .rg { fill: transparent; stroke: var(--b400); stroke-width: 2; stroke-dasharray: 4 4; cursor: pointer; transition: fill .25s; }
-#garment .rg:hover { fill: rgba(0,0,0,.05); }
-#garment .rg.u { fill: var(--ac-u); stroke: var(--ac); stroke-dasharray: none; }
-#garment .rg.s { fill: var(--ac-s); stroke: var(--ac); stroke-dasharray: none; }
-#garment .rg.none { fill: transparent; stroke: var(--b300); opacity: .5; }
-#garment .rg.act { stroke: var(--b800); stroke-width: 3; }
+#garment .rg { fill: transparent; stroke: transparent; stroke-width: 1; cursor: pointer; transition: fill .25s, stroke .25s; }
+#garment .rg.u { fill: var(--ac-u); }
+#garment .rg.s { fill: var(--ac-s); }
+#garment .rg.hv, #garment .rg:hover { stroke: rgba(43,43,255,.45); }
+#garment .rg.hv:not(.u):not(.s), #garment .rg:hover:not(.u):not(.s) { fill: rgba(43,43,255,.06); }
 #garment .star { fill: var(--white); font-size: 16px; pointer-events: none; }
 .legend { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 12px; color: var(--b400); margin-top: 4px; }
 .lg { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1.5px dashed var(--b400); margin-left: 6px; }
