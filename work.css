@@ -108,7 +108,7 @@
 .setA .vtab[aria-selected="false"]:hover{opacity:.85}
 #set .setA [role=tab]::after{left:auto;right:0;top:16px;bottom:16px;width:2px;height:auto;transform:scaleY(0);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 #set .setA [role=tab][aria-selected="true"]::after{transform:scaleY(1)}
-.setA .stage[data-tab="concept"]{width:100%;--cw:calc((min(1080px,100vw - 48px) - 380px - 48px - 36px) / 4)}
+.setA .stage[data-tab="concept"]{width:100%;--cw:calc((min(1080px,100vw - 48px) - 400px - 48px - 36px) / 4)}
 .setA .stage[data-tab="concept"] .grid4 button[data-zoom]{width:calc(var(--h) * .62)}
 .setA .pkgA{transition:background .25s}
 .setA .pkgA:hover{background:#1A1A1A !important}
