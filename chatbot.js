@@ -1,0 +1,269 @@
+/* 스냅브랜더 안내 챗봇: 메인을 뺀 모든 페이지 우측 하단. 서버 없이 사이트 안내 내용으로 답한다. */
+(() => {
+  'use strict';
+  if (window.__snapBot) return;
+  window.__snapBot = true;
+  const me = document.currentScript;
+  const R = (me && me.dataset.root) || '../';
+  const L = (p) => R + p;
+
+  /* 답변: 사이트의 자주 묻는 질문·가격·진행 안내와 같은 내용 */
+  const A = {
+    hello: {
+      text: '안녕하세요, 스냅브랜더입니다.\n옷 사진 한 장으로 누끼컷·모델 컨셉샷·숏폼을 만들어 드려요. 궁금한 걸 골라 주시거나 직접 물어봐 주세요.',
+      chips: ['price', 'steps', 'photo', 'time', 'pay', 'contact']
+    },
+    price: {
+      text: '옷 1벌 기준 가격이에요. (12월 오픈 프로모션가)\n· 풀 패키지 399,000원 — 누끼 7 + 컨셉샷 5 + 숏폼 1편\n· 이미지 팩 129,000원 — 누끼 7 + 컨셉샷 5\n· 콘텐츠 팩 299,000원 — 15~20초 세로 숏폼 1편\n· 단품 — 누끼 7컷 79,000원, 컨셉샷 3컷 99,000원\n· 시즌오픈·룩북 패키지 — 상담 후 안내',
+      links: [['가격·이용 안내 보기', 'guide/'], ['풀 패키지 신청하기', 'upload/?pkg=full']],
+      chips: ['discount', 'combo', 'extra', 'promo']
+    },
+    combo: {
+      text: '같은 옷에서 여러 결과물을 고르면 이렇게 적용돼요.\n· 누끼 + 컨셉샷 → 이미지 팩 129,000원\n· 숏폼만 → 299,000원\n· 누끼 + 숏폼 → 378,000원\n· 컨셉샷 + 숏폼, 또는 셋 다 → 풀 패키지 399,000원',
+      chips: ['price', 'discount']
+    },
+    discount: {
+      text: '옷 1벌마다 상품을 고르고, 5벌째부터 5%, 10벌째부터 10% 할인돼요.\n함께 입힐 옷은 1장까지 무료, 2장째부터 1장당 10,000원이에요.',
+      chips: ['price', 'combo']
+    },
+    extra: {
+      text: '컷 추가는 이미지 팩과 풀 패키지에서만 돼요.\n누끼 1컷 9,000원, 컨셉샷 1컷 29,000원이고 옷 1벌당 4컷까지 추가할 수 있어요.',
+      chips: ['cutout', 'price']
+    },
+    promo: {
+      text: '27 S/S 오픈 프로모션 가격은 12월에만 적용돼요.',
+      links: [['지금 신청하기', 'upload/']],
+      chips: ['price']
+    },
+    steps: {
+      text: '진행은 네 단계예요.\n1. 신청 — 옷 종류를 고르면 찍어야 할 사진 칸이 나와요. 휴대폰으로 찍어 올리면 돼요.\n2. 사진 확인 — 디렉터가 보내 주신 사진을 확인해요.\n3. 선결제 — 금액과 입금 계좌를 이메일로 안내드리고, 입금 확인 후 제작을 시작해요.\n4. 제작·전달 — 5영업일 안에 받으세요.',
+      links: [['사진 올리고 신청하기', 'upload/']],
+      chips: ['photo', 'pay', 'time']
+    },
+    photo: {
+      text: '사진은 휴대폰으로 충분해요.\n· 옷 전체 사진: 단색 바닥에, 옷 전체가 잘리지 않게, 의자·책상 같은 다른 물건 없이 찍어 주세요. 진한 그림자도 옷의 일부로 잡힐 수 있어요.\n· 디테일 사진: 라벨 글자가 읽히게, 넥라인·소매끝·밑단 마감과 봉제선이 보이게 가까이 찍어 주세요.\n신청 화면에서 옷 종류를 고르면 찍을 칸을 하나씩 안내해 드려요.',
+      links: [['사진 올리고 신청하기', 'upload/']],
+      chips: ['steps', 'cutout']
+    },
+    time: {
+      text: '입금 확인 후 5영업일 안에 받으세요.',
+      chips: ['pay', 'status']
+    },
+    pay: {
+      text: '계좌이체 선결제예요.\n사진을 확인한 뒤 금액과 입금 계좌를 이메일로 안내드리고, 입금이 확인되면 제작을 시작해요.',
+      chips: ['time', 'steps']
+    },
+    revise: {
+      text: '실물과 다른 색·형태·디테일 수정은 1회 무료예요.\n컨셉·배경·모델 변경은 추가 비용을 따로 안내드려요.',
+      chips: ['how', 'usage']
+    },
+    usage: {
+      text: '상세페이지, SNS, 광고 등 자유롭게 쓰실 수 있어요.\n동의해 주신 고객의 결과물만 작업 예시로 소개해요.',
+      chips: ['revise', 'price']
+    },
+    how: {
+      text: '보내 주신 옷 사진을 바탕으로 AI 도구로 만들어요.\n보내기 전에 콘텐츠 디렉터가 원본과 색·형태·디테일을 대조해 확인해요.',
+      chips: ['revise', 'cutout']
+    },
+    cutout: {
+      text: '누끼 7컷은 전체 앞 1, 전체 뒤 1, 디테일 5컷(원단·로고·넥라인·마감·부자재 중)이에요.\n강조를 요청한 부위를 먼저 담아요.',
+      chips: ['extra', 'photo']
+    },
+    fit: {
+      text: '시즌마다, 신상품마다 콘텐츠가 필요하지만 촬영 비용과 시간이 부담스러운 의류 브랜드에 맞아요.',
+      links: [['서비스 소개서 보기', 'brochure/']],
+      chips: ['price', 'steps']
+    },
+    lookbook: {
+      text: '시즌오픈·룩북 패키지는 광고·바이럴·인플루언서 마케팅 상담까지 포함해 상담 후 안내드려요.',
+      links: [['룩북 패키지 상담하기', 'contact/?topic=lookbook']],
+      chips: ['marketing', 'contact']
+    },
+    marketing: {
+      text: '만든 콘텐츠로 메타·네이버 광고, 커뮤니티 바이럴·체험단, 인플루언서 마케팅까지 이어서 도와드려요.',
+      links: [['마케팅 안내 보기', 'marketing/'], ['마케팅 상담하기', 'contact/']],
+      chips: ['lookbook', 'contact']
+    },
+    status: {
+      text: '신청 번호나 이메일로 진행 상태를 확인할 수 있어요.',
+      links: [['내 신청 보기', 'status/']],
+      chips: ['time', 'contact']
+    },
+    brochure: {
+      text: '스크롤하며 보는 서비스 소개서를 준비해 두었어요.',
+      links: [['서비스 소개서 보기', 'brochure/']],
+      chips: ['price', 'contact']
+    },
+    contact: {
+      text: '더 궁금한 점은 상담을 남겨 주시면 담당자가 직접 답해 드려요.\n이메일 wavelander@naver.com 으로도 받아요.',
+      links: [['상담 남기기', 'contact/'], ['이메일 보내기', 'mailto:wavelander@naver.com']],
+      chips: ['price', 'steps']
+    },
+    apply: {
+      text: '옷 종류를 고르고 사진을 올리면 신청이 끝나요. 결제는 사진 확인 후 이메일로 안내드려요.',
+      links: [['사진 올리고 신청하기', 'upload/']],
+      chips: ['photo', 'price']
+    },
+    unknown: {
+      text: '그 질문은 제가 정확히 답하기 어려워요.\n아래에서 골라 보시거나, 상담을 남겨 주시면 담당자가 직접 답해 드려요.',
+      links: [['상담 남기기', 'contact/']],
+      chips: ['price', 'steps', 'photo', 'time']
+    }
+  };
+  const CHIP = {
+    price: '가격이 궁금해요', combo: '여러 결과물 조합', discount: '여러 벌 할인', extra: '컷 추가', promo: '프로모션 기간',
+    steps: '진행 순서', photo: '사진 찍는 법', time: '언제 받나요', pay: '결제 방법', revise: '수정 범위', usage: '사용 범위',
+    how: '어떻게 만드나요', cutout: '누끼 7컷 구성', fit: '어떤 브랜드에 맞나요', lookbook: '룩북 패키지', marketing: '마케팅 대행',
+    status: '신청 상태 확인', brochure: '서비스 소개서', contact: '상담 남기기', apply: '신청하기'
+  };
+  /* 질문 속 낱말로 답 고르기 */
+  const KEYS = [
+    ['combo', ['조합', '같이 고르', '둘 다', '셋 다', '누끼+숏', '누끼 숏폼', '컨셉 숏폼']],
+    ['discount', ['할인', '여러 벌', '여러벌', '대량', '벌 이상', '상의와 하의', '세트로', '함께 입힐']],
+    ['extra', ['추가', '더 받', '컷 더', '몇 컷 더']],
+    ['promo', ['프로모션', '언제까지', '12월', '이벤트']],
+    ['price', ['가격', '얼마', '비용', '요금', '견적', '금액', '원이', '패키지', '단품', '이미지 팩', '콘텐츠 팩', '비싸']],
+    ['pay', ['결제', '입금', '계좌', '카드', '송금', '선결제', '세금계산서', '영수증']],
+    ['time', ['언제', '며칠', '기간', '걸리', '영업일', '빨리', '급해', '납기', '마감일']],
+    ['steps', ['순서', '진행', '절차', '어떻게 신청', '과정', '방법']],
+    ['photo', ['사진', '찍', '촬영', '휴대폰', '폰으로', '배경', '그림자', '라벨']],
+    ['revise', ['수정', '바꿔', '다시', '재작업', '마음에 안', '환불', '교환']],
+    ['usage', ['저작권', '사용', '쓸 수', '광고에', '상업', '권리', '라이선스']],
+    ['how', ['ai', 'AI', '인공지능', '어떻게 만들', '원리', '실사']],
+    ['cutout', ['누끼', '7컷', '디테일 컷', '컷 구성']],
+    ['fit', ['어떤 브랜드', '누가', '대상', '쇼핑몰', '작은 브랜드']],
+    ['lookbook', ['룩북', '시즌오픈', '시즌 오픈', '화보 촬영']],
+    ['marketing', ['마케팅', '광고 대행', '바이럴', '인플루언서', '체험단', '메타', '네이버']],
+    ['status', ['상태', '진행 상황', '조회', '확인하고', '내 신청', '어디까지']],
+    ['brochure', ['소개서', '회사 소개', '서비스 소개', '브로셔']],
+    ['contact', ['상담', '문의', '연락', '전화', '이메일', '메일', '담당자', '사람']],
+    ['apply', ['신청', '주문', '맡기', '의뢰', '시작']],
+    ['hello', ['안녕', '하이', 'hello', 'hi', '처음']]
+  ];
+  function pick(q) {
+    const s = q.toLowerCase().replace(/\s+/g, ' ');
+    if (/\d+\s*벌/.test(s) && /(얼마|가격|비용|할인|견적)/.test(s)) return 'discount';
+    let best = null, score = 0;
+    KEYS.forEach(([k, words], order) => {
+      let n = 0;
+      words.forEach((w) => { if (s.includes(w.toLowerCase())) n += w.length > 2 ? 2 : 1; });
+      if (n > score) { score = n; best = k; }
+    });
+    return best || 'unknown';
+  }
+
+  /* 화면 */
+  const css = `
+#sbBot{position:fixed;right:20px;bottom:20px;z-index:2147483000;font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo',sans-serif;color:#0A0A0A;word-break:keep-all;transition:bottom .3s ease}
+#sbBot *{box-sizing:border-box}
+#sbBot .sb-fab{display:flex;align-items:center;gap:10px;height:52px;padding:0 8px 0 18px;border:0;border-radius:26px;background:#0A0A0A;color:#fff;font:600 13px/1 'Pretendard',sans-serif;cursor:pointer;box-shadow:0 14px 34px -14px rgba(10,10,40,.55);transition:transform .25s,background .25s}
+#sbBot .sb-fab:hover{background:#1A1A1A;transform:translateY(-2px)}
+#sbBot .sb-fab .dot{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#2B2BFF}
+#sbBot .sb-fab .dot::after{content:"";position:absolute;right:1px;top:1px;width:8px;height:8px;border-radius:50%;background:#7CFFB2;border:2px solid #0A0A0A}
+#sbBot[data-open="true"] .sb-fab{display:none}
+#sbBot .sb-panel{display:none;flex-direction:column;width:360px;height:min(560px,calc(100vh - 40px));background:#fff;border:1px solid #E4E4E7;box-shadow:0 24px 60px -24px rgba(10,10,40,.45);overflow:hidden}
+#sbBot[data-open="true"] .sb-panel{display:flex;animation:sbIn .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes sbIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#sbBot .sb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 14px 18px;border-bottom:1px solid #E4E4E7}
+#sbBot .sb-head b{display:block;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:.02em}
+#sbBot .sb-head span{display:block;margin-top:3px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5C5C5C}
+#sbBot .sb-x{width:36px;height:36px;border:0;background:none;font-size:20px;line-height:1;color:#0A0A0A;cursor:pointer}
+#sbBot .sb-log{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;background:#FAFAFB;overscroll-behavior:contain}
+#sbBot .m{max-width:86%;padding:10px 13px;font-size:13px;line-height:1.65;white-space:pre-line}
+#sbBot .m.bot{align-self:flex-start;background:#fff;border:1px solid #E4E4E7}
+#sbBot .m.me{align-self:flex-end;background:#2B2BFF;color:#fff}
+#sbBot .m .ln{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#sbBot .m .ln a{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:#0A0A0A;color:#fff;text-decoration:none;font-size:12px}
+#sbBot .m .ln a:hover{background:#2B2BFF}
+#sbBot .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 4px}
+#sbBot .chips button{height:30px;padding:0 11px;border:1px solid #D4D4D8;border-radius:15px;background:#fff;font:500 12px/1 'Pretendard',sans-serif;color:#0A0A0A;cursor:pointer;transition:border-color .2s,color .2s}
+#sbBot .chips button:hover{border-color:#2B2BFF;color:#2B2BFF}
+#sbBot .typing{align-self:flex-start;display:flex;gap:4px;padding:12px 13px;background:#fff;border:1px solid #E4E4E7}
+#sbBot .typing i{width:5px;height:5px;border-radius:50%;background:#2B2BFF;animation:sbDot 1s infinite}
+#sbBot .typing i:nth-child(2){animation-delay:.15s}#sbBot .typing i:nth-child(3){animation-delay:.3s}
+@keyframes sbDot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+#sbBot form{display:flex;gap:6px;padding:10px;border-top:1px solid #E4E4E7;background:#fff}
+#sbBot input{flex:1;min-width:0;height:42px;padding:0 12px;border:1px solid #D4D4D8;font:400 14px 'Pretendard',sans-serif;color:#0A0A0A;outline:none}
+#sbBot input:focus{border-color:#2B2BFF}
+#sbBot form button{flex:none;width:42px;height:42px;border:0;background:#2B2BFF;color:#fff;cursor:pointer}
+#sbBot .sb-foot{padding:0 12px 10px;font-family:'IBM Plex Mono',monospace;font-size:9px;color:#9A9A9A;background:#fff}
+@media (max-width:560px){
+ #sbBot{right:14px;bottom:14px}
+ #sbBot .sb-fab .txt{display:none}
+ #sbBot .sb-fab{padding:0 8px;width:52px;justify-content:center}
+ #sbBot[data-open="true"]{left:0;right:0;bottom:0 !important}
+ #sbBot .sb-panel{width:100%;height:min(82vh,640px);height:min(82svh,640px);border-left:0;border-right:0;border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){#sbBot .sb-panel,#sbBot .typing i{animation:none}}`;
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  const box = document.createElement('div');
+  box.id = 'sbBot'; box.dataset.open = 'false';
+  box.innerHTML = `
+<button type="button" class="sb-fab" aria-label="궁금한 점 물어보기" aria-expanded="false"><span class="txt">궁금한 점 물어보기</span><span class="dot" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span></button>
+<div class="sb-panel" role="dialog" aria-label="스냅브랜더 안내 챗봇">
+  <div class="sb-head"><div><b>SNAPBRANDER</b><span>무엇이든 물어보세요 · 안내 챗봇</span></div><button type="button" class="sb-x" aria-label="챗봇 닫기">×</button></div>
+  <div class="sb-log" aria-live="polite"></div>
+  <form><input type="text" placeholder="예) 옷 3벌이면 얼마예요?" aria-label="질문 입력" maxlength="200" autocomplete="off"><button type="submit" aria-label="보내기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button></form>
+  <div class="sb-foot">자동 안내예요 · 자세한 상담은 담당자가 답해 드려요</div>
+</div>`;
+  const fab = box.querySelector('.sb-fab'), panel = box.querySelector('.sb-panel'), log = box.querySelector('.sb-log');
+  const form = box.querySelector('form'), input = box.querySelector('input'), x = box.querySelector('.sb-x');
+
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const scroll = () => { log.scrollTop = log.scrollHeight; };
+  function say(who, text, links) {
+    const d = document.createElement('div');
+    d.className = 'm ' + who;
+    d.innerHTML = esc(text) + (links && links.length ? '<div class="ln">' + links.map(([t, h]) => `<a href="${h.startsWith('mailto:') ? h : L(h)}">${esc(t)}</a>`).join('') + '</div>' : '');
+    log.appendChild(d); scroll();
+  }
+  function chips(keys) {
+    const old = log.querySelector('.chips:last-child'); if (old) old.remove();
+    const c = document.createElement('div'); c.className = 'chips';
+    keys.forEach((k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = CHIP[k]; b.onclick = () => ask(CHIP[k], k); c.appendChild(b); });
+    if (!keys.includes('contact')) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '상담 남기기'; b.onclick = () => ask('상담 남기기', 'contact'); c.appendChild(b); }
+    log.appendChild(c); scroll();
+  }
+  function answer(k) {
+    const a = A[k] || A.unknown;
+    const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
+    const old = log.querySelector('.chips:last-child'); if (old) old.remove();
+    log.appendChild(t); scroll();
+    setTimeout(() => { t.remove(); say('bot', a.text, a.links); chips(a.chips || ['price', 'steps', 'contact']); }, 420);
+  }
+  function ask(text, key) { say('me', text); answer(key || pick(text)); }
+
+  let started = false;
+  function open() {
+    box.dataset.open = 'true'; fab.setAttribute('aria-expanded', 'true');
+    if (!started) { started = true; answer('hello'); }
+    setTimeout(() => { if (matchMedia('(min-width:561px)').matches) input.focus(); }, 60);
+  }
+  function close() { box.dataset.open = 'false'; fab.setAttribute('aria-expanded', 'false'); fab.focus(); }
+  fab.onclick = open; x.onclick = close;
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.dataset.open === 'true') close(); });
+  form.onsubmit = (e) => { e.preventDefault(); const q = input.value.trim(); if (!q) return; input.value = ''; ask(q); };
+
+  /* 하단에 고정된 막대(신청 바 등)가 있으면 그 위로 비켜 앉는다 */
+  function lift() {
+    if (box.dataset.open === 'true' && matchMedia('(max-width:560px)').matches) return;
+    let off = 20;
+    box.style.pointerEvents = 'none';
+    for (const [px, py] of [[innerWidth - 40, innerHeight - 4], [innerWidth / 2, innerHeight - 4], [innerWidth - 40, innerHeight - 28], [innerWidth - 120, innerHeight - 28]]) {
+      let el = document.elementFromPoint(px, py);
+      while (el && el !== document.body && el !== document.documentElement) {
+        if (box.contains(el)) break;
+        const cs = getComputedStyle(el);
+        if ((cs.position === 'fixed' || cs.position === 'sticky') && el.getBoundingClientRect().height < innerHeight * 0.5) {
+          off = Math.max(off, innerHeight - el.getBoundingClientRect().top + 12); break;
+        }
+        el = el.parentElement;
+      }
+    }
+    box.style.pointerEvents = '';
+    box.style.bottom = off + 'px';
+  }
+  const mount = () => { document.body.appendChild(box); lift(); setInterval(lift, 1200); addEventListener('resize', lift); addEventListener('scroll', () => requestAnimationFrame(lift), { passive: true }); };
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+})();
