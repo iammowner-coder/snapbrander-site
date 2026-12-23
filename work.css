@@ -85,3 +85,5 @@
 #mset .stage[data-tab="video"]{width:calc(100% + 32px);max-width:none;margin-left:-16px;margin-right:-16px;height:auto;aspect-ratio:9/16;border-radius:0;box-shadow:none !important;background:#0A0A0A}
 #mset .stage[data-tab="video"] .l-video video{left:0;width:100%;transform:none}
 }
+/* 사이트 전체와 맞춰 네모칸은 라운딩 없이 (원형 버튼만 그대로) */
+.shot,.stage,.grid4 button,.origBtn{border-radius:0 !important}
