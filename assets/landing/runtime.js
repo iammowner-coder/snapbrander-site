@@ -9,8 +9,11 @@ class DCLogic {
   const WHOLE = /^\s*\{\{\s*([\w.]+)\s*\}\}\s*$/;
   const get = (scope, path) => path === 'true' ? true : path === 'false' ? false : path.split('.').reduce((o, k) => o == null ? o : o[k], scope);
   const text = (s, scope) => s.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_, p) => { const v = get(scope, p); return v == null || v === false ? '' : v; });
+  // 비교용 사본은 비활성 문서에서 만든다. 화면 문서에서 만들면 붙이지 않은 <video>도 내려받아 풀기 시작해,
+  // 다시 그릴 때마다 영상 재생기가 쌓여 메모리가 폭주했다(2026-12-23).
+  const inert = document.implementation.createHTMLDocument('');
   function build(node, scope, out) {
-    if (node.nodeType === 3) { out.append(document.createTextNode(text(node.data, scope))); return; }
+    if (node.nodeType === 3) { out.append(inert.createTextNode(text(node.data, scope))); return; }
     if (node.nodeType !== 1) return;
     const tag = node.localName;
     if (tag === 'sc-if') { const m = (node.getAttribute('value') || '').match(WHOLE); if (m && get(scope, m[1])) node.childNodes.forEach(c => build(c, scope, out)); return; }
@@ -18,7 +21,7 @@ class DCLogic {
       const list = get(scope, node.getAttribute('list').match(WHOLE)[1]) || [], as = node.getAttribute('as');
       list.forEach(item => node.childNodes.forEach(c => build(c, { ...scope, [as]: item }, out))); return;
     }
-    const el = document.createElementNS(node.namespaceURI, tag); el._h = {};
+    const el = inert.createElementNS(node.namespaceURI, tag); el._h = {};
     for (const a of node.attributes) {
       const whole = a.value.match(WHOLE), name = a.name;
       if (name === 'ref') { el._ref = whole && get(scope, whole[1]); continue; }
@@ -55,7 +58,7 @@ class DCLogic {
     const root = document.getElementById('app'), logic = new logics[key]();
     let mounted = false;
     logic._draw = () => {
-      const out = document.createDocumentFragment(), scope = logic.renderVals();
+      const out = inert.createDocumentFragment(), scope = logic.renderVals();
       tpl.childNodes.forEach(c => build(c, scope, out));
       if (mounted) morph(root, out); else { root.append(out); [...root.childNodes].forEach(mount); mounted = true; }
     };
