@@ -7,7 +7,7 @@
 <title>3D 티셔츠 누끼</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <style>
 html,body{margin:0;height:100%;background:#ECECEF}
-#tee{background:url(poster.webp) center/cover no-repeat,#ECECEF !important;position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(#ECECEF,#F6F6F8)}
+#tee{background:url(poster.webp?v=2) center/cover no-repeat,#ECECEF !important;position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(#ECECEF,#F6F6F8)}
 #tee canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s ease;touch-action:pan-y;cursor:grab;outline:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #tee.on canvas{opacity:1}
 #tee canvas.drag{cursor:grabbing}
@@ -263,7 +263,7 @@ function unpack(buf){
 }
 async function boot(){
   try{
-    const res=await fetch('tee.bin');if(!res.ok)throw Error(res.status);
+    const res=await fetch('tee.bin?v=2');if(!res.ok)throw Error(res.status);
     M=unpack(await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
     if(!setup())throw Error('webgl2');
     size();draw(.012);box.classList.add('on');kick();
