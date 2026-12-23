@@ -242,7 +242,7 @@ details[open] .plus{transform:rotate(45deg)}
 <div><p style="margin: 0; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #2B2BFF">What we make</p><h2 style="margin: 8px 0 0; font-size: 22px; font-weight: 600; line-height: 1.4">옷 사진 한 장을,<br>브랜드의 시즌 콘텐츠로</h2></div>
 <p style="margin: 0; font-size: 13px; color: #5C5C5C">보내 주신 옷을 AI로 다시 그려,<br>상세페이지부터 화보와 영상까지 한 번에 만듭니다.</p>
 </div>
-<div style="overflow: hidden">
+<div style="overflow: hidden; margin-right: -24px">
 <div style="display: flex; width: 300%; transform: translateX(-{{trackX}}%); transition: transform .5s cubic-bezier(.2,.7,.2,1)">
 <div style="width: 33.3333%; flex: none; box-sizing: border-box; padding-right: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 0; transform: scale({{s0Scale}}); opacity: {{s0Op}}; transition: transform .3s, opacity .3s">
 <div style="flex: 3 1 420px">
@@ -271,9 +271,9 @@ details[open] .plus{transform:rotate(45deg)}
 </div>
 </div>
 <div style="margin-top: 36px">
-<div role="tablist" aria-label="결과물" style="display: flex; justify-content: space-between">
+<div role="tablist" aria-label="결과물" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
 <sc-for list="{{makeTabs}}" as="t" hint-placeholder-count="3">
-<button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.go}}" style="min-height: 44px; padding: 0; border: 0; background: none; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: {{t.color}}; cursor: pointer; transition: color .3s">{{t.label}}</button>
+<button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.go}}" style="min-height: 44px; padding: 0; border: 0; background: none; text-align: left; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: {{t.color}}; cursor: pointer; transition: color .3s">{{t.label}}</button>
 </sc-for>
 </div>
 <div aria-hidden="true" style="position: relative; height: 2px; background: #E4E4E7; border-radius: 1px">
@@ -732,7 +732,7 @@ class Component extends DCLogic {
 
     return {
       trackX: (Math.round(this.state.mp * 2) * 33.3333).toFixed(3),
-      thumbLeft: (this.state.mp * 66.6667).toFixed(3),
+      thumbLeft: (Math.round(this.state.mp * 2) * 33.3333).toFixed(3),
       s0Scale: Math.round(this.state.mp * 2) === 0 ? 1 : 0.94, s0Op: Math.round(this.state.mp * 2) === 0 ? 1 : 0.4,
       s1Scale: Math.round(this.state.mp * 2) === 1 ? 1 : 0.94, s1Op: Math.round(this.state.mp * 2) === 1 ? 1 : 0.4,
       s2Scale: Math.round(this.state.mp * 2) === 2 ? 1 : 0.94, s2Op: Math.round(this.state.mp * 2) === 2 ? 1 : 0.4,
