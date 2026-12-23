@@ -11,10 +11,9 @@
 .stage[data-tab="cutout"] .l-cutout,.stage[data-tab="concept"] .l-concept,.stage[data-tab="video"] .l-video{z-index:2;clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.65,0,.25,1) .15s}
 /* 사진·영상 크기는 고정하고 틀만 넓어지거나 좁아진다. 움직임은 탭과 상관없이 계속 돌아야 전환 때 튀지 않는다 */
 .layer{background:#ECECEF}
-.l-cutout img,.l-video video,.grid4{position:absolute;top:0;left:50%;height:100%;width:calc(var(--h) * .75);max-width:none;transform:translateX(-50%)}
+.l-cutout iframe,.l-video video,.grid4{position:absolute;top:0;left:50%;height:100%;width:calc(var(--h) * .75);max-width:none;transform:translateX(-50%)}
 .stage .l-video video{width:calc(var(--h) * .5625);cursor:pointer;background:#0A0A0A}
-.l-cutout img{animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateX(-50%) scale(1.05) translateY(0)}50%{transform:translateX(-50%) scale(1.05) translateY(-7px)}}
+.l-cutout iframe{border:0}
 /* 컨셉샷 4컷: 차례로 올라오고, 누르면 한 컷이 크게 */
 .grid4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#FFFFFF}
 .grid4 button{position:relative;display:block;min-width:0;min-height:0;margin:0;padding:0;border:0;overflow:hidden;cursor:zoom-in;background:#ECECEF}
