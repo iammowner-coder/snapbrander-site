@@ -160,8 +160,8 @@ function exampleSvg(id) { // 예시 사진 자리: 옷 사진, 또는 그 부위
   tmp.style.cssText = "position:absolute;visibility:hidden"; document.body.appendChild(tmp);
   tmp.innerHTML = `<path d="${draw[fc].regions[id][0]}"/>`; // 좌우 한 쌍이면 한쪽만 확대
   const b = tmp.getBBox(); tmp.remove();
-  const w = Math.max(b.width, b.height) * 1.5 + 16, cx = b.x + b.width / 2, cy = b.y + b.height / 2;
-  return `<div class="ex"><svg viewBox="${cx - w / 2} ${cy - w / 2} ${w} ${w}"><image href="${draw[fc].img}" x="0" y="0" width="400" height="500"/><path d="${draw[fc].regions[id][0]}" fill="rgba(43,43,255,.10)" stroke="#2B2BFF" stroke-width="${w / 90}"/></svg><span>예시</span></div>`;
+  const w = Math.max(b.width, b.height) * 1.6 + 70, cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+  return `<div class="ex"><svg viewBox="${cx - w / 2} ${cy - w / 2} ${w} ${w}"><image href="${draw[fc].img}" x="0" y="0" width="400" height="500"/><path d="${draw[fc].regions[id][0]}" fill="rgba(43,43,255,.10)" stroke="#2B2BFF" stroke-width="${w / 70}"/></svg><span>예시</span></div>`;
 }
 const NEED = { req: "필수", ifany: "있으면 필수", opt: "선택" };
 function addHead(s) { // 부위 추가 칸: 이름 고르기 + 보는 방향

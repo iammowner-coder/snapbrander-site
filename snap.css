@@ -182,8 +182,6 @@ details p { font-size: 13px; color: var(--b600); }
 
 /* 옷 그림: 얇은 선 · 점 격자 · 파란 스캔 */
 .figure { background-color: var(--b100); background-image: radial-gradient(#D3D3D9 .9px, transparent 1px); background-size: 12px 12px; overflow: hidden; }
-.figure::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(43,43,255,.55); box-shadow: 0 0 10px rgba(43,43,255,.35); animation: figscan 5.5s ease-in-out infinite; pointer-events: none; z-index: 2; }
-@keyframes figscan { 0% { top: 4%; opacity: 0 } 12% { opacity: 1 } 88% { opacity: 1 } 100% { top: 96%; opacity: 0 } }
 #garment .ol { stroke-width: 3.2; stroke: var(--b800); }
 #garment .dt { stroke: #A3A3AB; stroke-width: 1.6; stroke-dasharray: 5 5; opacity: 1; }
 #garment .rg { stroke: #B8B8C0; stroke-width: 1.4; }
@@ -226,7 +224,6 @@ details p { font-size: 13px; color: var(--b600); }
 .bar button.btn:not(.btn-gray):not(.btn-white):hover { background: var(--white) !important; color: var(--b800) !important; border-color: var(--white) !important; }
 .sum { background: var(--b100); }
 .sendbox .bar-in { background: var(--blue); box-shadow: none; }
-@media (prefers-reduced-motion: reduce) { .figure::before { display: none; } }
 
 /* 상담 신청: 문의 유형 버튼 */
 .topic-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
@@ -251,3 +248,11 @@ details p { font-size: 13px; color: var(--b600); }
 .footer-links { align-items: center; }
 .footer-links a.footer-brochure { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; background: #2B2BFF; color: #FFFFFF !important; text-decoration: none; font-weight: 600; transition: background .2s ease; }
 .footer-links a.footer-brochure:hover { background: #0A0A0A; }
+
+/* 신청 페이지: 코드 그림 대신 옷 사진 */
+.figure { background-color: #F1F1F2; background-image: none; }
+#garment .ol { fill: none; stroke: none; }
+#garment image { pointer-events: none; }
+#garment .rg { stroke: #8E8E98; }
+.ex img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ex span { background: rgba(255,255,255,.82); border-radius: 4px; padding: 0 4px; }
