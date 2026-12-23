@@ -23,6 +23,8 @@ const EMPH_TYPES = ["봉제·스티치", "단추·부자재", "원단·소재", 
 let cat, catCode, sil, draw, face = "front", active = null;
 let S = {}; // slotId -> {photos:[url], files:[Blob|null], none:false, emph:null|{type,memo,at}}
 let ADDS = [], placing = false, addSeq = 0; // 부위 추가: {id, part, name, dir, pin:{face,x,y}}
+const noColor = () => ({ main: "", accent: "", where: "" });
+let COL = noColor(); // 업체가 지정한 옷 색 (#RRGGBB)
 
 if (TEST) document.body.classList.add("is-test");
 
@@ -77,14 +79,14 @@ function hotRank() {
 // ---------- 2. 사진 올리기 ----------
 function use(code) { // 화면 없이 그 종류의 설정만 불러온다
   catCode = code; cat = C.categories[code]; sil = C.silhouettes[cat.silhouette];
-  draw = D[cat.silhouette] || D[cat.group === "바지" ? "_BOTTOM" : "_TOP"];
+  draw = D[cat.silhouette];
   placing = false; face = "front"; active = null;
 }
 function showCat() {
   $(".cuts").hidden = Boolean(editing.pkg && !PRODUCTS[editing.pkg].cutout);
   $("#cutNote").hidden = $(".cuts").hidden; // 누끼가 없는 상품에는 누끼 안내를 감춘다
   $("#crumb").textContent = `${cat.top} › ${cat.name} · 옷 그림: ${sil.name}`;
-  go(2); render();
+  go(2); render(); renderColors();
 }
 function openCat(code) {
   if (catCode !== code) {
@@ -97,6 +99,7 @@ function openCat(code) {
 }
 function editGarment(g) {
   editing = g;
+  COL = { ...noColor(), ...g.state?.color };
   if (g.state) {
     use(g.state.catCode);
     S = Object.fromEntries(Object.entries(g.state.S).map(([id, s]) =>
@@ -125,7 +128,7 @@ function stateOf(id) {
 }
 function renderGarment() {
   const f = draw[face];
-  let h = `<path class="ol" d="${f.outline}"/>` + f.details.map((d) => `<path class="dt" d="${d}"/>`).join("");
+  let h = `<image href="${f.img}" x="0" y="0" width="400" height="500"/><path class="ol" d="${f.outline}"/>`;
   for (const [id, paths] of Object.entries(f.regions)) {
     if (!S[id]) continue;
     const st = stateOf(id);
@@ -147,17 +150,18 @@ function renderGarment() {
   $("#addPart").disabled = !placing && ADDS.length >= MAX_ADD;
   $("#addHint").textContent = placing ? "옷 그림에서 원하는 위치를 눌러 주세요." : other ? `${face === "front" ? "뒷면" : "앞면"}에 추가한 부위 ${other}곳이 있어요.` : "목록에 없는 부위는 그림에 핀을 찍어 추가해요.";
 }
-function exampleSvg(id) { // 예시 사진 자리: 그림의 그 부위를 확대
-  const whole = { full_front: "front", full_back: "back", full_side: "front" }[id];
-  if (whole) return `<div class="ex"><svg viewBox="0 0 400 440"><path d="${draw[whole].outline}" fill="rgba(43,43,255,.10)" stroke="#0A0A0A" stroke-width="4" ${id === "full_side" ? 'transform="translate(200 0) scale(.45 1) translate(-200 0)"' : ""}/></svg><span>예시</span></div>`;
+function exampleSvg(id) { // 예시 사진 자리: 옷 사진, 또는 그 부위를 확대
+  const whole = { full_front: "front", full_back: "back", full_side: "side" }[id];
+  const src = whole ? draw[whole].img : id === "fabric" ? "garments/fabric.webp" : "";
+  if (src) return `<div class="ex"><img src="${src}" alt="" loading="lazy"><span>예시</span></div>`;
   const fc = draw.front.regions[id] ? "front" : draw.back.regions[id] ? "back" : null;
   if (!fc) return "";
   const tmp = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   tmp.style.cssText = "position:absolute;visibility:hidden"; document.body.appendChild(tmp);
-  tmp.innerHTML = draw[fc].regions[id].map((d) => `<path d="${d}"/>`).join("");
+  tmp.innerHTML = `<path d="${draw[fc].regions[id][0]}"/>`; // 좌우 한 쌍이면 한쪽만 확대
   const b = tmp.getBBox(); tmp.remove();
-  const pad = Math.max(b.width, b.height) * 0.6 + 14, cx = b.x + b.width / 2, cy = b.y + b.height / 2, w = Math.max(b.width, b.height) + pad * 2;
-  return `<div class="ex"><svg viewBox="${cx - w / 2} ${cy - w / 2} ${w} ${w}"><path d="${draw[fc].outline}" fill="#fff" stroke="#0A0A0A" stroke-width="2.6"/>${draw[fc].regions[id].map((d) => `<path d="${d}" fill="rgba(43,43,255,.28)" stroke="#2B2BFF" stroke-width="1.6"/>`).join("")}</svg><span>예시</span></div>`;
+  const w = Math.max(b.width, b.height) * 1.5 + 16, cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+  return `<div class="ex"><svg viewBox="${cx - w / 2} ${cy - w / 2} ${w} ${w}"><image href="${draw[fc].img}" x="0" y="0" width="400" height="500"/><path d="${draw[fc].regions[id][0]}" fill="rgba(43,43,255,.10)" stroke="#2B2BFF" stroke-width="${w / 90}"/></svg><span>예시</span></div>`;
 }
 const NEED = { req: "필수", ifany: "있으면 필수", opt: "선택" };
 function addHead(s) { // 부위 추가 칸: 이름 고르기 + 보는 방향
@@ -323,6 +327,41 @@ document.addEventListener("input", (e) => { const t = e.target; if (t.dataset.ac
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (screen === 2) render(); }, 80); });
 addEventListener("scroll", () => { if (screen === 2) drawLeaders(); }, { passive: true });
 
+// ---------- 옷 색상 (선택) ----------
+const SWATCHES = [["검정", "#111111"], ["차콜", "#3A3A3C"], ["회색", "#9A9A9E"], ["흰색", "#FFFFFF"], ["아이보리", "#F3EEE1"], ["베이지", "#CDB99A"],
+  ["브라운", "#6B4A34"], ["카키", "#7A7352"], ["올리브", "#55603A"], ["초록", "#2F6B45"], ["네이비", "#1F2A44"], ["파랑", "#2B5CC4"],
+  ["하늘", "#A9C8E8"], ["빨강", "#C3302B"], ["버건디", "#6E2233"], ["분홍", "#EFB7C3"]];
+const toHex = (v) => { const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(v.trim()); if (!m) return "";
+  return "#" + (m[1].length === 3 ? [...m[1]].map((x) => x + x).join("") : m[1]).toUpperCase(); };
+const chip = (hex) => `<i class="chip" style="background:${hex}"></i>`;
+const colorText = (col) => [col?.main && `${chip(col.main)}${col.main}`, col?.accent && `${chip(col.accent)}${col.accent} ${esc(col.where)}`].filter(Boolean).join(" · ");
+function colorProblem() {
+  if ([...document.querySelectorAll("#colors .hex")].some((el) => el.value.trim() && !toHex(el.value))) return "색상 코드는 #1F2A44처럼 적어 주세요.";
+  return COL.accent && !COL.where.trim() ? "포인트 색이 어디의 색인지 적어 주세요." : "";
+}
+function renderColors(typing) {
+  for (const row of document.querySelectorAll("#colors .color-row")) {
+    const v = COL[row.dataset.color], text = $(".hex", row);
+    if (text !== typing) text.value = v;
+    $("input[type=color]", row).value = v || "#ffffff";
+    $("input[type=color]", row).classList.toggle("empty", !v);
+    row.querySelectorAll("[data-hex]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.hex === v));
+  }
+  $("#accentWhere").value = COL.where;
+  $("#colorMsg").textContent = "";
+}
+document.querySelectorAll("#colors .color-row").forEach((row) => {
+  const key = row.dataset.color;
+  $(".swatches", row).innerHTML = SWATCHES.map(([name, hex]) => `<button type="button" data-hex="${hex}" style="background:${hex}" title="${name}" aria-label="${name}" aria-pressed="false"></button>`).join("");
+  row.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-hex], [data-color-clear]"); if (!b) return;
+    COL[key] = b.dataset.hex || ""; renderColors();
+  });
+  $("input[type=color]", row).addEventListener("input", (e) => { COL[key] = e.target.value.toUpperCase(); renderColors(); });
+  $(".hex", row).addEventListener("input", (e) => { COL[key] = toHex(e.target.value); renderColors(e.target); });
+});
+$("#accentWhere").addEventListener("input", (e) => { COL.where = e.target.value; $("#colorMsg").textContent = ""; });
+
 // ---------- 0. 신청 의류 (신청 전, 이 기기에만 저장) ----------
 // 의류 A … Z, 그다음은 AA, AB …
 const garmentName = (i) => "의류 " + (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : "") + String.fromCharCode(65 + (i % 26));
@@ -396,6 +435,7 @@ function garmentCard(g, i, discount) {
     </div></div>
     ${photos.length ? `<p class="draft-photo-count">사진 ${photos.length}장${photosReady(g) ? "" : " · 확인할 칸이 있어요"}</p><div class="draft-photos">${thumbnails.slice(0, 4).join("")}</div>` : '<p class="draft-photo-count">올린 사진이 없어요.</p>'}
     ${photos.length > 4 ? `<details class="draft-more"><summary>사진 ${photos.length - 4}장 더 보기</summary><div class="draft-photos">${thumbnails.slice(4).join("")}</div></details>` : ""}
+    ${colorText(g.state?.color) ? `<p class="draft-photo-count">색 ${colorText(g.state.color)}</p>` : ""}
     <div class="draft-options" role="group" aria-label="${garmentName(i)} 상품 선택">
       ${PRODUCT_OPTIONS.map(({ label, field }) => `<label><input type="checkbox" data-option="${field}" ${product?.[field] ? "checked" : ""}> ${label}</label>`).join("")}
     </div>
@@ -416,13 +456,13 @@ function renderList() {
   $("#planTotal").textContent = won(total);
 }
 function resetEditor() {
-  editing = null; cat = null; catCode = null; S = {}; ADDS = []; pending = null; addSeq = 0;
+  editing = null; cat = null; catCode = null; S = {}; ADDS = []; COL = noColor(); pending = null; addSeq = 0;
 }
 function showList() { resetEditor(); renderList(); go(0); }
 function keepGarment() {
   const g = editing;
   releasePhotos(g.state?.S || {}, S);
-  g.state = { catCode, S, ADDS };
+  g.state = { catCode, S, ADDS, color: { ...COL, where: COL.accent ? COL.where.trim() : "" } };
   if (!LIST.includes(g)) LIST.push(g);
   return persist(g);
 }
@@ -470,6 +510,9 @@ $("#draftList").onchange = (e) => {
 };
 $("#saveGarment").onclick = async () => {
   if (testFilling || !editing) return;
+  const bad = colorProblem();
+  $("#colorMsg").textContent = bad;
+  if (bad) { $("#colors").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
   const button = $("#saveGarment");
   button.disabled = true;
   $("#s2").inert = true;
@@ -499,7 +542,7 @@ $("#toInfo").onclick = () => {
 $("#back2").onclick = showList;
 function renderSum() {
   const { count, discount, total } = listEstimate();
-  const rows = LIST.map((g, i) => `<li>${garmentName(i)} · <b>${PRODUCTS[g.pkg].name}</b> · ${esc(C.categories[g.state.catCode].name)} · 사진 ${countPhotos(g.state.S)}장 · ${won(PRODUCTS[g.pkg].price)}</li>`).join("");
+  const rows = LIST.map((g, i) => `<li>${garmentName(i)} · <b>${PRODUCTS[g.pkg].name}</b> · ${esc(C.categories[g.state.catCode].name)} · 사진 ${countPhotos(g.state.S)}장 · ${won(PRODUCTS[g.pkg].price)}${colorText(g.state.color) ? ` · 색 ${colorText(g.state.color)}` : ""}</li>`).join("");
   $("#orderSum").innerHTML = `<b>옷 ${count}벌</b><ul>${rows}<li>합계 <b>${won(total)}</b>${discount ? ` (수량 할인 ${won(discount)})` : ""} · 계좌이체 선결제 (사진 확인 후 결제 금액과 입금 계좌를 이메일로 안내해요)</li></ul>`;
 }
 $("#orderForm").onsubmit = (e) => {
@@ -533,7 +576,8 @@ function buildItems() {
 function orderMeta(f, pkg) {
   return {
     test: TEST, brand: f.brand.value.trim(), name: f.who.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(), instagram: f.instagram.value.trim(),
-    memo: `${f.memo.value.trim()} [작업 예시 사용: ${f.exampleConsent.checked ? "동의" : "미동의"}]`.trim(),
+    color: { ...COL },
+    memo: `${COL.main ? `[메인색 ${COL.main}] ` : ""}${COL.accent ? `[포인트색 ${COL.accent} · ${COL.where}] ` : ""}${f.memo.value.trim()} [작업 예시 사용: ${f.exampleConsent.checked ? "동의" : "미동의"}]`.trim(),
     consent: f.consent.checked, package: pkg,
     category: { code: catCode, name: cat.name, silhouette: cat.silhouette }, photoCount: countPhotos(S),
     slots: allSlots().filter((s) => S[s.id].photos.length || S[s.id].none).map((s) => ({ id: s.id, name: s.name, parts: s.parts, photos: S[s.id].photos.length, none: S[s.id].none || undefined,
@@ -548,6 +592,7 @@ async function send() {
   const amounts = garmentAmounts(LIST.map((g) => g.pkg));
   const orders = LIST.map((g, i) => {
     use(g.state.catCode); ({ S, ADDS } = g.state);
+    COL = { ...noColor(), ...g.state.color };
     const meta = orderMeta(f, g.pkg);
     if (count > 1) meta.memo = `[묶음 ${bundle} · ${i + 1}/${count}]${discount ? ` [옷 ${count}벌 · 수량 할인 ${won(discount)} · 묶음 합계 ${won(total)}]` : ""} ${meta.memo}`.trim();
     meta.amount = amounts[i];

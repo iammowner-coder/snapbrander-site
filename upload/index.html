@@ -23,9 +23,9 @@
 <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="stylesheet" href="../base.css?v=20261213n" />
-  <link rel="stylesheet" href="upload.css?v=20261210i" />
+  <link rel="stylesheet" href="upload.css?v=20261223" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
-  <link rel="stylesheet" href="../snap.css?v=20261223" />
+  <link rel="stylesheet" href="../snap.css?v=20261223b" />
 </head>
 <body>
   <header class="nav">
@@ -94,7 +94,7 @@
             <button data-face="front" class="on">앞면</button>
             <button data-face="back">뒷면</button>
           </div>
-          <svg id="garment" viewBox="0 0 400 440" aria-label="옷 그림"></svg>
+          <svg id="garment" viewBox="0 0 400 500" aria-label="옷 그림"></svg>
           <div class="legend"><span class="lgi"><span class="lg e"></span>아직</span><span class="lgi"><span class="lg u"></span>올림</span><span class="lgi"><span class="lg s"></span>강조</span></div>
           <div class="addbox"><button class="add-part" id="addPart">+ 부위 추가</button><p class="add-hint" id="addHint"></p></div>
         </div>
@@ -106,6 +106,31 @@
         <h3>옷 전체 사진</h3>
         <p class="whole-note"><span id="cutNote">투명 배경 누끼는 이 사진에서 따요. </span><b>단색 바닥</b>에 <b>옷 전체가 잘리지 않게</b>, 의자·책상 같은 <b>다른 물건 없이</b> 찍어 주세요. 진한 그림자도 옷의 일부로 잡힐 수 있어요.</p>
         <div class="grid4" id="wholeGrid"></div>
+      </section>
+
+      <section class="colors" id="colors">
+        <h3>옷 색상 <small>선택</small></h3>
+        <p class="whole-note">사진 색은 조명에 따라 달라져요. <b>브랜드가 생각하는 색</b>을 골라 주시면 그 색에 맞춰 보정해요. 색상 코드를 알면 직접 입력해 주세요.</p>
+        <div class="color-row" data-color="main">
+          <h4>메인 색</h4>
+          <div class="swatches" role="group" aria-label="메인 색 고르기"></div>
+          <div class="color-in">
+            <input type="color" aria-label="메인 색상판" />
+            <input type="text" class="hex" maxlength="7" placeholder="#1F2A44" aria-label="메인 색 코드" spellcheck="false" />
+            <button type="button" class="draft-link" data-color-clear>지우기</button>
+          </div>
+        </div>
+        <div class="color-row" data-color="accent">
+          <h4>포인트 색 <small>있을 때만</small></h4>
+          <div class="swatches" role="group" aria-label="포인트 색 고르기"></div>
+          <div class="color-in">
+            <input type="color" aria-label="포인트 색상판" />
+            <input type="text" class="hex" maxlength="7" placeholder="#FFFFFF" aria-label="포인트 색 코드" spellcheck="false" />
+            <button type="button" class="draft-link" data-color-clear>지우기</button>
+          </div>
+          <label class="where">어디의 색인가요? <input type="text" id="accentWhere" maxlength="40" placeholder="예: 스티치, 단추, 가슴 로고, 소매 배색" /></label>
+        </div>
+        <p class="msg err" id="colorMsg" role="alert"></p>
       </section>
 
       <section class="cuts">
@@ -138,7 +163,7 @@
           <label>연락처<input name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="010-0000-0000" /></label>
         </div>
         <label>브랜드 인스타그램<input name="instagram" maxlength="40" placeholder="@" /></label>
-        <label>요청 사항<textarea name="memo" rows="3" maxlength="500" placeholder="원하는 분위기, 피해야 할 표현 등"></textarea></label>
+        <label>구체적인 요청 사항<textarea name="memo" rows="5" maxlength="1000" placeholder="꼭 지켜 줬으면 하는 점을 적어 주세요.&#10;예: 광택 없는 코튼 질감이어야 해요 / 밑단 두 줄 박음질이 보여야 해요 / 로고 모양은 바꾸지 말아 주세요"></textarea></label>
         <div class="sum" id="orderSum"></div>
         <div class="consent">
           <label class="chk"><input type="checkbox" name="consent" /> <span>개인정보 수집·이용에 동의해요 <i>필수</i></span></label>
@@ -195,9 +220,9 @@
   <script src="../site.js?v=20261223" data-root="../"></script>
   <script src="api.js?v=20261210i"></script>
   <script src="config.js?v=20261210i"></script>
-  <script src="drawings.js?v=20261210i"></script>
+  <script src="drawings.js?v=20261223"></script>
   <script src="../pricing.js?v=20261210k"></script>
   <script src="drafts.js?v=20261210i"></script>
-  <script src="upload.js?v=20261222"></script>
+  <script src="upload.js?v=20261223"></script>
 </body>
 </html>
