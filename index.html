@@ -118,7 +118,7 @@ details[open] .plus{transform:rotate(45deg)}
 .mq2{display:flex;width:max-content;animation:mq 112s linear infinite}.look{transition:transform .4s}.look:hover{transform:translateY(-4px)}.scan{position:absolute;left:0;right:0;height:1px;background:rgba(43,43,255,.7);box-shadow:0 0 10px rgba(43,43,255,.45);animation:scan 5s ease-in-out infinite}@keyframes scan{0%{top:12%;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:88%;opacity:0}}.mq2:hover{animation-play-state:paused}.ftBro{transition:background .2s ease}.ftBro:hover{background:#0A0A0A !important}.look .bw{filter:grayscale(1) contrast(1.04)}.look .col{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.4,0,.2,1)}.look:hover .col{clip-path:inset(0 0 0 0)}.look .scan{animation:none;top:0;opacity:0;z-index:2}.look:hover .scan{animation:scanDown 1.1s cubic-bezier(.4,0,.2,1) forwards}@keyframes scanDown{0%{top:0;opacity:1}88%{opacity:1}100%{top:100%;opacity:0}}@media (prefers-reduced-motion: reduce){.look .col{transition:none}}.mkt .mkt-dot{transition:transform .3s,background .3s}.mkt:hover .mkt-dot,.mkt:focus-visible .mkt-dot{transform:translateX(4px)}.mkt:hover h2,.mkt:focus-visible h2{color:#2B2BFF}.mkt h2{transition:color .3s}.promo-btn{transition:background .3s,color .3s}.promo-btn:hover,.promo-btn:focus-visible{background:#0A0A0A !important;color:#FFFFFF !important}.barx{transition:color .3s}.barx:hover{color:#FFFFFF !important}
 .faqbtn{transition:border-color .3s,color .3s}.faqbtn:hover,.faqbtn:focus-visible{border-color:#2B2BFF !important;color:#2B2BFF !important}
 </style>
-<link rel="stylesheet" href="work.css?v=20261223f">
+<link rel="stylesheet" href="work.css?v=20261223g">
 </head>
 <body>
 <div id="app"></div>
@@ -512,7 +512,7 @@ details[open] .plus{transform:rotate(45deg)}
 <!-- 한 벌 세트 -->
 <section id="mset" style="background: #F4F4F5; padding: 48px 20px 56px">
 <p style="margin: 0 0 6px; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; color: #2B2BFF">One garment, one set</p><h2 style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4">옷 한 벌이 이렇게 도착합니다</h2><p style="margin: 10px 0 0; font-size: 13px; color: #5C5C5C">탭을 눌러 결과물을 바꿔 보세요.</p>
-<div style="margin-top: 22px; background: rgba(255,255,255,0.7); border: 1px solid #FFFFFF; border-radius: 0; padding: 8px 16px 18px">
+<div class="mcard" data-tab="{{tabKey}}" style="position: relative; isolation: isolate; overflow: hidden; margin-top: 22px; background: rgba(255,255,255,0.7); border: 1px solid #FFFFFF; border-radius: 0; padding: 8px 16px 18px">
 <div role="tablist" aria-label="결과물 종류" style="display: flex; justify-content: center; gap: 20px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
 <button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="min-height: 44px; padding: 0 2px; border: 0; border-bottom: 1px solid {{t.line}}; background: none; font-family: 'Pretendard', sans-serif; font-weight: 600; font-size: 13px; color: {{t.color}}; cursor: pointer">{{t.label}}</button>
