@@ -102,3 +102,26 @@
 #mset .mcard{transition:border-color .4s}
 #mset .mcard[data-tab="video"]{border-color:transparent}
 }
+/* PC 좌우 분할(A안): 왼쪽 목록·가격, 오른쪽 결과 */
+.setA .vtab>span:first-child{transition:color .3s}
+.setA .vtab[aria-selected="false"]{opacity:.55;transition:opacity .3s}
+.setA .vtab[aria-selected="false"]:hover{opacity:.85}
+#set .setA [role=tab]::after{left:auto;right:0;top:16px;bottom:16px;width:2px;height:auto;transform:scaleY(0);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+#set .setA [role=tab][aria-selected="true"]::after{transform:scaleY(1)}
+.setA .stage[data-tab="concept"]{width:100%;--cw:calc((min(1080px,100vw - 48px) - 380px - 48px - 36px) / 4)}
+.setA .stage[data-tab="concept"] .grid4 button[data-zoom]{width:calc(var(--h) * .62)}
+.setA .pkgA{transition:background .25s}
+.setA .pkgA:hover{background:#1A1A1A !important}
+.setA .pkgA .pkgDot{transition:transform .25s}
+.setA .pkgA:hover .pkgDot{transform:translateX(3px)}
+.setA .origBtn{position:absolute;right:24px;bottom:22px;margin:0}
+.aclients{position:absolute;right:24px;bottom:66px;z-index:4;display:flex;gap:8px;padding:8px;background:#FFFFFF;box-shadow:0 14px 34px -18px rgba(20,24,60,.45);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.aclients figure{width:92px}
+.aclients .shot{border-radius:0 !important;aspect-ratio:3/4}
+.aclients figcaption{margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5C5C5C;text-align:center}
+.aclients[data-orig="closed"],.aclients[data-tab="concept"],.aclients[data-tab="video"]{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .4s,visibility 0s .4s}
+@media (max-width:980px){.setA{grid-template-columns:320px minmax(0,1fr) !important}.setA .stage[data-tab="concept"]{--cw:calc((100vw - 48px - 320px - 48px - 36px) / 4)}}
+.setA .swap[style*="background: #FFFFFF"]{flex-wrap:nowrap !important}
+.setA .swap[style*="background: #FFFFFF"]>a{flex:none}
+.setA .swap[style*="background: #FFFFFF"]>div{min-width:0}
+.setA .swap[style*="background: #FFFFFF"]{min-height:122px;box-sizing:border-box}
