@@ -87,3 +87,9 @@
 }
 /* 사이트 전체와 맞춰 네모칸은 라운딩 없이 (원형 버튼만 그대로) */
 .shot,.stage,.grid4 button,.origBtn{border-radius:0 !important}
+/* 탭 전환 잔상 없애기: 누끼컷은 바탕이 비치므로, 누끼로 갈 때 이전 영상·컨셉 층을 함께 지운다 */
+.stage[data-tab="cutout"] .l-video,.stage[data-tab="cutout"] .l-concept{opacity:0;transition:opacity .3s ease,clip-path 0s .35s}
+.stage[data-tab="video"] .l-video{opacity:1;transition:clip-path .9s cubic-bezier(.65,0,.25,1) .15s,opacity 0s}
+.stage[data-tab="cutout"] .l-video video{transition:none}
+.stage[data-tab="video"] .l-concept{opacity:0;transition:opacity .2s ease}
+@media (max-width:820px){#mset .stage[data-tab="video"]{background:#FCFCFC}}
