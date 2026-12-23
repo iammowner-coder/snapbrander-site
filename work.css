@@ -80,3 +80,8 @@
 #mset .origBtn[data-tab="concept"],#mset .origBtn[data-tab="video"]{display:none}
 #mset .mclients{margin:14px 0}
 #mset[data-in] .mclients[data-orig="closed"]{opacity:0;max-height:0;margin-top:0;margin-bottom:14px;transform:translateY(-8px)}
+/* 휴대폰 숏폼 탭: 카드 폭 전체에 9:16으로 꽉 차게 */
+@media (max-width:820px){
+#mset .stage[data-tab="video"]{width:calc(100% + 32px);max-width:none;margin-left:-16px;margin-right:-16px;height:auto;aspect-ratio:9/16;border-radius:0;box-shadow:none !important;background:#0A0A0A}
+#mset .stage[data-tab="video"] .l-video video{left:0;width:100%;transform:none}
+}
