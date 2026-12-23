@@ -46,4 +46,10 @@
 #set .stage,#mset .stage{transform:translateY(34px)}#mset .mclients{transform:translateY(18px)}
 #set[data-in] .client,#set[data-in] .stage,#mset[data-in] .mclients,#mset[data-in] .stage{opacity:1;transform:none}
 #set[data-in] .stage,#mset[data-in] .stage{transition-delay:.25s,.25s,0s}
+/* 보내주신 사진은 누끼컷 탭에서만. PC는 자리를 지켜 가운데가 안 흔들리게, 휴대폰은 접는다 */
+#mset .mclients{max-height:220px;overflow:hidden;transition:opacity .4s,transform .5s,max-height .55s cubic-bezier(.4,0,.2,1),margin .55s}
+#set[data-in] .client[data-tab="concept"],#set[data-in] .client[data-tab="video"]{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .4s,transform .5s,visibility 0s .5s}
+#set[data-in] .cl[data-tab="concept"],#set[data-in] .cl[data-tab="video"]{transform:translateX(-40px)}
+#set[data-in] .cr[data-tab="concept"],#set[data-in] .cr[data-tab="video"]{transform:translateX(40px)}
+#mset[data-in] .mclients[data-tab="concept"],#mset[data-in] .mclients[data-tab="video"]{opacity:0;max-height:0;margin-top:14px;margin-bottom:0;transform:translateY(-12px)}
 @media (prefers-reduced-motion:reduce){.layer,.stage,#set .client,#mset .mclients{transition:none !important}.layer img,.grid4 button,.sweep,.swap{animation:none !important}}

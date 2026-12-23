@@ -212,7 +212,7 @@ details[open] .plus{transform:rotate(45deg)}
 </sc-for>
 </div>
 <div class="setgrid">
-<figure class="client cl" style="margin: 0; text-align: center">
+<figure class="client cl" data-tab="{{tabKey}}" style="margin: 0; text-align: center">
 <span class="shot" data-tab="{{tabKey}}"><img src="assets/work/set-front.webp" alt="업체가 휴대폰으로 찍어 보낸 옷 앞면" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
 <figcaption style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px">보내주신 사진 · 앞</figcaption>
 </figure>
@@ -225,7 +225,7 @@ details[open] .plus{transform:rotate(45deg)}
 </div>
 <figcaption class="swap" data-tab="{{tabKey}}" style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #2B2BFF">{{centerCaption}}</figcaption>
 </figure>
-<figure class="client cr" style="margin: 0; text-align: center">
+<figure class="client cr" data-tab="{{tabKey}}" style="margin: 0; text-align: center">
 <span class="shot" data-tab="{{tabKey}}"><img src="assets/work/set-back.webp" alt="업체가 휴대폰으로 찍어 보낸 옷 뒷면" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
 <figcaption style="margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11px">보내주신 사진 · 뒤</figcaption>
 </figure>
@@ -517,7 +517,7 @@ details[open] .plus{transform:rotate(45deg)}
 <button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="min-height: 44px; padding: 0 2px; border: 0; border-bottom: 1px solid {{t.line}}; background: none; font-family: 'Pretendard', sans-serif; font-weight: 600; font-size: 13px; color: {{t.color}}; cursor: pointer">{{t.label}}</button>
 </sc-for>
 </div>
-<div class="mclients"><span class="shot" data-tab="{{tabKey}}"><img src="assets/work/set-front.webp" alt="업체가 찍어 보낸 옷 앞면" style="display: block; width: 100%; height: 100%; object-fit: cover"></span><span class="shot" data-tab="{{tabKey}}"><img src="assets/work/set-back.webp" alt="업체가 찍어 보낸 옷 뒷면" style="display: block; width: 100%; height: 100%; object-fit: cover"></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #5C5C5C">보내주신 사진<br>↓ 완성본</span></div>
+<div class="mclients" data-tab="{{tabKey}}"><span class="shot" data-tab="{{tabKey}}"><img src="assets/work/set-front.webp" alt="업체가 찍어 보낸 옷 앞면" style="display: block; width: 100%; height: 100%; object-fit: cover"></span><span class="shot" data-tab="{{tabKey}}"><img src="assets/work/set-back.webp" alt="업체가 찍어 보낸 옷 뒷면" style="display: block; width: 100%; height: 100%; object-fit: cover"></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #5C5C5C">보내주신 사진<br>↓ 완성본</span></div>
 <div class="stage" data-tab="{{tabKey}}">
 <div class="layer l-cutout"><img src="assets/work/set-cutout.webp" alt="완성한 누끼컷" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
 <div class="layer l-concept"><div class="grid4"><button type="button" aria-label="컨셉샷 2 크게 보기"><img src="assets/work/set-c2.webp" alt="그 옷을 입은 모델 컨셉샷 2"></button><button type="button" aria-label="컨셉샷 1 크게 보기"><img src="assets/work/set-c1.webp" alt="그 옷을 입은 모델 컨셉샷 1"></button><button type="button" aria-label="컨셉샷 3 크게 보기"><img src="assets/work/set-c3.webp" alt="그 옷을 입은 모델 컨셉샷 3"></button><button type="button" aria-label="컨셉샷 4 크게 보기"><img src="assets/work/set-c4.webp" alt="그 옷을 입은 모델 컨셉샷 4"></button></div></div>
@@ -637,7 +637,7 @@ pc: (() => {
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { phase: 4, tab: 'concept', reveal: 15, calcOpen: false, priceIn: true, barOpen: true, faqMore: false, heroP: 1, mp: 0, vt: 0, dur: 0, playing: true, counts: { full: 1, image: 0, content: 0, nukki: 0, concept: 0 } };
+    this.state = { phase: 4, tab: 'cutout', reveal: 15, calcOpen: false, priceIn: true, barOpen: true, faqMore: false, heroP: 1, mp: 0, vt: 0, dur: 0, playing: true, counts: { full: 1, image: 0, content: 0, nukki: 0, concept: 0 } };
     this.timers = [];
   }
   componentDidMount() {
@@ -801,7 +801,7 @@ return Component;
 })(),
 m: (() => {
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { tab: 'concept', menuOpen: false, barOpen: true, faqMore: false, vt: 0, dur: 0, playing: true, heroP: 0, onHero: true, mp: 0 }; }
+  constructor(props) { super(props); this.state = { tab: 'cutout', menuOpen: false, barOpen: true, faqMore: false, vt: 0, dur: 0, playing: true, heroP: 0, onHero: true, mp: 0 }; }
   componentDidMount() {
     let reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     this.onScroll = () => {
