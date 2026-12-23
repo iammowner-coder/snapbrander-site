@@ -125,3 +125,21 @@
 .setA .swap[style*="background: #FFFFFF"]>a{flex:none}
 .setA .swap[style*="background: #FFFFFF"]>div{min-width:0}
 .setA .swap[style*="background: #FFFFFF"]{min-height:122px;box-sizing:border-box}
+/* PC A안 오른쪽: 숏폼은 칸 전체를 채우고, 컨셉샷은 크게 좌우로 흘러간다 */
+.roll{display:none}
+.setA-r>.swap{z-index:5;transition:color .4s}
+.setA .stage[data-tab="concept"],.setA .stage[data-tab="video"]{position:static;overflow:visible;background:transparent;box-shadow:none !important}
+.setA .stage[data-tab="video"] .l-video{position:absolute;inset:0;z-index:2}
+.setA .stage[data-tab="video"] .l-video video{left:0;top:0;width:100% !important;height:100%;transform:none;object-fit:cover;object-position:50% 12%}
+.setA .stage[data-tab="video"] .sweep,.setA .stage[data-tab="concept"] .sweep{display:none}
+.setA-r:has(.stage[data-tab="video"])>.swap{color:#FFFFFF !important}
+.setA-r:has(.stage[data-tab="video"])::after{content:"";position:absolute;left:0;right:0;top:0;height:120px;z-index:4;pointer-events:none;background:linear-gradient(rgba(10,10,10,.45),rgba(10,10,10,0))}
+.setA .grid4{display:none}
+.setA .stage .l-concept{position:absolute;inset:0;z-index:3}
+.setA .roll{display:flex;align-items:center;position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.setA .stage[data-tab="concept"] .roll{opacity:1;pointer-events:auto;transition:opacity .6s ease .1s}
+.rollTrack{display:flex;gap:16px;height:78%;width:max-content;padding-left:16px;animation:roll 36s linear infinite}
+.rollTrack img{height:100%;width:auto;aspect-ratio:3/4;object-fit:cover;display:block;flex:none}
+.roll:hover .rollTrack{animation-play-state:paused}
+@keyframes roll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 8px))}}
+@media (prefers-reduced-motion:reduce){.rollTrack{animation:none}}
