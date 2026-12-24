@@ -51,7 +51,7 @@ function go(n) {
     const index = LIST.findIndex((g) => g.id === editing?.id);
     el.textContent = index < 0 ? "의류 추가" : labelOf(index);
   });
-  document.querySelectorAll("#steps li").forEach((li) => {
+  document.querySelectorAll(".steps li").forEach((li) => {
     const k = +li.dataset.step, cur = Math.min(n, 4); li.className = k === cur ? "on" : k < cur ? "done" : "";
   });
   window.scrollTo(0, 0);
@@ -498,6 +498,7 @@ function renderList() {
   $("#listMsg").textContent = "";
   $("#planCount").textContent = count ? `합계 · 옷 ${count}벌${discount ? ` · ${won(discount)} 할인` : ""}` : "합계";
   $("#planTotal").textContent = won(total);
+  $("#planRows").innerHTML = LIST.map((g, i) => `<li><span>${esc(labelOf(i))}${g.pkg ? ` · ${PRODUCTS[g.pkg].name}` : ""}</span><b>${g.pkg ? won(PRODUCTS[g.pkg].price) : "—"}</b></li>`).join("");
 }
 function resetEditor() {
   editing = null; cat = null; catCode = null; S = {}; ADDS = []; COL = noColor(); pending = null; addSeq = 0;
