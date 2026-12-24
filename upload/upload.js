@@ -150,6 +150,12 @@ function renderGarment() {
   $("#addPart").disabled = !placing && ADDS.length >= MAX_ADD;
   $("#addHint").textContent = placing ? "옷 그림에서 원하는 위치를 눌러 주세요." : other ? `${face === "front" ? "뒷면" : "앞면"}에 추가한 부위 ${other}곳이 있어요.` : "목록에 없는 부위는 그림에 핀을 찍어 추가해요.";
 }
+function finder(b) { // 찍을 곳: 카메라 초점처럼 네 모서리 꺾쇠 + 가운데 작은 +
+  const p = Math.min(b.width, b.height) * .18, X = b.x - p, Y = b.y - p, W = b.width + p * 2, H = b.height + p * 2;
+  const L = Math.min(W, H) * .28, cx = b.x + b.width / 2, cy = b.y + b.height / 2, c = Math.min(W, H) * .06;
+  const d = `M${X},${Y + L}V${Y}H${X + L}M${X + W - L},${Y}H${X + W}V${Y + L}M${X + W},${Y + H - L}V${Y + H}H${X + W - L}M${X + L},${Y + H}H${X}V${Y + H - L}`;
+  return `<path class="finder" d="${d}" fill="none" stroke="#2B2BFF" stroke-width="2.5" stroke-linecap="square" vector-effect="non-scaling-stroke"/><path d="M${cx - c},${cy}H${cx + c}M${cx},${cy - c}V${cy + c}" stroke="#2B2BFF" stroke-width="1.2" opacity=".8" vector-effect="non-scaling-stroke"/>`;
+}
 function exampleSvg(id) { // 예시 사진 자리: 옷 사진, 또는 그 부위를 확대
   const whole = { full_front: "front", full_back: "back", full_side: "side" }[id];
   const src = whole ? draw[whole].img : id === "fabric" ? "garments/fabric.webp" : "";
@@ -161,7 +167,7 @@ function exampleSvg(id) { // 예시 사진 자리: 옷 사진, 또는 그 부위
   tmp.innerHTML = `<path d="${draw[fc].regions[id][0]}"/>`; // 좌우 한 쌍이면 한쪽만 확대
   const b = tmp.getBBox(); tmp.remove();
   const w = Math.max(b.width, b.height) * 1.6 + 70, hh = w * 1.1875, cx = b.x + b.width / 2, cy = b.y + b.height / 2;
-  return `<div class="ex"><svg viewBox="${cx - w / 2} ${cy - hh / 2} ${w} ${hh}" preserveAspectRatio="xMidYMid slice"><image href="${draw[fc].img}" x="0" y="0" width="400" height="500"/><path d="${draw[fc].regions[id][0]}" fill="rgba(43,43,255,.10)" stroke="#2B2BFF" stroke-width="${w / 70}"/></svg><span>예시</span></div>`;
+  return `<div class="ex"><svg viewBox="${cx - w / 2} ${cy - hh / 2} ${w} ${hh}" preserveAspectRatio="xMidYMid slice"><image href="${draw[fc].img}" x="0" y="0" width="400" height="500"/>${finder(b)}</svg><span>예시</span></div>`;
 }
 const NEED = { req: "필수", ifany: "있으면 필수", opt: "선택" };
 function addHead(s) { // 부위 추가 칸: 이름 고르기 + 보는 방향
