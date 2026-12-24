@@ -11,7 +11,9 @@
   // 첫 화면이 스냅브랜더 랜딩이다
   const isSnap = page !== "marketing" && page !== "contact";
   const MENU = [["home", "스냅브랜더", ""], ["marketing", "마케팅", "marketing/"]];
-  const links = MENU.map(([key, name, path]) =>
+  // 계정·대시보드 화면에서는 마케팅 메뉴를 빼고 스냅브랜더 메뉴만 둔다
+  const ACCOUNT = ["login", "mypage", "status"].includes(page);
+  const links = MENU.filter(([key]) => !(ACCOUNT && key === "marketing")).map(([key, name, path]) =>
     `<a href="${root + path || "./"}"${key === page ? ' aria-current="page"' : ""}>${name}</a>`).join("");
 
   const header = document.getElementById("site-header");
