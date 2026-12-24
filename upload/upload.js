@@ -350,9 +350,18 @@ function colorProblem() {
   if ([...document.querySelectorAll("#colors .hex")].some((el) => el.value.trim() && !toHex(el.value))) return "색상 코드는 #1F2A44처럼 적어 주세요.";
   return COL.accent && !COL.where.trim() ? "포인트 색이 어디의 색인지 적어 주세요." : "";
 }
+const colorName = (hex) => (SWATCHES.find(([, h]) => h === hex) || ["직접 고른 색"])[0];
 function renderColors(typing) {
   for (const row of document.querySelectorAll("#colors .color-row")) {
-    const v = COL[row.dataset.color], text = $(".hex", row);
+    const v = COL[row.dataset.color], text = $(".hex", row), head = $(".c-head", row);
+    if (head) {
+      $(".c-chip", head).style.background = v || "";
+      $(".c-chip", head).classList.toggle("none", !v);
+      $(".c-name", head).textContent = v ? colorName(v) : row.dataset.color === "main" ? "골라 주세요" : "있을 때만 골라 주세요";
+      $(".c-code", head).textContent = v || "";
+      row.classList.toggle("has", !!v);
+      if (row.dataset.color === "accent") { if (v) row.classList.add("added"); else if (!row.classList.contains("open") && !COL.where) row.classList.remove("added"); }
+    }
     if (text !== typing) text.value = v;
     $("input[type=color]", row).value = v || "#ffffff";
     $("input[type=color]", row).classList.toggle("empty", !v);
@@ -363,10 +372,23 @@ function renderColors(typing) {
 }
 document.querySelectorAll("#colors .color-row").forEach((row) => {
   const key = row.dataset.color;
-  $(".swatches", row).innerHTML = SWATCHES.map(([name, hex]) => `<button type="button" data-hex="${hex}" style="background:${hex}" title="${name}" aria-label="${name}" aria-pressed="false"></button>`).join("");
+  $(".swatches", row).innerHTML = SWATCHES.map(([name, hex]) => `<button type="button" data-hex="${hex}" title="${name}" aria-label="${name}" aria-pressed="false"><i style="background:${hex}"></i><span>${name}</span></button>`).join("");
+  // 머리 줄: 휴대폰은 눌러서 펼치기, PC는 고른 색 이름 + 코드로 입력·지우기
+  const h4 = $("h4", row), label = h4.firstChild.textContent.trim();
+  const head = document.createElement("div"); head.className = "c-head";
+  head.innerHTML = `<button type="button" class="c-tog" aria-expanded="false"><span class="c-lab">${label}</span><span class="c-chip none"></span><span class="c-name"></span><span class="c-code mono"></span><span class="c-chev" aria-hidden="true"></span></button>
+    <span class="c-acts"><button type="button" class="c-codebtn">코드로 입력</button><button type="button" class="c-clear" data-color-clear>지우기</button></span>`;
+  h4.after(head);
+  const body = document.createElement("div"); body.className = "c-body";
+  [...row.children].filter((el) => el !== h4 && el !== head).forEach((el) => body.appendChild(el));
+  row.appendChild(body);
+  if (key === "accent") { const add = document.createElement("button"); add.type = "button"; add.className = "c-add"; add.innerHTML = "+ 포인트 색 추가 <small>스티치·단추·로고처럼 다른 색이 있을 때</small>"; row.insertBefore(add, h4); add.onclick = () => { row.classList.add("added", "open"); $(".c-tog", row).setAttribute("aria-expanded", "true"); }; }
+  $(".c-tog", row).onclick = () => { const o = row.classList.toggle("open"); $(".c-tog", row).setAttribute("aria-expanded", o); };
+  $(".c-codebtn", row).onclick = () => { row.classList.toggle("code"); if (row.classList.contains("code")) $(".hex", row).focus(); };
   row.addEventListener("click", (e) => {
     const b = e.target.closest("[data-hex], [data-color-clear]"); if (!b) return;
     COL[key] = b.dataset.hex || ""; renderColors();
+    if (b.dataset.hex && matchMedia("(max-width: 860px)").matches) setTimeout(() => { row.classList.remove("open"); $(".c-tog", row).setAttribute("aria-expanded", "false"); }, 260);
   });
   $("input[type=color]", row).addEventListener("input", (e) => { COL[key] = e.target.value.toUpperCase(); renderColors(); });
   $(".hex", row).addEventListener("input", (e) => { COL[key] = toHex(e.target.value); renderColors(e.target); });
