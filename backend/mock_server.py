@@ -73,7 +73,7 @@ def create(o):
     os.makedirs(folder)
     slots = o.get("slots") or []
     append("주문", [datetime.now().isoformat(" ", "seconds"), oid, "업로드 중", "테스트" if test else "실제", o["brand"], o.get("name", ""), o["email"], o.get("phone", ""), o.get("instagram", ""),
-                   o["category"]["name"], o["category"].get("code", ""), PRODUCT_NAMES[o["package"]], o.get("amount") or PRICES[o["package"]], "대기", n,
+                   o["category"]["name"], o["category"].get("code", ""), "내 옷장 누끼 · 컨셉샷·숏폼" if o.get("closet") is True else PRODUCT_NAMES[o["package"]], "확인 후 안내" if o.get("closet") is True else (o.get("amount") or PRICES[o["package"]]), "대기", n,
                    ", ".join(s["name"] for s in slots if s.get("emphasis")), ", ".join(s["name"] for s in slots if s.get("added")), o.get("memo", ""), "동의", folder, ""])
     tok = str(uuid.uuid4())
     if o.get("requestKey"):

@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="../base.css?v=20261213n" />
   <link rel="stylesheet" href="upload.css?v=20261223c" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
-  <link rel="stylesheet" href="../snap.css?v=20261224r" />
+  <link rel="stylesheet" href="../snap.css?v=20261224s" />
 </head>
 <body class="has-steps">
   <header class="nav">
@@ -35,8 +35,9 @@
         <li data-step="0">신청 의류</li>
         <li data-step="1">옷 종류</li>
         <li data-step="2">사진 올리기</li>
-        <li data-step="3">신청 정보</li>
-        <li data-step="4">보내기</li>
+        <li data-step="3">컷별 조합</li>
+        <li data-step="4">신청 정보</li>
+        <li data-step="5">보내기</li>
       </ol>
       <nav class="hd-nav" aria-label="주요 메뉴"><a href="../">서비스</a><a href="../guide/">이용 안내</a><span class="hd-sep" aria-hidden="true"></span><a class="hd-my" href="../login/"><span class="hd-av" aria-hidden="true"><svg viewBox="0 0 40 40" width="100%" height="100%"><rect width="40" height="40" fill="#D9DCE3"/><circle cx="20" cy="15.5" r="7" fill="#fff"/><path d="M5 40c1.6-8.6 7.6-13.2 15-13.2S33.4 31.4 35 40z" fill="#fff"/></svg></span>마이페이지</a></nav>
     </div>
@@ -45,8 +46,9 @@
         <li data-step="0">신청 의류</li>
         <li data-step="1">옷 종류</li>
         <li data-step="2">사진 올리기</li>
-        <li data-step="3">신청 정보</li>
-        <li data-step="4">보내기</li>
+        <li data-step="3">컷별 조합</li>
+        <li data-step="4">신청 정보</li>
+        <li data-step="5">보내기</li>
       </ol></div>
 
   <div class="testbar" id="testbar">테스트 모드 · 시트와 드라이브 폴더에 <b>테스트</b>로 표시돼요</div>
@@ -55,14 +57,19 @@
   <main id="s0" class="screen">
     <div class="s0-grid">
      <div class="s0-main">
-      <h1>신청 의류</h1>
-      <p class="lead">옷 사진을 한 번 올리고, 옷마다 누끼·컨셉샷·숏폼을 골라 주세요.</p>
+      <h1>어디서 시작할까요?</h1>
+      <p class="lead">누끼컷이 있으면 컨셉샷·숏폼만 바로 신청할 수 있어요.</p>
+      <div class="start-pick" id="startPick" role="radiogroup" aria-label="시작점"></div>
+      <div id="makeBox">
+      <h2 class="mk-h">신청 의류</h2>
       <div class="draft-tools">
         <p id="draftNotice" role="status">저장해 둔 의류를 불러오고 있어요.</p>
         <button type="button" class="draft-link" id="clearDrafts" hidden>모두 지우기</button>
       </div>
       <div class="draft-list" id="draftList"></div>
       <button type="button" class="add-row" id="addGarment" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>의류 추가</button>
+      </div>
+      <div class="closet" id="closetBox" hidden></div>
      </div>
      <aside class="s0-aside">
       <p class="lab s0-lab">주문 요약</p>
@@ -73,7 +80,7 @@
         <div class="btns"><button class="btn" id="toInfo" disabled>다음: 신청 정보</button></div>
       </div>
       <p class="discount-note">옷 5벌째부터 5%, 10벌째부터 10% 할인돼요.</p>
-      <p class="note">추가 컷(이미지 팩·풀 패키지)이나 함께 입힐 옷은 마지막 <b>요청 사항</b>에 적어 주시면 안내해 드려요.</p>
+      <p class="note" id="planNote"></p>
       <p class="note note-status">이미 신청하셨나요? <a href="../status/"><u>내 신청 보기</u></a></p>
      </aside>
     </div>
@@ -183,6 +190,31 @@
     </div>
   </main>
 
+  <!-- 3′. 컷별 조합 -->
+  <main id="s6" class="screen" hidden>
+    <div class="lk">
+      <ol class="lk-tabs" id="lkTabs" aria-label="구성"></ol>
+      <h1>컷별 조합</h1>
+      <p class="lead" id="lkLead"></p>
+      <p class="lk-lock" id="lkLock"></p>
+      <section class="lk-sec" aria-labelledby="lkCH">
+        <h2 id="lkCH">컨셉샷</h2>
+        <ol class="lk-rows" id="lkConcept"></ol>
+        <button type="button" class="lk-add" data-lk-add="concept"><span>＋ 컨셉샷 1컷 추가</span><small>금액은 확인 후 안내</small></button>
+      </section>
+      <section class="lk-sec" aria-labelledby="lkVH">
+        <h2 id="lkVH">숏폼</h2>
+        <ol class="lk-rows" id="lkVideo"></ol>
+        <button type="button" class="lk-add" data-lk-add="video"><span>＋ 숏폼 1편 추가</span><small>금액은 확인 후 안내</small></button>
+      </section>
+      <div class="lk-bar">
+        <div class="lk-sum" aria-live="polite"><span id="lkSumTxt"></span><b id="lkTotal"></b><small id="lkSub"></small></div>
+        <p class="msg" id="lkMsg" role="status"></p>
+        <div class="btns"><button type="button" class="btn btn-gray" id="lkBack">이전</button><button type="button" class="btn" id="lkNext">다음: 신청 정보</button></div>
+      </div>
+    </div>
+  </main>
+
   <!-- 3. 신청 정보 -->
   <main id="s3" class="screen" hidden>
     <div class="narrow">
@@ -252,13 +284,24 @@
   <footer id="site-footer" class="footer"></footer>
 
   <input type="file" id="file" accept="image/*" hidden />
+  <input type="file" id="regFile" accept="image/*,.heic,.heif" hidden />
+  <div class="reg" id="reg" hidden>
+    <div class="reg-bg" data-reg-close></div>
+    <div class="reg-box" role="dialog" aria-modal="true" aria-labelledby="regTitle">
+      <div class="reg-head"><h2 id="regTitle">누끼 등록</h2><button type="button" class="reg-x" data-reg-close aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <p class="reg-sub">옷 한 벌씩 올려요. 정면 한 장만 있어도 돼요.</p>
+      <div class="reg-body" id="regBody"></div>
+      <div class="reg-foot"><button type="button" class="btn btn-gray" data-reg-close>취소</button><button type="button" class="btn" id="regSave">내 옷장에 넣기</button></div>
+    </div>
+  </div>
   <script src="../site.js?v=20261224" data-root="../"></script>
   <script src="api.js?v=20261210i"></script>
   <script src="config.js?v=20261210i"></script>
   <script src="drawings.js?v=20261223"></script>
   <script src="../pricing.js?v=20261210k"></script>
-  <script src="drafts.js?v=20261210i"></script>
-  <script src="upload.js?v=20261224j"></script>
+  <script src="drafts.js?v=20261224"></script>
+  <script src="look.js?v=20261224"></script>
+  <script src="upload.js?v=20261224k"></script>
 <script src="../chatbot.js?v=20261224a" data-root="../" defer></script>
 </body>
 </html>

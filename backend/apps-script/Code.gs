@@ -18,7 +18,7 @@
  */
 
 const CFG = {
-  VERSION: "2026-12-10b",
+  VERSION: "2026-12-24a",
   ROOT_FOLDER: "tobebrander 고객데이터",
   REAL_FOLDER: "주문",
   TEST_FOLDER: "테스트",
@@ -116,7 +116,7 @@ function create_(o) {
     const added = (o.slots || []).filter(function (s) { return s.added; }).map(function (s) { return s.name; }).join(", ");
     sheet_("주문").appendRow(safe_([
       now, orderId, "업로드 중", test ? "테스트" : "실제", o.brand, o.name || "", o.email, o.phone || "", o.instagram || "",
-      o.category.name, o.category.code || "", PRODUCT_NAMES[o.package], amount_(o), "대기",
+      o.category.name, o.category.code || "", o.closet === true ? "내 옷장 누끼 · 컨셉샷·숏폼" : PRODUCT_NAMES[o.package], o.closet === true ? "확인 후 안내" : amount_(o), "대기",
       expected, emph, added, o.memo || "", "동의 " + Utilities.formatDate(now, "Asia/Seoul", "yyyy-MM-dd HH:mm"), folder.getUrl(), "",
     ]));
 

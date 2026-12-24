@@ -46,16 +46,17 @@ $("#catChips").onclick = (e) => { const b = e.target.closest("button.live"); if 
 let screen = 1;
 function go(n) {
   screen = n;
-  ["s0", "s1", "s2", "s3", "s4", "s5"].forEach((id, i) => ($("#" + id).hidden = i !== n));
+  ["s0", "s1", "s2", "s3", "s4", "s5", "s6"].forEach((id, i) => ($("#" + id).hidden = i !== n));
   document.querySelectorAll("[data-garment]").forEach((el) => {
     const index = LIST.findIndex((g) => g.id === editing?.id);
     el.textContent = index < 0 ? "의류 추가" : labelOf(index);
   });
   document.querySelectorAll(".steps li").forEach((li) => {
-    const k = +li.dataset.step, cur = Math.min(n, 4); li.className = k === cur ? "on" : k < cur ? "done" : "";
+    const k = +li.dataset.step, cur = [0, 1, 2, 4, 5, 5, 3][n]; li.className = k === cur ? "on" : k < cur ? "done" : "";
   });
   window.scrollTo(0, 0);
   if (n === 2) requestAnimationFrame(drawLeaders);
+  if (n === 6) lkRenderPlan();
 }
 // 이 카테고리에서 그 부위가 얼마나 자주 클로즈업되나 (카테고리 데이터 + 대분류 비중을 섞음)
 function score(parts) {
@@ -480,14 +481,15 @@ function garmentCard(g, i, discount) {
     ${photos.length ? `<p class="draft-photo-count">사진 ${photos.length}장${photosReady(g) ? "" : " · 확인할 칸이 있어요"}</p><div class="draft-photos">${thumbnails.slice(0, 4).join("")}</div>` : ''}
     ${photos.length > 4 ? `<details class="draft-more"><summary>사진 ${photos.length - 4}장 더 보기</summary><div class="draft-photos">${thumbnails.slice(4).join("")}</div></details>` : ""}
     ${colorText(g.state?.color) ? `<p class="draft-photo-count">색 ${colorText(g.state.color)}</p>` : ""}
-    <div class="draft-options" role="group" aria-label="${labelOf(i)} 상품 선택">
-      ${PRODUCT_OPTIONS.map(({ label, field, unit }) => `<label><input type="checkbox" data-option="${field}" ${product?.[field] ? "checked" : ""}><span class="opt-dot" aria-hidden="true"></span>${label}<small>${product?.[field] || PRODUCTS.full[field]}${unit}</small></label>`).join("")}
-    </div>
-    <div class="draft-price" aria-live="polite">${product ? `<span>${product.name}</span><strong>${won(product.price)}</strong>` : "<span>필요한 상품을 골라 주세요.</span>"}</div>
-    ${recommendation(g, discount)}
+    <div class="draft-price" aria-live="polite">${product ? `<span>${g.pkg === "full" ? "패키지" : "누끼컷만"} · ${contents(product)}</span><strong>${won(product.price)}</strong>` : "<span>위에서 상품을 골라 주세요.</span>"}</div>
   </article>`;
 }
 function renderList() {
+  lkApplyPkg(); lkRenderStart();
+  $(".discount-note").hidden = lkStart.mode === "own";
+  if (lkStart.mode === "own") { renderClosetSum(); return; }
+  $("#toInfo").textContent = lkStart.pkg === "full" ? "다음: 컷별 조합" : "다음: 신청 정보";
+  $("#planNote").innerHTML = lkStart.pkg === "full" ? "컷마다 입힐 옷과 추가 컷은 다음 단계 <b>컷별 조합</b>에서 정해요." : "누끼컷만 신청해요. 컨셉샷·숏폼은 패키지를 고르면 함께 만들 수 있어요.";
   const { count, discount, total } = listEstimate();
   const expanded = new Set([...document.querySelectorAll("#draftList details[open]")].map((el) => el.closest(".draft-card").dataset.id));
   $("#draftList").innerHTML = LIST.length ? LIST.map((g, i) => garmentCard(g, i, discount)).join("")
@@ -498,7 +500,17 @@ function renderList() {
   $("#listMsg").textContent = "";
   $("#planCount").textContent = count ? `합계 · 옷 ${count}벌${discount ? ` · ${won(discount)} 할인` : ""}` : "합계";
   $("#planTotal").textContent = won(total);
-  $("#planRows").innerHTML = LIST.map((g, i) => `<li><span>${esc(labelOf(i))}${g.pkg ? ` · ${PRODUCTS[g.pkg].name}` : ""}</span><b>${g.pkg ? won(PRODUCTS[g.pkg].price) : "—"}</b></li>`).join("");
+  $("#planRows").innerHTML = LIST.map((g, i) => `<li><span>${esc(labelOf(i))}${g.pkg ? ` · ${g.pkg === "full" ? "패키지" : "누끼컷만"}` : ""}</span><b>${g.pkg ? won(PRODUCTS[g.pkg].price) : "—"}</b></li>`).join("");
+}
+function renderClosetSum() { // 누끼컷은 이미 있어요: 내 옷장에서 고른 옷 요약
+  const used = lkUsable();
+  $("#toInfo").textContent = "다음: 컷별 조합";
+  $("#toInfo").disabled = !used.length;
+  $("#listMsg").textContent = "";
+  $("#planNote").innerHTML = "컷마다 입힐 옷과 추가 컷은 다음 단계 <b>컷별 조합</b>에서 정해요.";
+  $("#planCount").textContent = used.length ? `내 옷장 ${used.length}벌 · 컨셉샷 ${LK_BASE.concept}컷 · 숏폼 ${LK_BASE.video}편` : "내 옷장에서 옷을 골라 주세요";
+  $("#planTotal").textContent = "확인 후 안내";
+  $("#planRows").innerHTML = used.map((c) => `<li><span>${esc(c.name)} · 내 옷장</span><b>—</b></li>`).join("");
 }
 function resetEditor() {
   editing = null; cat = null; catCode = null; S = {}; ADDS = []; COL = noColor(); pending = null; addSeq = 0;
@@ -512,7 +524,7 @@ function keepGarment() {
   return persist(g);
 }
 
-$("#addGarment").onclick = () => editGarment(newGarment());
+$("#addGarment").onclick = () => editGarment(newGarment(lkStart.pkg));
 $("#clearDrafts").onclick = () => {
   if (!confirm("임시저장한 옷과 사진을 모두 지울까요?")) return;
   LIST.forEach((g) => releasePhotos(g.state?.S || {}));
@@ -584,6 +596,11 @@ document.addEventListener("click", (e) => {
 
 // ---------- 3. 신청 정보 ----------
 $("#toInfo").onclick = () => {
+  if (lkStart.mode === "own") {
+    if (!lkUsable().length) { $("#listMsg").textContent = "내 옷장에서 이번에 쓸 옷을 골라 주세요."; return; }
+    go(6); return;
+  }
+  if (!LIST.length) { $("#listMsg").textContent = "옷을 추가해 사진을 올려 주세요."; return; }
   const i = LIST.findIndex((g) => !g.pkg || !photosReady(g));
   if (i >= 0) {
     const g = LIST[i];
@@ -592,13 +609,22 @@ $("#toInfo").onclick = () => {
     $(g.pkg ? '[data-list="edit"]' : "[data-option]", card).focus();
     return;
   }
+  if (lkNeedsPlan()) { go(6); return; }
   renderSum(); go(3);
 };
-$("#back2").onclick = showList;
+$("#back2").onclick = () => (lkNeedsPlan() ? go(6) : showList());
 function renderSum() {
+  $("#back2").textContent = lkNeedsPlan() ? "컷별 조합으로" : "신청 의류로";
+  if (lkStart.mode === "own") {
+    const used = lkClosetForOrder();
+    $("#orderSum").innerHTML = `<b>내 옷장 누끼 ${used.length}벌 · 컨셉샷·숏폼 신청</b><ul>${used.map((c) => `<li>${esc(c.name)} · ${esc([c.kind, c.color, c.season].filter(Boolean).join(" · "))} · 누끼 ${LK_SIDES.filter(([s]) => c.files[s]).length}장</li>`).join("")}<li>${esc(lkSummaryText())} · 금액은 누끼를 확인한 뒤 이메일로 안내해요 (계좌이체 선결제)</li></ul>${lkSumHtml()}`;
+    return;
+  }
   const { count, discount, total } = listEstimate();
   const rows = LIST.map((g, i) => `<li>${esc(labelOf(i))} · <b>${PRODUCTS[g.pkg].name}</b> · ${esc(C.categories[g.state.catCode].name)} · 사진 ${countPhotos(g.state.S)}장 · ${won(PRODUCTS[g.pkg].price)}${colorText(g.state.color) ? ` · 색 ${colorText(g.state.color)}` : ""}</li>`).join("");
-  $("#orderSum").innerHTML = `<b>옷 ${count}벌</b><ul>${rows}<li>합계 <b>${won(total)}</b>${discount ? ` (수량 할인 ${won(discount)})` : ""} · 계좌이체 선결제 (사진 확인 후 결제 금액과 입금 계좌를 이메일로 안내해요)</li></ul>`;
+  const mine = lkClosetForOrder();
+  const extra = lkNeedsPlan() && (lkCounts().plusC || lkCounts().plusV) ? " · 추가 컷·편은 확인 후 안내" : "";
+  $("#orderSum").innerHTML = `<b>옷 ${count}벌</b><ul>${rows}${mine.length ? `<li>내 옷장 누끼 ${mine.length}벌 · ${mine.map((c) => esc(c.name)).join(", ")} · 함께 입혀요 (추가 비용 없음)</li>` : ""}<li>합계 <b>${won(total)}</b>${discount ? ` (수량 할인 ${won(discount)})` : ""}${extra} · 계좌이체 선결제 (사진 확인 후 결제 금액과 입금 계좌를 이메일로 안내해요)</li></ul>${lkSumHtml()}`;
 }
 $("#orderForm").onsubmit = (e) => {
   e.preventDefault(); const f = e.target;
@@ -643,13 +669,18 @@ function orderMeta(f, pkg) {
 const guard = (e) => { e.preventDefault(); e.returnValue = ""; };
 async function send() {
   const f = $("#orderForm"), bundle = Date.now().toString(36).slice(-4).toUpperCase();
-  const { count, discount, total } = listEstimate();
-  const amounts = garmentAmounts(LIST.map((g) => g.pkg));
-  const orders = LIST.map((g, i) => {
+  const own = lkStart.mode === "own", mine = lkClosetForOrder(), plan = lkPlanMemo(), lookPlan = lkPlanData();
+  const GL = own ? [] : LIST;
+  const { count, discount, total } = own ? { count: 0, discount: 0, total: 0 } : listEstimate();
+  const amounts = garmentAmounts(GL.map((g) => g.pkg));
+  const all = GL.length + (mine.length ? 1 : 0);
+  const orders = GL.map((g, i) => {
     use(g.state.catCode); ({ S, ADDS } = g.state);
     COL = { ...noColor(), ...g.state.color };
     const meta = orderMeta(f, g.pkg);
-    if (count > 1) meta.memo = `[묶음 ${bundle} · ${i + 1}/${count}]${discount ? ` [옷 ${count}벌 · 수량 할인 ${won(discount)} · 묶음 합계 ${won(total)}]` : ""} ${meta.memo}`.trim();
+    if (i === 0 && plan) meta.memo = `${plan} ${meta.memo}`.trim();
+    if (lookPlan) meta.lookPlan = lookPlan;
+    if (all > 1) meta.memo = `[묶음 ${bundle} · ${i + 1}/${all}]${discount ? ` [옷 ${count}벌 · 수량 할인 ${won(discount)} · 묶음 합계 ${won(total)}]` : ""} ${meta.memo}`.trim();
     meta.amount = amounts[i];
     if (g.title?.trim()) { meta.garmentTitle = g.title.trim(); meta.memo = `[옷 이름: ${meta.garmentTitle}] ${meta.memo}`.trim(); }
     const items = buildItems();
@@ -657,6 +688,9 @@ async function send() {
     meta.requestKey = `${g.id}|${g.pkg}|${items.length}|${items.reduce((a, x) => a + (x.file?.size || 0), 0)}|${meta.email}`.slice(0, 200);
     return { draftId: g.id, meta, items, orderId: null, token: null, finished: false };
   });
+  if (mine.length) orders.push(lkClosetOrder(f, mine, all > 1 ? `[묶음 ${bundle} · ${all}/${all}] ` : ""));
+  if (orders.at(-1)?.closetIds && GL.length) orders.at(-1).meta.memo = orders.at(-1).meta.memo.replace(plan, "[컷별 조합은 묶음 1번 신청에 적었어요]");
+  if (!orders.length) { $("#formMsg").textContent = "보낼 옷이 없어요."; return; }
   resetEditor();
   JOB = { orders, total, items: orders.flatMap((o) => o.items) };
   go(4); await sendAll();
@@ -684,6 +718,7 @@ async function sendAll() {
       const last = o === JOB.orders[JOB.orders.length - 1]; // 접수 메일은 묶음당 한 통
       if (!o.done) await API.post({ action: "finish", orderId: o.orderId, token: o.token, ...(last ? { receipt: { ids: JOB.orders.map((x) => x.orderId), total: JOB.total } } : {}) });
       o.finished = true;
+      if (o.closetIds) await lkAfterSend(o);
       const g = LIST.find((row) => row.id === o.draftId);
       LIST = LIST.filter((row) => row.id !== o.draftId);
       await writeDrafts((store) => store.delete(o.draftId));
@@ -745,6 +780,7 @@ $("#sendBack").onclick = () => { removeEventListener("beforeunload", guard); go(
 // ---------- 5. 완료 ----------
 function renderDone() {
   const first = JOB.orders[0];
+  lkResetPlan();
   $("#doneId").textContent = JOB.orders.map((o) => o.orderId).join(", ");
   $("#doneMail").textContent = first.meta.email;
   $("#doneTest").hidden = !TEST;
@@ -757,9 +793,11 @@ $("#another").onclick = () => { const f = $("#orderForm"), keep = { b: f.brand.v
 // ---------- 시작 ----------
 const q = new URLSearchParams(location.search);
 async function start() {
+  lkInit();
   go(0);
   try {
     db = await Drafts.open(TEST);
+    await lkLoadCloset();
     const rows = await Drafts.run(db, "readonly", (store) => store.getAll());
     LIST = rows.map(restore);
     if (LIST.length) lastDraftTime = Number(LIST[LIST.length - 1].id.split("-")[0]);
