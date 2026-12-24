@@ -582,3 +582,8 @@ button { color: inherit; }
   #s0 .s0-aside { display: flex; flex-direction: column; }
   #s0 .s0-aside .plan-bar { order: 9; }
 }
+/* 신청 의류 안내 문구: 할인·추가 안내는 붙이고, "이미 신청하셨나요?"만 띄우기 */
+#s0 .discount-note, #s0 .discount-note + .note { margin-top: 4px !important; }
+#s0 .discount-note { margin-top: 12px !important; }
+#s0 .note { line-height: 1.6; }
+#s0 .note-status { margin-top: 16px !important; }
