@@ -11,9 +11,9 @@
   // 첫 화면이 스냅브랜더 랜딩이다
   const isSnap = page !== "marketing" && page !== "contact";
   const MENU = [["home", "스냅브랜더", ""], ["marketing", "마케팅", "marketing/"]];
-  // 계정·대시보드 화면에서는 마케팅 메뉴를 빼고 스냅브랜더 메뉴만 둔다
+  // 계정·대시보드 화면에서는 가운데 메뉴를 두지 않는다
   const ACCOUNT = ["login", "mypage", "status"].includes(page);
-  const links = MENU.filter(([key]) => !(ACCOUNT && key === "marketing")).map(([key, name, path]) =>
+  const links = MENU.filter(() => !ACCOUNT).map(([key, name, path]) =>
     `<a href="${root + path || "./"}"${key === page ? ' aria-current="page"' : ""}>${name}</a>`).join("");
 
   const header = document.getElementById("site-header");
@@ -21,7 +21,7 @@
     header.className = "nav";
     header.innerHTML = `<div class="wrap nav-in">
       <a class="logo" href="${root || "./"}" aria-label="snapbrander 홈"><span class="wordmark" aria-hidden="true"><i>S</i><i>N</i><i>A</i><i>P</i>BRANDER<span class="laser"></span></span></a>
-      <nav class="nav-links" id="menu" aria-label="주요 메뉴">${links}</nav>
+      ${links ? `<nav class="nav-links" id="menu" aria-label="주요 메뉴">${links}</nav>` : ""}
       <div class="nav-cta">
         <a class="nav-login" href="${root}login/"${page === "login" ? ' aria-current="page"' : ""}>로그인</a>
         <a class="btn btn-gray btn-sm nav-join" href="${root}login/?tab=signup">회원가입</a>
