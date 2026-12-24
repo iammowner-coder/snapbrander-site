@@ -505,3 +505,14 @@ button { color: inherit; }
   #colors .color-row[data-color="accent"]:not(.added) > .c-head { display: block; }
   #colors .color-row[data-color="accent"]:not(.added).open > .c-body { display: block; }
 }
+/* PC: 화살표는 본문 양 끝, 사진 칸은 가운데 (오른쪽 끝을 페이지 끝선에 맞춤) */
+@media (min-width: 861px) {
+  .st-main { display: grid; grid-template-columns: 44px minmax(0, 1fr) 52px; column-gap: 24px; align-items: start; }
+  .st-top { grid-column: 2; justify-self: center; width: 100%; max-width: 760px; margin: 0 0 18px; }
+  .st-row { display: contents; }
+  .st-arrow.prev { grid-column: 1; grid-row: 2; margin-top: calc(var(--ay, 220px) - 22px); }
+  .st-view { grid-column: 2; grid-row: 2; justify-self: center; width: 100%; max-width: 760px; }
+  .st-arrow.next { grid-column: 3; grid-row: 2; margin-top: calc(var(--ay, 220px) - 26px); }
+  .st-nextname { display: none; }
+  .st-view .shots { gap: 20px; }
+}

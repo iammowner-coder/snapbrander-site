@@ -855,7 +855,7 @@ function renderStep() {
   $("#stReq").textContent = `필수 ${reqDone}/${req.length}`;
   $("#stList").innerHTML = list.map((s, i) => `<li><button type="button" data-step="${i}" class="${i === stepIdx ? "now" : ""} ${stepOk(s) ? "ok" : ""}" ${i === stepIdx ? 'aria-current="step"' : ""}><span class="st-ic">${stepOk(s) ? STEP_CHK : ""}</span><span class="st-nm">${esc(s.name)}</span><span class="st-need n-${s.need}">${NEED[s.need]}</span></button></li>`).join("");
   $("#stDots").innerHTML = list.map((s, i) => `<span class="${i === stepIdx ? "now" : stepOk(s) ? "ok" : ""}"></span>`).join("");
-  $("#stCount").textContent = `${stepIdx + 1} / ${list.length} · 필수 ${reqDone}/${req.length}`;
+  $("#stCount").textContent = `${stepIdx + 1} / ${list.length} · 필수 ${reqDone}/${req.length}${next ? ` · 다음: ${next.name}` : ""}`;
   $("#stNextName").textContent = next ? `다음: ${next.name}` : "마지막 부위예요";
   $("#stPrev").disabled = !prev; $("#stNext").disabled = !next;
   $("#stPrev").title = prev ? `이전: ${prev.name}` : ""; $("#stNext").title = next ? `다음: ${next.name}` : "";
@@ -879,10 +879,10 @@ function renderStep() {
   placeArrows();
 }
 function placeArrows() { // 화살표를 예시·올리기 칸의 가운데 높이에 맞춘다
-  const row = $(".st-row"), sh = $("#stView .card .shots") || $("#stView .card");
-  if (!row || !sh) return;
-  const y = sh.getBoundingClientRect().top - row.getBoundingClientRect().top + sh.offsetHeight / 2;
-  row.style.setProperty("--ay", Math.round(y) + "px");
+  const main = $(".st-main"), view = $("#stView"), sh = $("#stView .card .shots") || $("#stView .card");
+  if (!main || !sh) return;
+  const y = sh.getBoundingClientRect().top - view.getBoundingClientRect().top + sh.offsetHeight / 2;
+  main.style.setProperty("--ay", Math.round(y) + "px");
 }
 function stepGo(i) {
   if (i < 0 || i >= stepIds.length || i === stepIdx) return;
