@@ -569,3 +569,16 @@ button { color: inherit; }
   .stepbar .steps-pc li.on { border-top-color: var(--blue) !important; }
   .stepbar .steps-pc li.on { color: var(--blue) !important; }
 }
+/* 휴대폰 신청 의류: 합계 · 다음 버튼을 아래 고정 바로 (A안) */
+@media (max-width: 999px) {
+  #s0 .plan-bar { position: sticky; bottom: 0; z-index: 15; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 18px -16px 0; padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px)); background: rgba(255,255,255,.97); border-top: 1px solid var(--b200); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  #s0 .plan-bar .plan-sum { flex: 1; display: block; margin: 0; padding: 0; border: 0; font-size: 11px; color: var(--b500); }
+  #s0 .plan-bar .plan-sum span { display: block; font-family: var(--mono); font-size: 10.5px; }
+  #s0 .plan-bar .plan-sum b { display: block; font-size: 20px; line-height: 1.2; color: var(--b800); }
+  #s0 .plan-bar .btns { flex: none; margin: 0; }
+  #s0 .plan-bar #toInfo { width: auto; height: 46px; padding: 0 18px; font-size: 13.5px; }
+  #s0 .plan-bar .msg:empty { display: none; }
+  #s0 .plan-bar .msg { order: 3; flex-basis: 100%; margin: 4px 0 0; font-size: 12px; }
+  #s0 .s0-aside { display: flex; flex-direction: column; }
+  #s0 .s0-aside .plan-bar { order: 9; }
+}

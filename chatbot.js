@@ -267,7 +267,7 @@
     if (box.dataset.open === 'true' && matchMedia('(max-width:560px)').matches) return;
     let off = 20;
     box.style.pointerEvents = 'none';
-    for (const [px, py] of [[innerWidth - 40, innerHeight - 4], [innerWidth / 2, innerHeight - 4], [innerWidth - 40, innerHeight - 28], [innerWidth - 120, innerHeight - 28]]) {
+    for (const [px, py] of [[innerWidth - 40, innerHeight - 4], [innerWidth / 2, innerHeight - 4], [innerWidth - 40, innerHeight - 28], [innerWidth - 120, innerHeight - 28], [innerWidth - 40, innerHeight - 60], [innerWidth - 120, innerHeight - 60]]) {
       let el = document.elementFromPoint(px, py);
       while (el && el !== document.body && el !== document.documentElement) {
         if (box.contains(el)) break;

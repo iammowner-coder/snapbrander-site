@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="../base.css?v=20261213n" />
   <link rel="stylesheet" href="upload.css?v=20261223c" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
-  <link rel="stylesheet" href="../snap.css?v=20261224p" />
+  <link rel="stylesheet" href="../snap.css?v=20261224q" />
 </head>
 <body class="has-steps">
   <header class="nav">
@@ -67,9 +67,11 @@
      <aside class="s0-aside">
       <p class="lab s0-lab">주문 요약</p>
       <ul class="plan-rows" id="planRows"></ul>
-      <div class="plan-sum" aria-live="polite"><span id="planCount">합계</span><b id="planTotal">0원</b></div>
-      <p id="listMsg" class="msg" role="status"></p>
-      <div class="btns"><button class="btn" id="toInfo" disabled>다음: 신청 정보</button></div>
+      <div class="plan-bar">
+        <div class="plan-sum" aria-live="polite"><span id="planCount">합계</span><b id="planTotal">0원</b></div>
+        <p id="listMsg" class="msg" role="status"></p>
+        <div class="btns"><button class="btn" id="toInfo" disabled>다음: 신청 정보</button></div>
+      </div>
       <p class="discount-note">옷 5벌째부터 5%, 10벌째부터 10% 할인돼요.</p>
       <p class="note">추가 컷(이미지 팩·풀 패키지)이나 함께 입힐 옷은 마지막 <b>요청 사항</b>에 적어 주시면 안내해 드려요.</p>
       <p class="note">이미 신청하셨나요? <a href="../status/"><u>내 신청 보기</u></a></p>
@@ -257,6 +259,6 @@
   <script src="../pricing.js?v=20261210k"></script>
   <script src="drafts.js?v=20261210i"></script>
   <script src="upload.js?v=20261224j"></script>
-<script src="../chatbot.js?v=20261223g" data-root="../" defer></script>
+<script src="../chatbot.js?v=20261224a" data-root="../" defer></script>
 </body>
 </html>
