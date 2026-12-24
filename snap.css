@@ -240,6 +240,10 @@ details p { font-size: 13px; color: var(--b600); }
 @media (max-width: 991px) { :root { --header-h: 108px; } }
 /* 아주 좁은 화면: 보조 버튼(서비스 소개서)은 숨겨 한 줄에 들어가게 */
 @media (max-width: 400px) { .nav-cta .btn-gray { display: none; } }
+.nav-login { display: inline-flex; align-items: center; height: 38px; padding: 0 8px; font-size: 12px; color: var(--b800); text-decoration: none; }
+.nav-login:hover, .nav-login[aria-current] { color: var(--blue); }
+@media (max-width: 600px) { .nav-cta .nav-join { display: none; } .nav-login { padding: 0 6px; } }
+@media (max-width: 360px) { .nav-in { column-gap: 8px; } .nav-in .wordmark { font-size: 13px; } .nav-login { padding: 0 2px; font-size: 11.5px; } .nav-cta { gap: 4px; } .nav-cta .btn { padding: 0 8px; font-size: 11.5px; } }
 
 /* 하단: 서비스 소개서 링크를 눈에 띄게 */
 .footer-links { align-items: center; }

@@ -21,7 +21,8 @@
       <a class="logo" href="${root || "./"}" aria-label="snapbrander 홈"><span class="wordmark" aria-hidden="true"><i>S</i><i>N</i><i>A</i><i>P</i>BRANDER<span class="laser"></span></span></a>
       <nav class="nav-links" id="menu" aria-label="주요 메뉴">${links}</nav>
       <div class="nav-cta">
-        <a class="btn btn-gray btn-sm" href="${BROCHURE ? root + BROCHURE : root + "contact/?topic=brochure"}">서비스 소개서</a>
+        <a class="nav-login" href="${root}login/"${page === "login" ? ' aria-current="page"' : ""}>로그인</a>
+        <a class="btn btn-gray btn-sm nav-join" href="${root}login/?tab=signup">회원가입</a>
         ${isSnap || page === "upload" || page === "status"
           ? `<a class="btn btn-sm" href="${root}upload/">사진 올리고 신청하기</a>`
           : `<a class="btn btn-sm" href="${root}contact/?topic=marketing">상담 신청</a>`}
