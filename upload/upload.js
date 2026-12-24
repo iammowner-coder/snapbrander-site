@@ -425,8 +425,8 @@ function recommendation(g, discount) {
   const extra = Object.fromEntries(PRODUCT_OPTIONS.map(({ field }) => [field, PRODUCTS.full[field] - product[field]]));
   const diff = estimateOrder(LIST.filter((x) => x.pkg).map((x) => [x === g ? "full" : x.pkg, 1])).total - listEstimate().total;
   return `<div class="upgrade">
-    <div><b>${won(diff)} 더하면 풀 패키지</b><p>${contents(extra)} 추가${discount ? " · 수량 할인 적용 차액" : ""}</p></div>
-    <button class="btn btn-gray btn-sm" data-list="upgrade" type="button">풀 패키지로 바꾸기</button>
+    <p>${contents(extra)}을 더하면 <b>풀 패키지</b> · +${won(diff)}${discount ? " (할인 적용)" : ""}</p>
+    <button class="upgrade-go" data-list="upgrade" type="button">바꾸기</button>
     <button class="draft-link upgrade-close" data-list="dismiss" type="button" aria-label="풀 패키지 추천 닫기">×</button>
   </div>`;
 }
@@ -436,19 +436,21 @@ function garmentCard(g, i, discount) {
   const photos = slots ? ["full_front", "full_back", "full_side", ...Object.keys(slots).filter((id) => !id.startsWith("full_"))]
     .flatMap((id) => (slots[id]?.photos || []).map((url, j) => ({ url, name: slots[id].files[j].name }))) : [];
   const thumbnails = photos.map(({ url, name }) => `<img loading="lazy" src="${url}" alt="${esc(name || "옷 사진")}" title="${esc(name)}">`);
-  const title = `${garmentName(i)}${g.state ? " · " + esc(C.categories[g.state.catCode].name) : ""}`;
+  const kind = g.state ? esc(C.categories[g.state.catCode].name) + (photos.length ? "" : " · 사진 아직") : "종류 · 사진 아직";
+  const ARROW = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
+  const TRASH = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>';
   return `<article class="draft-card" data-id="${g.id}">
-    <div class="draft-head"><h2>${title}</h2><div>
-      <button class="draft-link" data-list="edit" type="button">${g.state ? "사진 수정" : "종류 선택 · 사진 올리기"}</button>
-      <button class="draft-link" data-list="delete" type="button">삭제</button>
+    <div class="draft-head"><h2>${garmentName(i)}<span class="draft-kind">${kind}</span></h2><div>
+      <button class="draft-link draft-go" data-list="edit" type="button">${g.state ? "사진 수정" : "사진 올리기"} ${ARROW}</button>
+      <button class="draft-link draft-del" data-list="delete" type="button" aria-label="${garmentName(i)} 삭제">${TRASH}</button>
     </div></div>
-    ${photos.length ? `<p class="draft-photo-count">사진 ${photos.length}장${photosReady(g) ? "" : " · 확인할 칸이 있어요"}</p><div class="draft-photos">${thumbnails.slice(0, 4).join("")}</div>` : '<p class="draft-photo-count">올린 사진이 없어요.</p>'}
+    ${photos.length ? `<p class="draft-photo-count">사진 ${photos.length}장${photosReady(g) ? "" : " · 확인할 칸이 있어요"}</p><div class="draft-photos">${thumbnails.slice(0, 4).join("")}</div>` : ''}
     ${photos.length > 4 ? `<details class="draft-more"><summary>사진 ${photos.length - 4}장 더 보기</summary><div class="draft-photos">${thumbnails.slice(4).join("")}</div></details>` : ""}
     ${colorText(g.state?.color) ? `<p class="draft-photo-count">색 ${colorText(g.state.color)}</p>` : ""}
     <div class="draft-options" role="group" aria-label="${garmentName(i)} 상품 선택">
-      ${PRODUCT_OPTIONS.map(({ label, field }) => `<label><input type="checkbox" data-option="${field}" ${product?.[field] ? "checked" : ""}> ${label}</label>`).join("")}
+      ${PRODUCT_OPTIONS.map(({ label, field, unit }) => `<label><input type="checkbox" data-option="${field}" ${product?.[field] ? "checked" : ""}><span class="opt-dot" aria-hidden="true"></span>${label}<small>${product?.[field] || PRODUCTS.full[field]}${unit}</small></label>`).join("")}
     </div>
-    <div class="draft-price" aria-live="polite">${product ? `<div><b>${product.name}</b><span>${contents(product)}</span></div><strong>${won(product.price)}</strong>` : "<span>필요한 상품을 골라 주세요.</span>"}</div>
+    <div class="draft-price" aria-live="polite">${product ? `<span>${product.name}</span><strong>${won(product.price)}</strong>` : "<span>필요한 상품을 골라 주세요.</span>"}</div>
     ${recommendation(g, discount)}
   </article>`;
 }
