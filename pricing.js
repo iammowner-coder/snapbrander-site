@@ -6,10 +6,10 @@ const PRODUCT_OPTIONS = [
 ];
 
 const PRODUCTS = {
-  nukki: { name: "누끼 단품", price: 79000, cutout: 7, concept: 0, video: 0 },
-  concept: { name: "컨셉샷 단품", price: 99000, cutout: 0, concept: 3, video: 0 },
+  nukki: { name: "누끼컷", price: 79000, cutout: 7, concept: 0, video: 0 },
+  concept: { name: "컨셉샷", price: 99000, cutout: 0, concept: 3, video: 0 },
   image: { name: "이미지 팩", price: 129000, cutout: 7, concept: 5, video: 0 },
-  content: { name: "콘텐츠 팩", price: 299000, cutout: 0, concept: 0, video: 1 },
+  content: { name: "컨셉 영상", price: 299000, cutout: 0, concept: 0, video: 1 },
   nukki_content: { name: "누끼 + 숏폼", price: 378000, cutout: 7, concept: 0, video: 1 },
   full: { name: "풀 패키지", price: 399000, cutout: 7, concept: 5, video: 1 },
 };

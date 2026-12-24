@@ -1,0 +1,303 @@
+// 상품별 신청: 무엇을 만들까요?(허브) → 누끼컷 / 컨셉샷 / 영상(컨셉 영상 · 브랜디드 영상)
+// 컨셉샷·컨셉 영상은 내 옷장에 옷이 한 벌 이상 있어야 신청할 수 있다. 금액은 모두 확인 후 안내.
+const PR_TIERS = { concept: [5, 10, 20], video: [1, 3, 5, 10] };
+const PR_REC = { concept: 10, video: 3 };
+const PR_RATIOS = [["16:9", "가로", "유튜브 · 홈페이지"], ["1:1", "정방향", "피드"], ["9:16", "세로", "릴스 · 스토리"]];
+const PR_LENS = [[10, "10초", "기본"], [20, "20초", "추가금"], [30, "30초", "추가금"]];
+const PR_BT = { type: ["여러 명의 모델", "브랜드 스토리", "시즌 캠페인 · 런칭", "기타"], len: ["30초~1분", "1~2분", "2분 이상", "미정"], ratio: ["가로 16:9", "정방향 1:1", "세로 9:16", "미정"] };
+const PR_NAME = { nukki: "누끼컷", concept: "컨셉샷", video: "컨셉 영상", branded: "브랜디드 영상" };
+const PR_CHEV = '<svg class="pr-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const PR_ARR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
+let PR = null, prUi = { pkg: false, item: 0, sec: { ratio: true }, b: { msg: true } };
+
+const prBlank = () => ({ p: null, concept: { pkg: PR_REC.concept, items: [] }, video: { pkg: PR_REC.video, items: [] },
+  branded: { type: [], len: "", ratio: [], msg: "", wear: [], ref: "", when: "" } });
+function prLoad() {
+  PR = prBlank();
+  try { const s = JSON.parse(localStorage.getItem(lkKey("pr")) || "null"); if (s?.concept?.items && s?.video?.items && s?.branded) PR = { ...PR, ...s, p: null }; } catch {}
+}
+function prSave() { try { const { p, ...rest } = PR; localStorage.setItem(lkKey("pr"), JSON.stringify(rest)); } catch {} }
+const prIsVideo = () => PR.p === "video" || PR.p === "branded";
+const prNewItem = (t) => (t === "video" ? { ratios: ["9:16"], len: 10, memo: "", wear: [] } : { memo: "", wear: [] });
+function prSync(t) { // 패키지 수보다 모자라면 채운다. 없는 옷은 뺀다
+  const d = PR[t], ids = new Set(lkCloset.map((c) => c.id));
+  while (d.items.length < d.pkg) d.items.push(prNewItem(t));
+  d.items.forEach((it) => { it.wear = it.wear.filter((id) => ids.has(id)); });
+  PR.branded.wear = PR.branded.wear.filter((id) => ids.has(id));
+}
+const prThumb = (c) => lkUrls[c.id]?.front ? `<img src="${lkUrls[c.id].front}" alt="">` : `<span class="pr-noimg"></span>`;
+const prCloth = (id) => lkCloset.find((c) => c.id === id);
+
+// ---------- 들어오는 곳 ----------
+function prParse(q) {
+  const p = q.get("p");
+  if (PR_NAME[p]) return p;
+  if (q.get("cat") || q.get("pkg") === "nukki" || q.get("nukki")) return "nukki";
+  if (q.get("pkg") === "concept" || q.get("concept")) return "concept";
+  if (q.get("pkg") === "content" || q.get("content")) return "video";
+  return null;
+}
+function prGo(p, push = true) {
+  PR.p = p; prUi = { pkg: false, item: 0, sec: { ratio: true }, b: { msg: true } };
+  if (push) { const u = new URL(location.href); if (p) u.searchParams.set("p", p); else u.searchParams.delete("p"); ["pkg", "start", "nukki", "concept", "content", "full"].forEach((k) => u.searchParams.delete(k)); history.pushState({ pr: p }, "", u); }
+  prSteps();
+  if (!p) { prRenderHub(); go(7); return; }
+  if (p === "nukki") { lkStart = { mode: "make", pkg: "nukki" }; lkSave(); showList(); return; }
+  prRender(); go(8);
+}
+addEventListener("popstate", () => { if (screen === 4) return; prGo(prParse(new URLSearchParams(location.search)), false); });
+
+// ---------- 단계 표시 ----------
+function prSteps() {
+  const p = PR?.p, lists = [...document.querySelectorAll(".steps")];
+  const names = p === "nukki" ? ["신청 의류", "옷 종류", "사진 올리기", "", "신청 정보", "보내기"]
+    : ["상품 고르기", "", "", p === "branded" ? "문의 작성" : p === "video" ? "영상 구성" : "컷 구성", p === "branded" ? "연락처" : "신청 정보", "보내기"];
+  lists.forEach((ol) => [...ol.children].forEach((li, i) => { li.textContent = names[i]; li.hidden = !names[i]; }));
+  document.body.classList.toggle("pr-hub", !p);
+}
+
+// ---------- 허브 ----------
+function prRenderHub() {
+  const n = lkCloset.length;
+  const cards = [
+    ["nukki", "Cutout", "누끼컷", "옷 사진으로 옷마다 앞·뒤·디테일 누끼 7컷. 받은 누끼는 내 옷장에 담겨요.", "누끼 패키지 1 · 5 · 10벌", "../assets/work/make-cutout.webp", "누구나 신청"],
+    ["concept", "Concept", "컨셉샷", "내 옷장 옷을 가상 모델에게 입힌 시즌 컨셉 사진. 컷마다 입힐 옷을 골라요.", "컨셉샷 패키지 5 · 10 · 20컷", "../assets/work/set-c1.webp", n ? "바로 신청" : "내 옷장 필요"],
+    ["video", "Video", "영상", "10초 컨셉 영상은 바로 신청, 여러 모델·브랜드 스토리는 브랜디드 영상으로 상담해요.", "컨셉 영상 1 · 3 · 5 · 10편", "../assets/work/set-video.webp", n ? "바로 신청" : "내 옷장 필요"],
+  ];
+  $("#hubCards").innerHTML = cards.map(([k, en, t, d, pk, img, st]) => `<button type="button" class="hub-card" data-pr="${k}">
+    <span class="hub-img"><img src="${img}" alt="" loading="lazy"></span>
+    <span class="hub-body"><span class="hub-en">${en}</span><span class="hub-t">${t}<span class="hub-st${st === "내 옷장 필요" ? " need" : ""}">${st}</span></span>
+    <span class="hub-d">${d}</span><span class="hub-pk">${pk}<i>확인 후 안내</i></span><span class="hub-go">${t} 신청 ${PR_ARR}</span></span></button>`).join("");
+  $("#hubCloset").innerHTML = n ? `<span class="pr-dot"></span>내 옷장 <b>${n}벌</b> · 컨셉샷과 영상을 바로 신청할 수 있어요` : `<span class="pr-dot off"></span>내 옷장이 비어 있어요 · 누끼컷을 신청하거나 가진 누끼를 등록하면 컨셉샷·영상을 만들 수 있어요`;
+  $("#hubReg").textContent = n ? "내 옷장에 누끼 더 등록" : "내 옷장에 누끼 등록하기";
+}
+
+// ---------- 상품 화면 ----------
+function prPkgRow(t) {
+  const d = PR[t], u = t === "video" ? "편" : "컷";
+  const tiles = PR_TIERS[t].map((n) => `<button type="button" class="pr-tile${d.pkg === n ? " on" : ""}" data-pr-pkg="${n}" aria-pressed="${d.pkg === n}"><b>${n}${u}</b><small>${n === PR_REC[t] ? "추천" : n === PR_TIERS[t][0] ? "기본" : "패키지 할인"}</small></button>`).join("");
+  return `<div class="pr-acc pr-pkg${prUi.pkg ? " open" : ""}"><button type="button" class="pr-acc-h" data-pr-tg="pkg" aria-expanded="${prUi.pkg}">
+    <span class="pr-k">패키지</span><span class="pr-v"><b>${d.pkg}${u}</b>${d.pkg === PR_REC[t] ? ' <em>추천</em>' : ""}<small>${PR_TIERS[t].join(" · ")}${u}</small></span><span class="pr-p">확인 후 안내</span>${PR_CHEV}</button>
+    ${prUi.pkg ? `<div class="pr-acc-b"><div class="pr-tiles">${tiles}</div><p class="pr-hint">여러 ${u === "편" ? "편" : "컷"}을 한 번에 맡길수록 패키지 할인이 커져요. 금액은 누끼를 확인한 뒤 안내해요.</p></div>` : ""}</div>`;
+}
+function prWearPick(sel, attr) {
+  return `<div class="pr-wear">${lkCloset.map((c) => `<button type="button" class="pr-cl${sel.includes(c.id) ? " on" : ""}" ${attr}="${c.id}" aria-pressed="${sel.includes(c.id)}">${prThumb(c)}<span>${esc(c.name)}</span></button>`).join("")}
+    <button type="button" class="pr-cl pr-cl-add" data-pr-reg><span class="pr-plus">＋</span><span>누끼 등록</span></button></div>`;
+}
+function prDone(t, it) { return it.wear.length > 0 && (t !== "video" || it.ratios.length > 0); }
+function prItemSum(t, it) {
+  const w = it.wear.map(prCloth).filter(Boolean).map((c) => c.name);
+  if (!prDone(t, it)) return `<span class="pr-need">입힐 옷과 컨셉을 채워 주세요</span>`;
+  const bits = t === "video" ? [it.ratios.map((r) => PR_RATIOS.find((x) => x[0] === r)?.[1]).join("·"), `${it.len}초`] : [];
+  return esc([...bits, w.join(", "), it.memo.trim()].filter(Boolean).join(" · "));
+}
+function prSec(k, label, val, body) {
+  const on = !!prUi.sec[k];
+  return `<div class="pr-sec${on ? " open" : ""}"><button type="button" class="pr-sec-h" data-pr-sec="${k}" aria-expanded="${on}"><span>${label}</span><small>${val}</small>${PR_CHEV}</button>${on ? `<div class="pr-sec-b">${body}</div>` : ""}</div>`;
+}
+function prItem(t, it, k) {
+  const d = PR[t], extra = k >= d.pkg, open = prUi.item === k, u = t === "video" ? "FILM" : "CUT";
+  const head = `<button type="button" class="pr-item-h" data-pr-item="${k}" aria-expanded="${open}"><span class="pr-no">${u} ${String(k + 1).padStart(2, "0")}${extra ? "<i>추가</i>" : ""}</span><span class="pr-sum">${prItemSum(t, it)}</span>${PR_CHEV}</button>`;
+  if (!open) return `<li class="pr-item${prDone(t, it) ? " ok" : ""}">${head}</li>`;
+  let body = "";
+  if (t === "video") {
+    const ratio = `<div class="pr-ratios">${PR_RATIOS.map(([r, n, use]) => `<button type="button" class="pr-ratio${it.ratios.includes(r) ? " on" : ""}" data-pr-ratio="${r}" aria-pressed="${it.ratios.includes(r)}"><span class="pr-shape r${r.replace(":", "")}"></span><b>${n} ${r}</b><small>${use}</small></button>`).join("")}</div><p class="pr-hint">여러 개를 고를 수 있어요. 비율을 하나 더할 때마다 추가금이 붙어요.</p>`;
+    const len = `<div class="pr-tiles">${PR_LENS.map(([s, n, sub]) => `<button type="button" class="pr-tile${it.len === s ? " on" : ""}" data-pr-len="${s}" aria-pressed="${it.len === s}"><b>${n}</b><small>${sub}</small></button>`).join("")}</div><p class="pr-hint">30초가 넘거나 여러 모델이 나오면 <button type="button" class="pr-link" data-pr="branded">브랜디드 영상</button>으로 문의해 주세요.</p>`;
+    body += prSec("ratio", "비율", it.ratios.map((r) => PR_RATIOS.find((x) => x[0] === r)?.[1] + " " + r).join(" · ") || "골라 주세요", ratio);
+    body += prSec("len", "길이", `${it.len}초${it.len === 10 ? " · 기본" : " · 추가금"}`, len);
+  }
+  body += prSec("memo", "컨셉 · 요청", esc(it.memo.trim()) || "선택", `<textarea class="pr-ta" data-pr-memo rows="3" maxlength="300" placeholder="${t === "video" ? "예: 도심 산책, 자연광 · 천천히 걸어오는 장면" : "예: 겨울 숲, 아침 빛 · 같은 옷 네이비 색으로"}">${esc(it.memo)}</textarea>`);
+  body += prSec("wear", "입힐 옷", it.wear.length ? esc(it.wear.map(prCloth).filter(Boolean).map((c) => c.name).join(", ")) : '<span class="pr-need">골라 주세요</span>', prWearPick(it.wear, "data-pr-wear"));
+  const foot = `<div class="pr-item-f">${d.items.length > 1 ? `<button type="button" class="pr-link" data-pr-copy>이 설정을 다른 ${t === "video" ? "편" : "컷"}에도 복사</button>` : "<span></span>"}<span class="pr-f-r">${extra ? `<button type="button" class="pr-link pr-del" data-pr-del="${k}">삭제</button>` : ""}<button type="button" class="pr-done" data-pr-close>완료</button></span></div>`;
+  return `<li class="pr-item open">${head}<div class="pr-item-b">${body}${foot}</div></li>`;
+}
+function prCounts(t) {
+  const d = PR[t], plus = Math.max(0, d.items.length - d.pkg);
+  const ratioPlus = t === "video" ? d.items.reduce((a, it) => a + Math.max(0, it.ratios.length - 1), 0) : 0;
+  const lenPlus = t === "video" ? d.items.filter((it) => it.len > 10).length : 0;
+  return { n: d.items.length, plus, ratioPlus, lenPlus, ok: d.items.filter((it) => prDone(t, it)).length };
+}
+function prAside(t) {
+  if (PR.p === "branded") return `<p class="s0-lab">문의 요약</p><ul class="plan-rows"><li><span>브랜디드 영상</span><b>상담 후 견적</b></li>${PR.branded.type.length ? `<li><span>${esc(PR.branded.type.join(" · "))}</span><b></b></li>` : ""}${PR.branded.len ? `<li><span>길이 ${esc(PR.branded.len)}</span><b></b></li>` : ""}</ul>
+    <div class="plan-bar"><div class="plan-sum"><span>상담 후 기획안과 함께 견적을 보내 드려요</span><b>상담 후 견적</b></div><p class="msg" id="prMsg" role="status"></p><div class="btns"><button type="button" class="btn" id="prNext">문의 보내기</button></div></div>
+    <p class="note">결제는 기획안과 견적을 확인한 뒤에 해요.</p>`;
+  const c = prCounts(t), u = t === "video" ? "편" : "컷", d = PR[t];
+  const rows = [[`${PR_NAME[t]} 패키지 ${d.pkg}${u}`, "확인 후 안내"], ...(c.plus ? [[`추가 ${c.plus}${u}`, "확인 후 안내"]] : []), ...(c.ratioPlus ? [[`비율 추가 ${c.ratioPlus}`, "추가금"]] : []), ...(c.lenPlus ? [[`길이 추가 ${c.lenPlus}${u}`, "추가금"]] : []), [`채운 ${u}`, `${c.ok} / ${c.n}`]];
+  return `<p class="s0-lab">주문 요약</p><ul class="plan-rows">${rows.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join("")}</ul>
+    <div class="plan-bar"><div class="plan-sum"><span>${PR_NAME[t]} ${c.n}${u}${c.plus ? ` (추가 ${c.plus})` : ""}</span><b>확인 후 안내</b></div><p class="msg" id="prMsg" role="status"></p><div class="btns"><button type="button" class="btn" id="prNext">다음: 신청 정보</button></div></div>
+    <p class="note">금액은 내 옷장 누끼를 확인한 뒤 이메일로 안내해요. 계좌이체 선결제.</p>`;
+}
+function prGate(t) {
+  return `<div class="pr-gate"><p class="pr-en">My closet</p><h2>내 옷장에 옷이 있어야 해요</h2>
+    <p>${PR_NAME[t]}은 내 옷장에 담긴 옷의 누끼로 만들어요. 누끼컷을 먼저 신청하거나, 가지고 있는 누끼를 내 옷장에 등록해 주세요.</p>
+    <div class="pr-gate-b"><button type="button" class="btn" data-pr="nukki">누끼컷 신청하기</button><button type="button" class="btn btn-gray" data-pr-reg>내 옷장에 누끼 등록하기</button></div></div>`;
+}
+function prVType() {
+  return `<div class="pr-vtype" role="tablist">${[["video", "컨셉 영상", "바로 신청 · 10~30초 · 편마다 비율·입힐 옷"], ["branded", "브랜디드 영상", "상담 후 견적 · 여러 모델 · 브랜드 스토리 · 30초 이상"]].map(([k, n, d]) => `<button type="button" role="tab" class="pr-vt${PR.p === k ? " on" : ""}" data-pr="${k}" aria-selected="${PR.p === k}"><b>${n}</b><small>${d}</small></button>`).join("")}</div>`;
+}
+function prBranded() {
+  const b = PR.branded, o = prUi.b;
+  const chips = (k, multi) => `<div class="pr-chips">${PR_BT[k].map((v) => { const on = multi ? b[k].includes(v) : b[k] === v; return `<button type="button" class="pr-chip${on ? " on" : ""}" data-pr-b="${k}" data-v="${v}" aria-pressed="${on}">${v}</button>`; }).join("")}</div>`;
+  const row = (k, label, val, body) => `<div class="pr-sec pr-brow${o[k] ? " open" : ""}"><button type="button" class="pr-sec-h" data-pr-bsec="${k}" aria-expanded="${!!o[k]}"><span>${label}</span><small>${val}</small>${PR_CHEV}</button>${o[k] ? `<div class="pr-sec-b">${body}</div>` : ""}</div>`;
+  return `<ol class="pr-flow"><li class="on">문의</li><li>기획안 · 견적</li><li>제작</li></ol>
+    <div class="pr-brows">
+    ${row("type", "영상 종류", esc(b.type.join(" · ")) || "선택", chips("type", true))}
+    ${row("len", "길이", esc(b.len) || "선택", chips("len", false))}
+    ${row("ratio", "비율", esc(b.ratio.join(" · ")) || "선택", chips("ratio", true))}
+    ${row("msg", "내용", b.msg.trim() ? "작성함" : '<span class="pr-need">적어 주세요</span>', `<textarea class="pr-ta" data-pr-bmsg rows="5" maxlength="1500" placeholder="만들고 싶은 영상을 자유롭게 적어 주세요.&#10;예: 27 S/S 런칭 · 모델 3명이 함께 등장하는 1분 영상, 브랜드 첫 매장 이야기를 담고 싶어요">${esc(b.msg)}</textarea>`)}
+    ${row("wear", "입힐 옷 <i>선택</i>", b.wear.length ? esc(b.wear.map(prCloth).filter(Boolean).map((c) => c.name).join(", ")) : "선택", lkCloset.length ? prWearPick(b.wear, "data-pr-bwear") : `<p class="pr-hint">내 옷장이 비어 있어요. 옷 정보는 내용에 적어 주셔도 돼요. <button type="button" class="pr-link" data-pr-reg>누끼 등록</button></p>`)}
+    ${row("ref", "참고 · 일정 <i>선택</i>", esc([b.ref.trim() && "참고 있음", b.when.trim()].filter(Boolean).join(" · ")) || "선택", `<label class="pr-lab">참고 영상·링크<input class="pr-in" data-pr-bref maxlength="300" value="${esc(b.ref)}" placeholder="https://"></label><label class="pr-lab">원하는 일정<input class="pr-in" data-pr-bwhen maxlength="60" value="${esc(b.when)}" placeholder="예: 2월 중순 공개"></label>`)}
+    </div>`;
+}
+function prRender() {
+  const p = PR.p, t = p === "branded" ? "video" : p;
+  let main = `<a class="pr-back" href="./" data-pr-hub>← 상품 고르기</a>`;
+  if (prIsVideo()) main += `<h1>영상</h1>${prVType()}`;
+  else main += `<h1>컨셉샷</h1><p class="lead">내 옷장 옷을 가상 모델에게 입혀요. 컷마다 입힐 옷과 컨셉을 정해 주세요.</p>`;
+  if (p === "branded") main += `<p class="lead">여러 모델이 나오거나 브랜드 이야기를 담은 30초 이상의 기획 영상이에요. 문의를 남기면 기획안과 견적을 보내 드려요.</p>${prBranded()}`;
+  else if (!lkCloset.length) main += prGate(t);
+  else {
+    prSync(t);
+    if (p === "video") main += `<p class="lead">10초부터, 편마다 비율과 입힐 옷을 정해요.</p>`;
+    const d = PR[t];
+    main += prPkgRow(t) + `<h2 class="pr-h2">${t === "video" ? "영상별 구성" : "컷별 구성"}</h2><ol class="pr-items">${d.items.map((it, k) => prItem(t, it, k)).join("")}</ol>
+      <button type="button" class="pr-add" data-pr-add>＋ ${t === "video" ? "영상 1편" : "컨셉샷 1컷"} 추가<small>추가분은 확인 후 안내</small></button>${prTip(t)}`;
+  }
+  $("#prMain").innerHTML = main;
+  $("#prAside").innerHTML = p !== "branded" && !lkCloset.length ? `<p class="s0-lab">주문 요약</p><p class="note" style="margin:0">내 옷장에 옷을 담으면 ${PR_NAME[t]}을 신청할 수 있어요.</p>` : prAside(t);
+  $("#prAside").hidden = false;
+  if ($("#prNext")) $("#prNext").onclick = prNext;
+}
+function prTip(t) {
+  const d = PR[t], u = t === "video" ? "편" : "컷", next = PR_TIERS[t].find((n) => n > d.pkg);
+  if (!next || d.items.length <= d.pkg) return "";
+  return `<p class="pr-tip">${next}${u} 패키지로 바꾸면 더 낮은 금액으로 맡길 수 있어요. <button type="button" class="pr-link" data-pr-pkg="${next}">${next}${u}로 바꾸기</button></p>`;
+}
+function prItemsOf() { return PR[PR.p === "concept" ? "concept" : "video"]; }
+function prClick(e) {
+  const b = e.target.closest("button, a[data-pr-hub]"); if (!b) return;
+  const t = PR.p === "concept" ? "concept" : "video", d = PR[t];
+  if (b.dataset.prHub !== undefined) { e.preventDefault(); prGo(null); return; }
+  if (b.dataset.pr) { prGo(b.dataset.pr); return; }
+  if (b.dataset.prReg !== undefined) { lkRegOpen(); return; }
+  if (b.dataset.prTg) { prUi.pkg = !prUi.pkg; }
+  else if (b.dataset.prPkg) { const n = +b.dataset.prPkg; d.pkg = n; d.items = d.items.slice(0, Math.max(n, d.items.length)); prSync(t); if (d.items.length > n && PR_TIERS[t].includes(d.items.length)) d.pkg = d.items.length; prUi.pkg = false; }
+  else if (b.dataset.prItem) { const k = +b.dataset.prItem; prUi.item = prUi.item === k ? -1 : k; prUi.sec = { ratio: true }; }
+  else if (b.dataset.prSec) { prUi.sec[b.dataset.prSec] = !prUi.sec[b.dataset.prSec]; }
+  else if (b.dataset.prRatio) { const it = d.items[prUi.item], r = b.dataset.prRatio; it.ratios = it.ratios.includes(r) ? it.ratios.filter((x) => x !== r) : PR_RATIOS.map((x) => x[0]).filter((x) => x === r || it.ratios.includes(x)); }
+  else if (b.dataset.prLen) { d.items[prUi.item].len = +b.dataset.prLen; }
+  else if (b.dataset.prWear) { const it = d.items[prUi.item], id = b.dataset.prWear; it.wear = it.wear.includes(id) ? it.wear.filter((x) => x !== id) : [...it.wear, id]; }
+  else if (b.dataset.prCopy !== undefined) { const src = d.items[prUi.item]; d.items.forEach((it, k) => { if (k !== prUi.item) Object.assign(it, JSON.parse(JSON.stringify(src))); }); $("#prMsg") && ($("#prMsg").textContent = ""); }
+  else if (b.dataset.prClose !== undefined) { const k = prUi.item; const nx = d.items.findIndex((it, i) => i > k && !prDone(t, it)); prUi.item = nx; prUi.sec = { ratio: true }; }
+  else if (b.dataset.prDel) { d.items.splice(+b.dataset.prDel, 1); prUi.item = -1; }
+  else if (b.dataset.prAdd !== undefined) { const it = d.items.length ? { ...JSON.parse(JSON.stringify(d.items[d.items.length - 1])), memo: "" } : prNewItem(t); d.items.push(it); if (PR_TIERS[t].includes(d.items.length) && d.items.length > d.pkg) d.pkg = d.items.length; prUi.item = d.items.length - 1; prUi.sec = { ratio: true }; }
+  else if (b.dataset.prBsec) { prUi.b[b.dataset.prBsec] = !prUi.b[b.dataset.prBsec]; }
+  else if (b.dataset.prB) { const k = b.dataset.prB, v = b.dataset.v, br = PR.branded; if (Array.isArray(br[k])) br[k] = br[k].includes(v) ? br[k].filter((x) => x !== v) : [...br[k], v]; else br[k] = br[k] === v ? "" : v; }
+  else if (b.dataset.prBwear) { const br = PR.branded, id = b.dataset.prBwear; br.wear = br.wear.includes(id) ? br.wear.filter((x) => x !== id) : [...br.wear, id]; }
+  else return;
+  prSave(); prRender();
+  const sel = b.dataset.prItem ? `[data-pr-item="${b.dataset.prItem}"]` : b.dataset.prSec ? `[data-pr-sec="${b.dataset.prSec}"]` : b.dataset.prBsec ? `[data-pr-bsec="${b.dataset.prBsec}"]` : b.dataset.prTg ? "[data-pr-tg]" : null;
+  if (sel) $("#s8 " + sel)?.focus({ preventScroll: true });
+}
+function prInput(e) {
+  const el = e.target, d = prItemsOf();
+  if (el.dataset.prMemo !== undefined) d.items[prUi.item].memo = el.value;
+  else if (el.dataset.prBmsg !== undefined) PR.branded.msg = el.value;
+  else if (el.dataset.prBref !== undefined) PR.branded.ref = el.value;
+  else if (el.dataset.prBwhen !== undefined) PR.branded.when = el.value;
+  else return;
+  prSave();
+  if (PR.p !== "branded") $("#prAside").innerHTML = prAside(PR.p === "concept" ? "concept" : "video"), $("#prNext").onclick = prNext;
+}
+function prNext() {
+  const msg = (m) => { if ($("#prMsg")) $("#prMsg").textContent = m; };
+  if (PR.p === "branded") {
+    if (!PR.branded.msg.trim()) { prUi.b.msg = true; prRender(); msg("만들고 싶은 영상 내용을 적어 주세요."); $("#s8 [data-pr-bmsg]")?.focus(); return; }
+  } else {
+    const t = PR.p, d = PR[t], k = d.items.findIndex((it) => !prDone(t, it));
+    if (k >= 0) { prUi.item = k; prUi.sec = { ratio: true, wear: true }; prRender(); msg(`${t === "video" ? "FILM" : "CUT"} ${String(k + 1).padStart(2, "0")}의 ${t === "video" && !d.items[k].ratios.length ? "비율" : "입힐 옷"}을 골라 주세요.`); $(`#s8 [data-pr-item="${k}"]`)?.scrollIntoView({ block: "center" }); return; }
+  }
+  renderSum(); go(3);
+}
+
+// ---------- 신청 정보 · 보내기 ----------
+function prPlanText() {
+  if (PR.p === "branded") {
+    const b = PR.branded, w = b.wear.map(prCloth).filter(Boolean).map((c) => c.name);
+    return [`[브랜디드 영상 문의]`, b.type.length && `종류: ${b.type.join(", ")}`, b.len && `길이: ${b.len}`, b.ratio.length && `비율: ${b.ratio.join(", ")}`, `내용: ${b.msg.trim()}`, w.length && `입힐 옷(내 옷장): ${w.join(", ")}`, b.ref.trim() && `참고: ${b.ref.trim()}`, b.when.trim() && `일정: ${b.when.trim()}`].filter(Boolean).join("\n");
+  }
+  const t = PR.p, d = PR[t], u = t === "video" ? "FILM" : "CUT";
+  return `[${PR_NAME[t]} 패키지 ${d.pkg}${t === "video" ? "편" : "컷"}${d.items.length > d.pkg ? ` + 추가 ${d.items.length - d.pkg}` : ""}] ` + d.items.map((it, k) => `${u}${k + 1}: ${[t === "video" && `${it.ratios.join("+")} ${it.len}초`, it.wear.map(prCloth).filter(Boolean).map((c) => c.name).join("+"), it.memo.trim()].filter(Boolean).join(" / ")}`).join(" | ");
+}
+function prSumHtml() {
+  if (PR.p === "branded") return `<b>브랜디드 영상 문의</b><ul>${PR.branded.type.length ? `<li>${esc(PR.branded.type.join(" · "))}</li>` : ""}${PR.branded.len ? `<li>길이 ${esc(PR.branded.len)}${PR.branded.ratio.length ? ` · ${esc(PR.branded.ratio.join(" · "))}` : ""}</li>` : ""}<li>${esc(PR.branded.msg.trim()).slice(0, 120)}</li><li>상담 후 기획안과 함께 견적을 보내 드려요 · 결제는 견적 확인 후에 해요</li></ul>`;
+  const t = PR.p, d = PR[t], c = prCounts(t), u = t === "video" ? "편" : "컷";
+  return `<b>${PR_NAME[t]} ${c.n}${u}</b> · 패키지 ${d.pkg}${u}${c.plus ? ` + 추가 ${c.plus}` : ""}<ul>${d.items.map((it, k) => `<li>${t === "video" ? "FILM" : "CUT"} ${k + 1} · ${prItemSum(t, it)}</li>`).join("")}<li>금액 <b>확인 후 안내</b> · 내 옷장 누끼를 확인한 뒤 결제 금액과 입금 계좌를 이메일로 안내해요 (계좌이체 선결제)</li></ul>`;
+}
+function prUsedCloset() {
+  const ids = new Set(PR[PR.p].items.flatMap((it) => it.wear));
+  return lkCloset.filter((c) => ids.has(c.id));
+}
+async function prSend(f) {
+  if (PR.p === "branded") return prInquiry(f);
+  const t = PR.p, items = prUsedCloset(), files = [];
+  items.forEach((it, i) => LK_SIDES.forEach(([side, label, req]) => {
+    const file = it.files[side]; if (!file) return;
+    const seq = files.length + 1;
+    files.push({ seq, slotId: `closet${i + 1}_${side}`, i: 0, file, url: lkUrls[it.id]?.[side], status: "wait",
+      meta: { seq, slotId: `closet${i + 1}_${side}`, slotName: `${it.name} ${label}`, part: "CUTOUT", direction: side === "front" ? "앞" : side === "back" ? "뒤" : "", need: req ? "req" : "opt", emphasis: null, pin: null, originalName: file.name || `${it.id}_${side}.png` } });
+  }));
+  const plan = prPlanText(), d = PR[t];
+  const meta = {
+    test: TEST, brand: f.brand.value.trim(), name: f.who.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(), instagram: f.instagram.value.trim(),
+    memo: `${plan} [내 옷장 누끼 ${items.length}벌] [금액 확인 후 안내] ${f.memo.value.trim()} [작업 예시 사용: ${f.exampleConsent.checked ? "동의" : "미동의"}]`.replace(/[ \t]+/g, " ").trim(),
+    consent: f.consent.checked, package: t === "video" ? "content" : "concept", closet: true, product: t,
+    category: { code: "closet", name: `내 옷장 누끼 · ${PR_NAME[t]}`, silhouette: "" }, photoCount: files.length,
+    closetItems: items.map((it) => ({ name: it.name, kind: it.kind, color: it.color, season: it.season, photos: LK_SIDES.filter(([s]) => it.files[s]).map(([, l]) => l) })),
+    slots: [], nukkiPlan: [], amount: 0,
+    productPlan: { product: t, package: d.pkg, items: d.items.map((it) => ({ ...it, wear: it.wear.map(prCloth).filter(Boolean).map((c) => c.name) })) },
+  };
+  meta.requestKey = `${t}|${items.map((x) => x.id).join(",")}|${d.items.length}|${files.reduce((a, x) => a + (x.file?.size || 0), 0)}|${meta.email}`.slice(0, 200);
+  const o = { draftId: "pr-" + t, closetIds: items.map((x) => x.id), meta, items: files, orderId: null, token: null, finished: false };
+  resetEditor();
+  JOB = { orders: [o], total: 0, items: files, product: t };
+  go(4); await sendAll();
+}
+async function prInquiry(f) {
+  const btn = $("#orderForm [type=submit]"); btn.disabled = true; $("#formMsg").textContent = "보내는 중이에요…";
+  try {
+    await API.post({ action: "inquiry", test: TEST, inquiry: { brand: f.brand.value.trim(), name: f.who.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(), instagram: f.instagram.value.trim(), package: "branded",
+      count: PR.branded.type.join(", "), message: `${prPlanText()}${f.memo.value.trim() ? `\n요청: ${f.memo.value.trim()}` : ""}${f.who.value.trim() ? `\n담당자: ${f.who.value.trim()}` : ""}${TEST ? "\n[테스트]" : ""}` } });
+  } catch (err) { $("#formMsg").textContent = `문의를 보내지 못했어요. ${err.message}`; btn.disabled = false; return; }
+  btn.disabled = false; $("#formMsg").textContent = "";
+  JOB = { orders: [{ orderId: "브랜디드 영상 문의", meta: { email: f.email.value.trim() } }], total: 0, items: [], product: "branded" };
+  PR.branded = prBlank().branded; prSave();
+  renderDone();
+}
+function prFormMode() { // 신청 정보 화면을 상품에 맞춘다
+  const p = PR?.p, br = p === "branded";
+  $("#s3 h1").textContent = br ? "연락받을 정보" : "신청 정보";
+  $("#s3 .lead").textContent = br ? "문의를 확인한 뒤 기획안과 견적을 이메일로 보내 드려요. 결제는 견적을 확인한 뒤에 해요."
+    : p === "concept" || p === "video" ? "계좌이체로 선결제해요. 내 옷장 누끼를 확인한 뒤 결제 금액, 입금 계좌, 제작 일정을 이메일로 안내해 드려요."
+    : "계좌이체로 선결제해요. 사진을 확인한 뒤 결제 금액, 입금 계좌, 제작 일정을 이메일로 안내해 드려요. 입금이 확인되면 제작을 시작해 5영업일 이내에 결과물을 전달해 드려요.";
+  $("#orderForm [type=submit]").textContent = br ? "문의 보내기" : p === "nukki" ? "신청하고 사진 보내기" : "신청하고 누끼 보내기";
+  $("#back2").textContent = br ? "문의 작성으로" : p === "concept" ? "컷 구성으로" : p === "video" ? "영상 구성으로" : "신청 의류로";
+  const ex = document.querySelectorAll("#s3 .consent")[1]; if (ex) ex.hidden = br;
+}
+function prDoneMode() {
+  const br = JOB?.product === "branded";
+  $("#s5 h1").textContent = br ? "문의가 접수됐어요" : "신청이 접수됐어요";
+  $("#s5 .ordno").hidden = br;
+  $("#s5 .lead").innerHTML = br ? `문의 내용을 확인한 뒤 <b>${esc(JOB.orders[0].meta.email)}</b>(으)로 기획안과 견적을 보내 드려요.`
+    : `${JOB?.product ? "내 옷장 누끼" : "사진"}를 확인한 뒤 <b id="doneMail">${esc(JOB.orders[0].meta.email)}</b>(으)로 결제 금액, 입금 계좌, 제작 일정을 안내해 드려요. 계좌이체로 입금해 주시면 입금 확인 후 제작을 시작해 5영업일 이내에 결과물을 전달해 드려요.`;
+  $("#another").textContent = "다른 상품 신청하기";
+  if (JOB?.product && JOB.product !== "branded") { PR[JOB.product] = prBlank()[JOB.product]; prSave(); }
+}
+function prInit() {
+  prLoad();
+  $("#s7").addEventListener("click", (e) => { const b = e.target.closest("[data-pr]"); if (b) prGo(b.dataset.pr); });
+  $("#hubReg").onclick = () => lkRegOpen();
+  $("#s8").addEventListener("click", prClick);
+  $("#s8").addEventListener("input", prInput);
+  $("#nkBack").onclick = (e) => { e.preventDefault(); prGo(null); };
+}

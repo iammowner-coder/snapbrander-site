@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>사진 올리고 신청하기 · snapbrander</title>
-<meta name="description" content="옷 종류를 고르고 사진을 올려 누끼컷·컨셉샷·숏폼 제작을 신청하세요." />
+<meta name="description" content="옷 종류를 고르고 사진을 올려 누끼컷·컨셉샷·영상 제작을 신청하세요." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="snapbrander" />
 <meta property="og:title" content="사진 올리고 신청하기 · snapbrander" />
-<meta property="og:description" content="옷 종류를 고르고 사진을 올려 누끼컷·컨셉샷·숏폼 제작을 신청하세요." />
+<meta property="og:description" content="옷 종류를 고르고 사진을 올려 누끼컷·컨셉샷·영상 제작을 신청하세요." />
 <meta property="og:url" content="https://snapbrander.pages.dev/upload/" />
 <meta property="og:image" content="https://snapbrander.pages.dev/og.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="../base.css?v=20261213n" />
   <link rel="stylesheet" href="upload.css?v=20261223c" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
-  <link rel="stylesheet" href="../snap.css?v=20261225" />
+  <link rel="stylesheet" href="../snap.css?v=20261225b" />
 </head>
 <body class="has-steps">
   <header class="nav">
@@ -57,8 +57,9 @@
   <main id="s0" class="screen">
     <div class="s0-grid">
      <div class="s0-main">
-      <h1>어디서 시작할까요?</h1>
-      <p class="lead">누끼컷이 있으면 컨셉샷·숏폼만 바로 신청할 수 있어요.</p>
+      <a class="pr-back" href="./" id="nkBack">← 상품 고르기</a>
+      <h1>누끼컷</h1>
+      <p class="lead">옷 사진을 올리면 옷마다 앞·뒤·디테일 누끼 7컷을 만들어요. 받은 누끼는 내 옷장에 담겨요.</p>
       <div class="start-pick" id="startPick" role="radiogroup" aria-label="시작점"></div>
       <div id="makeBox">
       <h2 class="mk-h">신청 의류</h2>
@@ -79,7 +80,7 @@
         <p id="listMsg" class="msg" role="status"></p>
         <div class="btns"><button class="btn" id="toInfo" disabled>다음: 신청 정보</button></div>
       </div>
-      <p class="discount-note">옷 5벌째부터 5%, 10벌째부터 10% 할인돼요.</p>
+      <p class="discount-note">누끼 패키지 1벌 · 5벌 · 10벌 · 여러 벌을 함께 맡기면 패키지로 안내해요.</p>
       <p class="note" id="planNote"></p>
       <p class="note note-status">이미 신청하셨나요? <a href="../status/"><u>내 신청 보기</u></a></p>
      </aside>
@@ -191,6 +192,25 @@
   </main>
 
   <!-- 3′. 컷별 조합 -->
+  <!-- 상품 고르기 -->
+  <main id="s7" class="screen" hidden>
+    <div class="hub">
+      <p class="pr-en">Snapbrander</p>
+      <h1>무엇을 만들까요?</h1>
+      <p class="hub-closet" id="hubCloset"></p>
+      <div class="hub-cards" id="hubCards"></div>
+      <div class="hub-foot"><button type="button" class="pr-link" id="hubReg">내 옷장에 누끼 등록하기</button><a class="pr-link" href="../status/">내 신청 보기</a></div>
+    </div>
+  </main>
+
+  <!-- 컨셉샷 · 영상 -->
+  <main id="s8" class="screen" hidden>
+    <div class="s0-grid pr-grid">
+      <div class="s0-main pr-main" id="prMain"></div>
+      <aside class="s0-aside pr-aside" id="prAside"></aside>
+    </div>
+  </main>
+
   <main id="s6" class="screen" hidden>
     <div class="lk">
       <ol class="lk-tabs" id="lkTabs" aria-label="구성"></ol>
@@ -300,8 +320,9 @@
   <script src="drawings.js?v=20261223"></script>
   <script src="../pricing.js?v=20261210k"></script>
   <script src="drafts.js?v=20261224"></script>
-  <script src="look.js?v=20261224c"></script>
-  <script src="upload.js?v=20261224l"></script>
-<script src="../chatbot.js?v=20261224a" data-root="../" defer></script>
+  <script src="look.js?v=20261225"></script>
+  <script src="product.js?v=20261225"></script>
+  <script src="upload.js?v=20261225"></script>
+<script src="../chatbot.js?v=20261225" data-root="../" defer></script>
 </body>
 </html>

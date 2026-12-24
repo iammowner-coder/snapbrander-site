@@ -204,7 +204,9 @@ async function lkRegSave() {
     const row = lkPlan[ctx.type][ctx.k];
     row.wear = [...new Set([...(row.wear ?? lkDefaultWear(ctx.type, ctx.k)), "c:" + item.id])];
     lkSave(); lkRenderPlan(); $(`.lk-pick [data-ref="c:${item.id}"]`)?.focus({ preventScroll: true });
-  } else { renderList(); $(`[data-cl="${item.id}"] [data-cl-use]`)?.focus({ preventScroll: true }); }
+  } else if (screen === 7) prRenderHub();
+  else if (screen === 8) prRender();
+  else { renderList(); $(`[data-cl="${item.id}"] [data-cl-use]`)?.focus({ preventScroll: true }); }
 }
 
 // ---------- 컷별 조합 ----------
