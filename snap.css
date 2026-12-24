@@ -281,8 +281,8 @@ button { color: inherit; }
 .gbar button[data-nav="cat"] { order: 2; margin-left: auto; padding-left: 14px !important; font-size: 12px !important; font-weight: 400; color: var(--b500) !important; text-decoration: underline; text-underline-offset: 3px; }
 @media (hover: hover) { .gbar button:hover { color: var(--blue) !important; } }
 .gbar button:active { color: var(--blue) !important; }
-/* 옷 종류 고르기 · 휴대폰: 상자 없이 밑줄 탭 + 목록 (A안) */
-@media (max-width: 860px) {
+/* 옷 종류 고르기: 상자 없이 밑줄 탭 + 목록 (A안) */
+@media all {
   #bigTabs { display: flex; flex-wrap: nowrap; gap: 22px; margin-top: 24px; border-bottom: 1px solid var(--b200); overflow-x: auto; scrollbar-width: none; }
   #bigTabs::-webkit-scrollbar { display: none; }
   #bigTabs button { position: relative; flex: none; height: auto; padding: 12px 0; border: 0; border-radius: 0; background: none; font-size: 14px; font-weight: 400; color: #9A9AA0; white-space: nowrap; }
@@ -298,5 +298,8 @@ button { color: inherit; }
   #catChips button:disabled { color: var(--b300); }
   #catChips button:disabled::after { display: none; }
 }
-@media (max-width: 860px) and (hover: none) { #catChips button.live:hover { color: var(--b800); font-weight: 400; } #catChips button.live:hover small { color: #9A9AA0; } #catChips button.live:hover::after { background: #C9C9CF; } #catChips button.live:active { color: var(--blue); } }
+@media (hover: none) { #catChips button.live:hover { color: var(--b800); font-weight: 400; } #catChips button.live:hover small { color: #9A9AA0; } #catChips button.live:hover::after { background: #C9C9CF; } #catChips button.live:active { color: var(--blue); } }
 
+/* 좁은 휴대폰에서 입력칸이 화면 밖으로 넘치지 않게 */
+.where { min-width: 0; max-width: 100%; }
+.where input { width: 100%; min-width: 0; box-sizing: border-box; }
