@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="../base.css?v=20261213n" />
   <link rel="stylesheet" href="upload.css?v=20261223c" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
-  <link rel="stylesheet" href="../snap.css?v=20261224f" />
+  <link rel="stylesheet" href="../snap.css?v=20261224h" />
 </head>
 <body class="has-steps">
   <header class="nav">
@@ -82,9 +82,28 @@
         <div>
           <p class="crumb" id="crumb"></p>
           <h1 class="h2">사진 올리기</h1>
-          <p class="lead sm">옷 그림에서 부위를 누르거나, 옆 칸에 바로 올려 주세요. 강조하고 싶은 부분은 <b>★ 이 부분 강조</b>를 켜 주세요.</p>
+          <p class="lead sm">부위마다 예시를 보고 한 장씩 올려 주세요. 올리면 다음 부위로 넘어가요.</p>
         </div>
         <div class="head2-r"><button class="btn btn-gray btn-sm" id="testFill" hidden>테스트 사진으로 채우기</button><div class="prog" id="prog"></div></div>
+      </div>
+
+      <!-- 한 칸씩 넘기기 -->
+      <div class="pstep" id="stepper">
+        <aside class="st-side">
+          <div class="st-sum"><div class="st-bar" id="stBar"></div><span class="st-req" id="stReq"></span></div>
+          <ol class="st-list" id="stList"></ol>
+          <details class="st-fig" id="stFig"><summary>옷 그림 보기 · 부위 추가</summary><div id="stFigBox"></div></details>
+        </aside>
+        <div class="st-main">
+          <div class="st-top"><div class="st-dots" id="stDots" aria-hidden="true"></div><span class="st-count" id="stCount"></span></div>
+          <div class="st-row">
+            <button type="button" class="st-arrow prev" id="stPrev" aria-label="이전 부위"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+            <div class="st-view" id="stView" aria-live="polite"></div>
+            <button type="button" class="st-arrow next" id="stNext" aria-label="다음 부위"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="st-nextname" id="stNextName"></p>
+          <div class="st-mnav"><button type="button" id="stPrevM"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span></span></button><button type="button" id="stNextM"><span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button></div>
+        </div>
       </div>
 
       <div class="stage" id="stage">
@@ -223,7 +242,7 @@
   <script src="drawings.js?v=20261223"></script>
   <script src="../pricing.js?v=20261210k"></script>
   <script src="drafts.js?v=20261210i"></script>
-  <script src="upload.js?v=20261224b"></script>
+  <script src="upload.js?v=20261224d"></script>
 <script src="../chatbot.js?v=20261223g" data-root="../" defer></script>
 </body>
 </html>

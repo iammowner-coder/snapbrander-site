@@ -80,7 +80,7 @@ function hotRank() {
 function use(code) { // 화면 없이 그 종류의 설정만 불러온다
   catCode = code; cat = C.categories[code]; sil = C.silhouettes[cat.silhouette];
   draw = D[cat.silhouette];
-  placing = false; face = "front"; active = null;
+  placing = false; face = "front"; active = null; stepIdx = 0; stepSeen = null;
 }
 function showCat() {
   $(".cuts").hidden = Boolean(editing.pkg && !PRODUCTS[editing.pkg].cutout);
@@ -160,8 +160,8 @@ function exampleSvg(id) { // 예시 사진 자리: 옷 사진, 또는 그 부위
   tmp.style.cssText = "position:absolute;visibility:hidden"; document.body.appendChild(tmp);
   tmp.innerHTML = `<path d="${draw[fc].regions[id][0]}"/>`; // 좌우 한 쌍이면 한쪽만 확대
   const b = tmp.getBBox(); tmp.remove();
-  const w = Math.max(b.width, b.height) * 1.6 + 70, cx = b.x + b.width / 2, cy = b.y + b.height / 2;
-  return `<div class="ex"><svg viewBox="${cx - w / 2} ${cy - w / 2} ${w} ${w}"><image href="${draw[fc].img}" x="0" y="0" width="400" height="500"/><path d="${draw[fc].regions[id][0]}" fill="rgba(43,43,255,.10)" stroke="#2B2BFF" stroke-width="${w / 70}"/></svg><span>예시</span></div>`;
+  const w = Math.max(b.width, b.height) * 1.6 + 70, hh = w * 1.1875, cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+  return `<div class="ex"><svg viewBox="${cx - w / 2} ${cy - hh / 2} ${w} ${hh}" preserveAspectRatio="xMidYMid slice"><image href="${draw[fc].img}" x="0" y="0" width="400" height="500"/><path d="${draw[fc].regions[id][0]}" fill="rgba(43,43,255,.10)" stroke="#2B2BFF" stroke-width="${w / 70}"/></svg><span>예시</span></div>`;
 }
 const NEED = { req: "필수", ifany: "있으면 필수", opt: "선택" };
 function addHead(s) { // 부위 추가 칸: 이름 고르기 + 보는 방향
@@ -176,7 +176,7 @@ function card(s, hot) {
   const st = S[s.id], max = s.max || 3;
   const shots = st.photos.map((p, i) => `<div class="shot has"><img src="${p}" alt=""><button class="x" data-act="del" data-id="${s.id}" data-i="${i}" aria-label="삭제">×</button></div>`).join("");
   const add = st.none ? "" : st.photos.length === 0
-    ? `<button class="shot" data-act="add" data-id="${s.id}">+ 사진</button>`
+    ? `<button class="shot" data-act="add" data-id="${s.id}"><span class="shot-ico" aria-hidden="true"></span><b>사진 올리기</b><small>눌러서 고르기</small></button>`
     : st.photos.length < max ? `<button class="shot add" data-act="add" data-id="${s.id}" title="다른 각도 추가" aria-label="다른 각도 사진 추가">+</button>` : "";
   const emphOn = !!st.emph;
   return `<div class="card ${active === s.id ? "act" : ""} ${emphOn && st.photos.length ? "s" : ""}" data-card="${s.id}">
@@ -273,7 +273,7 @@ function progress() {
   $("#barMsg").textContent = missing.length ? `남은 칸: ${missing.slice(0, 3).map((s) => s.name).join(", ")}${missing.length > 3 ? ` 외 ${missing.length - 3}개` : ""}`
     : unnamed ? "추가한 부위의 이름을 골라 주세요." : "필요한 사진이 다 모였어요.";
 }
-function render() { renderGarment(); renderCards(); renderCuts(); progress(); requestAnimationFrame(drawLeaders); }
+function render() { renderGarment(); renderCards(); renderStep(); renderCuts(); progress(); requestAnimationFrame(drawLeaders); }
 
 // 이벤트
 document.querySelectorAll(".face button").forEach((b) => (b.onclick = () => { face = b.dataset.face; active = null; render(); }));
@@ -300,8 +300,10 @@ $("#file").onchange = (e) => {
   if (f.size > MAX_FILE) { alert("사진 1장은 50MB까지 올릴 수 있어요."); pending = null; return; }
   if (f.size > 20 * 1024 * 1024 && !/\.(jpe?g|png|webp)$/i.test(f.name) && !/^image\/(jpeg|png|webp)$/.test(f.type)) { alert("20MB가 넘는 HEIC 사진은 올릴 수 없어요. JPG로 바꾸거나 더 낮은 화질로 찍어 주세요."); pending = null; return; }
   if (countPhotos(S) >= 40) { alert("옷 한 벌에 사진은 40장까지 올릴 수 있어요."); pending = null; return; }
+  const first = !S[pending].photos.length, upId = pending;
   S[pending].photos.push(URL.createObjectURL(f)); S[pending].files.push(f);
   active = slotById(pending).region ? pending : active; pending = null; render();
+  if (first) stepAuto(upId);
 };
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-act]"); if (!b || b.tagName === "INPUT" || b.tagName === "SELECT" || testFilling) return;
@@ -799,3 +801,99 @@ async function testFill() {
   }
   active = em?.id; render();
 }
+
+// ---------- 한 칸씩 넘기기 (휴대폰·PC 공통) ----------
+let stepIdx = 0, stepIds = [], stepSeen = null, stepDir = 0, stepTimer = 0;
+const STEP_NEED = { req: 0, ifany: 1, opt: 2 };
+function stepList() {
+  const all = allSlots();
+  const rank = (s) => STEP_NEED[s.need] * 2 + (s.id.startsWith("full_") ? 0 : 1);
+  return [...all.filter((s) => !s.added).sort((a, b) => rank(a) - rank(b)), ...all.filter((s) => s.added)];
+}
+const stepOk = (s) => S[s.id] && (S[s.id].photos.length > 0 || S[s.id].none);
+const STEP_CHK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+function renderStep() {
+  if (!$("#stepper") || !cat) return;
+  const list = stepList(), hot = hotRank();
+  stepIds = list.map((s) => s.id);
+  if (active && active !== stepSeen && stepIds.includes(active)) stepIdx = stepIds.indexOf(active);
+  stepSeen = active;
+  stepIdx = Math.max(0, Math.min(stepIdx, list.length - 1));
+  const cur = list[stepIdx], prev = list[stepIdx - 1], next = list[stepIdx + 1];
+  // 예전 칸 배치는 쓰지 않으므로 비워 둔다(같은 칸이 두 번 생기지 않게)
+  $("#colL").innerHTML = ""; $("#colR").innerHTML = ""; $("#wholeGrid").innerHTML = "";
+  const req = list.filter((s) => s.need === "req"), reqDone = req.filter(stepOk).length;
+  $("#stBar").innerHTML = req.map((s, i) => `<span class="${i < reqDone ? "on" : ""}"></span>`).join("");
+  $("#stReq").textContent = `필수 ${reqDone}/${req.length}`;
+  $("#stList").innerHTML = list.map((s, i) => `<li><button type="button" data-step="${i}" class="${i === stepIdx ? "now" : ""} ${stepOk(s) ? "ok" : ""}" ${i === stepIdx ? 'aria-current="step"' : ""}><span class="st-ic">${stepOk(s) ? STEP_CHK : ""}</span><span class="st-nm">${esc(s.name)}</span><span class="st-need n-${s.need}">${NEED[s.need]}</span></button></li>`).join("");
+  $("#stDots").innerHTML = list.map((s, i) => `<span class="${i === stepIdx ? "now" : stepOk(s) ? "ok" : ""}"></span>`).join("");
+  $("#stCount").textContent = `${stepIdx + 1} / ${list.length} · 필수 ${reqDone}/${req.length}`;
+  $("#stNextName").textContent = next ? `다음: ${next.name}` : "마지막 부위예요";
+  $("#stPrev").disabled = !prev; $("#stNext").disabled = !next;
+  $("#stPrev").title = prev ? `이전: ${prev.name}` : ""; $("#stNext").title = next ? `다음: ${next.name}` : "";
+  $("#stPrevM").disabled = !prev; $("#stNextM").disabled = !next;
+  $("#stPrevM span").textContent = prev ? prev.name : "";
+  $("#stNextM span").textContent = next ? `다음: ${next.name}` : "마지막 부위";
+  const view = $("#stView"), old = stepDir ? view.firstElementChild : null;
+  const html = card(cur, hot);
+  if (old && !matchMedia("(prefers-reduced-motion: reduce)").matches && view.animate) {
+    const d = stepDir, ghost = old.cloneNode(true);
+    ghost.classList.add("st-ghost"); ghost.removeAttribute("data-card");
+    ghost.querySelectorAll("[data-act],[data-card]").forEach((el) => { el.removeAttribute("data-act"); el.removeAttribute("data-card"); });
+    view.innerHTML = html; view.appendChild(ghost);
+    ghost.animate([{ opacity: 1, transform: "translateX(0)" }, { opacity: 0, transform: `translateX(${-d * 28}px)` }], { duration: 180, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" }).onfinish = () => ghost.remove();
+    view.firstElementChild.animate([{ opacity: 0, transform: `translateX(${d * 32}px)` }, { opacity: 1, transform: "translateX(0)" }], { duration: 300, delay: 90, easing: "cubic-bezier(.2,.75,.2,1)", fill: "backwards" });
+  } else if (stepDir) {
+    view.innerHTML = html;
+    view.firstElementChild.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+  } else view.innerHTML = html;
+  stepDir = 0;
+}
+function stepGo(i) {
+  if (i < 0 || i >= stepIds.length || i === stepIdx) return;
+  clearTimeout(stepTimer);
+  stepDir = i > stepIdx ? 1 : -1; stepIdx = i;
+  active = stepIds[i]; stepSeen = active;
+  if (draw[face]?.regions?.[active] === undefined) { if (draw.front.regions[active]) face = "front"; else if (draw.back.regions[active]) face = "back"; }
+  render();
+  const top = $("#stepper").getBoundingClientRect().top;
+  if (top < 0) window.scrollBy({ top: top - 72, behavior: "smooth" });
+}
+function stepAuto(id) { // 처음 올린 칸이면 체크를 보여 주고 다음 빈 칸으로
+  if (stepIds[stepIdx] !== id) return;
+  const ic = document.querySelector(`#stList [data-step="${stepIdx}"] .st-ic`);
+  ic?.animate?.([{ transform: "scale(.4)" }, { transform: "scale(1.15)" }, { transform: "scale(1)" }], { duration: 360, easing: "cubic-bezier(.2,.75,.2,1)" });
+  clearTimeout(stepTimer);
+  stepTimer = setTimeout(() => {
+    if (stepIds[stepIdx] !== id || screen !== 2) return;
+    const list = stepList(), after = list.findIndex((s, i) => i > stepIdx && !stepOk(s));
+    stepGo(after > -1 ? after : stepIdx + 1);
+  }, 650);
+}
+$("#stPrev").onclick = $("#stPrevM").onclick = () => stepGo(stepIdx - 1);
+$("#stNext").onclick = $("#stNextM").onclick = () => stepGo(stepIdx + 1);
+$("#stList").addEventListener("click", (e) => { const b = e.target.closest("[data-step]"); if (b) stepGo(+b.dataset.step); });
+addEventListener("keydown", (e) => {
+  if (screen !== 2 || e.target.closest("input, textarea, select") || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (e.key === "ArrowRight") stepGo(stepIdx + 1); else if (e.key === "ArrowLeft") stepGo(stepIdx - 1);
+});
+// 옷 그림은 부위 추가용으로 접어 둔다
+$("#stFigBox").appendChild($("#figure"));
+$("#stFig").addEventListener("toggle", () => requestAnimationFrame(drawLeaders));
+// PC: 올리기 칸에 사진을 끌어다 놓기
+document.addEventListener("dragover", (e) => { const t = e.target.closest?.('#stView .shot[data-act="add"]'); if (t) { e.preventDefault(); t.classList.add("drag"); } });
+document.addEventListener("dragleave", (e) => e.target.closest?.("#stView .shot")?.classList.remove("drag"));
+document.addEventListener("drop", (e) => {
+  const t = e.target.closest?.('#stView .shot[data-act="add"]'); if (!t) return;
+  e.preventDefault(); t.classList.remove("drag");
+  const f = e.dataTransfer?.files?.[0]; if (!f) return;
+  pending = t.dataset.id; $("#file").onchange({ target: { files: [f], value: "" } });
+});
+// 휴대폰: 옆으로 밀어서 넘기기
+let swX = null, swY = 0;
+$("#stView").addEventListener("touchstart", (e) => { swX = e.touches[0].clientX; swY = e.touches[0].clientY; }, { passive: true });
+$("#stView").addEventListener("touchend", (e) => {
+  if (swX === null) return; const dx = e.changedTouches[0].clientX - swX, dy = e.changedTouches[0].clientY - swY; swX = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) stepGo(stepIdx + (dx < 0 ? 1 : -1));
+}, { passive: true });
+
