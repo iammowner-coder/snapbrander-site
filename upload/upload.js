@@ -848,6 +848,13 @@ function renderStep() {
     view.firstElementChild.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
   } else view.innerHTML = html;
   stepDir = 0;
+  placeArrows();
+}
+function placeArrows() { // 화살표를 예시·올리기 칸의 가운데 높이에 맞춘다
+  const row = $(".st-row"), sh = $("#stView .card .shots") || $("#stView .card");
+  if (!row || !sh) return;
+  const y = sh.getBoundingClientRect().top - row.getBoundingClientRect().top + sh.offsetHeight / 2;
+  row.style.setProperty("--ay", Math.round(y) + "px");
 }
 function stepGo(i) {
   if (i < 0 || i >= stepIds.length || i === stepIdx) return;

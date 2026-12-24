@@ -433,3 +433,6 @@ button { color: inherit; }
   .st-mnav #stNextM { font-weight: 500; color: var(--b800); }
   .st-mnav button:disabled { opacity: .3; }
 }
+.st-row { align-items: flex-start; }
+.st-arrow { align-self: flex-start; margin-top: calc(var(--ay, 220px) - 22px); }
+.st-arrow.next { margin-top: calc(var(--ay, 220px) - 26px); }
