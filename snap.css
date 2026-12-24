@@ -281,4 +281,22 @@ button { color: inherit; }
 .gbar button[data-nav="cat"] { order: 2; margin-left: auto; padding-left: 14px !important; font-size: 12px !important; font-weight: 400; color: var(--b500) !important; text-decoration: underline; text-underline-offset: 3px; }
 @media (hover: hover) { .gbar button:hover { color: var(--blue) !important; } }
 .gbar button:active { color: var(--blue) !important; }
+/* 옷 종류 고르기 · 휴대폰: 상자 없이 밑줄 탭 + 목록 (A안) */
+@media (max-width: 860px) {
+  #bigTabs { display: flex; flex-wrap: nowrap; gap: 22px; margin-top: 24px; border-bottom: 1px solid var(--b200); overflow-x: auto; scrollbar-width: none; }
+  #bigTabs::-webkit-scrollbar { display: none; }
+  #bigTabs button { position: relative; flex: none; height: auto; padding: 12px 0; border: 0; border-radius: 0; background: none; font-size: 14px; font-weight: 400; color: #9A9AA0; white-space: nowrap; }
+  #bigTabs button.on { background: none; color: var(--b800); font-weight: 600; }
+  #bigTabs button.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--b800); }
+  #catChips { display: block; margin-top: 0; }
+  #catChips button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid #EFEFF2; border-radius: 0; background: none; font-size: 15px; color: var(--b800); text-align: left; transform: none !important; }
+  #catChips button small { order: 2; display: block; margin: 0 0 0 auto; font-family: var(--mono); font-size: 10.5px; color: #9A9AA0; white-space: nowrap; }
+  #catChips button::after { content: ''; order: 3; flex: none; width: 14px; height: 14px; background: #C9C9CF; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+  #catChips button.live:hover, #catChips button.live:active { background: none; border-color: #EFEFF2; color: var(--blue); font-weight: 600; }
+  #catChips button.live:hover small, #catChips button.live:active small { color: var(--blue); }
+  #catChips button.live:hover::after, #catChips button.live:active::after { background: var(--blue); }
+  #catChips button:disabled { color: var(--b300); }
+  #catChips button:disabled::after { display: none; }
+}
+@media (max-width: 860px) and (hover: none) { #catChips button.live:hover { color: var(--b800); font-weight: 400; } #catChips button.live:hover small { color: #9A9AA0; } #catChips button.live:hover::after { background: #C9C9CF; } #catChips button.live:active { color: var(--blue); } }
 
