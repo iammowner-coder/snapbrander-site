@@ -146,7 +146,7 @@ function lkRegClose() {
 function lkRegStep() { return !lkReg.files.front ? 0 : !(lkReg.name.trim() && lkReg.kind) ? 1 : 2; }
 function lkRegRender() {
   const r = lkReg, cur = lkRegStep();
-  const steps = ["누끼 올리기", "옷 정보", "확인 요청"].map((t, i) => `<li class="${i < cur ? "done" : i === cur ? "on" : ""}">${i + 1} · ${t}</li>`).join("");
+  const steps = ["누끼 올리기", "옷 정보", "확인 요청"].map((t, i) => `<li class="${i < cur ? "done" : i === cur ? "on" : ""}">${t}</li>`).join("");
   const slots = LK_SIDES.map(([side, label, req]) => {
     const url = r.urls[side];
     return `<div class="rg-slot"><button type="button" class="rg-shot${url ? " has" : ""}" data-rg-side="${side}" aria-label="${label} 누끼 ${url ? "바꾸기" : "올리기"}" ${url ? `style="background-image:url('${url}')"` : ""}>
@@ -170,7 +170,7 @@ function lkRegInput(e) {
   if (e.target.id === "regName") lkReg.name = e.target.value;
   if (e.target.id === "regColor") lkReg.color = e.target.value;
   if (e.target.id === "regSeason") lkReg.season = e.target.value;
-  if (e.target.id === "regName") { const cur = lkRegStep(); $("#regBody .rg-steps").innerHTML = ["누끼 올리기", "옷 정보", "확인 요청"].map((t, i) => `<li class="${i < cur ? "done" : i === cur ? "on" : ""}">${i + 1} · ${t}</li>`).join(""); }
+  if (e.target.id === "regName") { const cur = lkRegStep(); $("#regBody .rg-steps").innerHTML = ["누끼 올리기", "옷 정보", "확인 요청"].map((t, i) => `<li class="${i < cur ? "done" : i === cur ? "on" : ""}">${t}</li>`).join(""); }
 }
 function lkRegClick(e) {
   if (e.target.closest("[data-reg-close]")) { lkRegClose(); return; }
