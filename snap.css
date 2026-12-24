@@ -818,3 +818,11 @@ body.reg-on { overflow: hidden; }
   .lk-bar .btn { height: 44px; padding: 0 14px; font-size: 13px; }
 }
 body.reg-on #sbBot { display: none; }
+/* 누끼 등록: 세 칸을 입력칸 폭에 꽉 맞춰 같은 크기로 */
+.rg-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.rg-slot, .reg .rg-slot { width: auto; flex: none; }
+.rg-shot { aspect-ratio: 1 / 1; background-size: auto 88%; }
+.rg-slot p { display: flex; align-items: baseline; gap: 4px; margin-top: 6px; }
+.rg-slot p .rg-rm { margin-left: auto; }
+.rg-guide { margin-top: 14px; }
+@media (max-width: 720px) { .rg-slots { gap: 8px; } .rg-two { gap: 0; } }
