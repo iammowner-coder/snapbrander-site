@@ -50,10 +50,17 @@ addEventListener("popstate", () => { if (screen === 4) return; prGo(prParse(new 
 // ---------- 단계 표시 ----------
 function prSteps() {
   const p = PR?.p, lists = [...document.querySelectorAll(".steps")];
-  const names = p === "nukki" ? ["신청 의류", "옷 종류", "사진 올리기", "", "신청 정보", "보내기"]
-    : ["상품 고르기", "", "", p === "branded" ? "문의 작성" : p === "video" ? "영상 구성" : "컷 구성", p === "branded" ? "연락처" : "신청 정보", "보내기"];
+  const names = p === "nukki" ? ["신청 의류", "옷 종류", "사진 올리기", "신청 정보", "결제", "완료"]
+    : p === "branded" ? ["상품 고르기", "문의 작성", "연락처", "완료", "", ""]
+    : ["상품 고르기", p === "video" ? "영상 구성" : "컷 구성", "신청 정보", "결제", "완료", ""];
   lists.forEach((ol) => [...ol.children].forEach((li, i) => { li.textContent = names[i]; li.hidden = !names[i]; }));
   document.body.classList.toggle("pr-hub", !p);
+}
+
+function prStepOf(n) { // 화면 번호 → 단계 칸
+  const p = PR?.p;
+  const m = p === "nukki" ? { 0: 0, 1: 1, 2: 2, 3: 3, 9: 4, 4: 5, 5: 5, 6: 3 } : p === "branded" ? { 7: 0, 8: 1, 3: 2, 4: 3, 5: 3 } : { 7: 0, 8: 1, 3: 2, 9: 3, 4: 4, 5: 4 };
+  return m[n] ?? 0;
 }
 
 // ---------- 허브 ----------
@@ -61,13 +68,13 @@ function prRenderHub() {
   const n = lkCloset.length;
   const cards = [
     ["nukki", "Cutout", "누끼컷", "옷 사진으로 옷마다 앞·뒤·디테일 누끼 7컷. 받은 누끼는 내 옷장에 담겨요.", "누끼 패키지 1 · 5 · 10벌", "../assets/work/make-cutout.webp", "누구나 신청"],
-    ["concept", "Concept", "컨셉샷", "내 옷장 옷을 가상 모델에게 입힌 시즌 컨셉 사진. 컷마다 입힐 옷을 골라요.", "컨셉샷 패키지 5 · 10 · 20컷", "../assets/work/set-c1.webp", n ? "바로 신청" : "내 옷장 필요"],
+    ["concept", "Concept", "컨셉샷", "내 옷장 옷을 가상 모델에게 입힌 시즌 컨셉 사진. 컷마다 입힐 옷을 골라요.", "컨셉샷 패키지 5 · 10 · 20컷", "../assets/work/look06.webp", n ? "바로 신청" : "내 옷장 필요"],
     ["video", "Video", "영상", "10초 컨셉 영상은 바로 신청, 여러 모델·브랜드 스토리는 브랜디드 영상으로 상담해요.", "컨셉 영상 1 · 3 · 5 · 10편", "../assets/work/set-video.webp", n ? "바로 신청" : "내 옷장 필요"],
   ];
   $("#hubCards").innerHTML = cards.map(([k, en, t, d, pk, img, st]) => `<button type="button" class="hub-card" data-pr="${k}">
     <span class="hub-img"><img src="${img}" alt="" loading="lazy"></span>
     <span class="hub-body"><span class="hub-en">${en}</span><span class="hub-t">${t}<span class="hub-st${st === "내 옷장 필요" ? " need" : ""}">${st}</span></span>
-    <span class="hub-d">${d}</span><span class="hub-pk">${pk}<i>확인 후 안내</i></span><span class="hub-go">${t} 신청 ${PR_ARR}</span></span></button>`).join("");
+    <span class="hub-d">${d}</span><span class="hub-pk">${pk}</span><span class="hub-go">${t} 신청 ${PR_ARR}</span></span></button>`).join("");
   $("#hubCloset").innerHTML = n ? `<span class="pr-dot"></span>내 옷장 <b>${n}벌</b> · 컨셉샷과 영상을 바로 신청할 수 있어요` : `<span class="pr-dot off"></span>내 옷장이 비어 있어요 · 누끼컷을 신청하거나 가진 누끼를 등록하면 컨셉샷·영상을 만들 수 있어요`;
   $("#hubReg").textContent = n ? "내 옷장에 누끼 더 등록" : "내 옷장에 누끼 등록하기";
 }
@@ -125,7 +132,7 @@ function prAside(t) {
   const rows = [[`${PR_NAME[t]} 패키지 ${d.pkg}${u}`, "확인 후 안내"], ...(c.plus ? [[`추가 ${c.plus}${u}`, "확인 후 안내"]] : []), ...(c.ratioPlus ? [[`비율 추가 ${c.ratioPlus}`, "추가금"]] : []), ...(c.lenPlus ? [[`길이 추가 ${c.lenPlus}${u}`, "추가금"]] : []), [`채운 ${u}`, `${c.ok} / ${c.n}`]];
   return `<p class="s0-lab">주문 요약</p><ul class="plan-rows">${rows.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join("")}</ul>
     <div class="plan-bar"><div class="plan-sum"><span>${PR_NAME[t]} ${c.n}${u}${c.plus ? ` (추가 ${c.plus})` : ""}</span><b>확인 후 안내</b></div><p class="msg" id="prMsg" role="status"></p><div class="btns"><button type="button" class="btn" id="prNext">다음: 신청 정보</button></div></div>
-    <p class="note">금액은 내 옷장 누끼를 확인한 뒤 이메일로 안내해요. 계좌이체 선결제.</p>`;
+    <p class="note">신청 정보를 적은 뒤 다음 단계에서 사이트로 바로 결제해요.</p>`;
 }
 function prGate(t) {
   return `<div class="pr-gate"><p class="pr-en">My closet</p><h2>내 옷장에 옷이 있어야 해요</h2>
@@ -232,7 +239,7 @@ function prPlanText() {
 function prSumHtml() {
   if (PR.p === "branded") return `<b>브랜디드 영상 문의</b><ul>${PR.branded.type.length ? `<li>${esc(PR.branded.type.join(" · "))}</li>` : ""}${PR.branded.len ? `<li>길이 ${esc(PR.branded.len)}${PR.branded.ratio.length ? ` · ${esc(PR.branded.ratio.join(" · "))}` : ""}</li>` : ""}<li>${esc(PR.branded.msg.trim()).slice(0, 120)}</li><li>상담 후 기획안과 함께 견적을 보내 드려요 · 결제는 견적 확인 후에 해요</li></ul>`;
   const t = PR.p, d = PR[t], c = prCounts(t), u = t === "video" ? "편" : "컷";
-  return `<b>${PR_NAME[t]} ${c.n}${u}</b> · 패키지 ${d.pkg}${u}${c.plus ? ` + 추가 ${c.plus}` : ""}<ul>${d.items.map((it, k) => `<li>${t === "video" ? "FILM" : "CUT"} ${k + 1} · ${prItemSum(t, it)}</li>`).join("")}<li>금액 <b>확인 후 안내</b> · 내 옷장 누끼를 확인한 뒤 결제 금액과 입금 계좌를 이메일로 안내해요 (계좌이체 선결제)</li></ul>`;
+  return `<b>${PR_NAME[t]} ${c.n}${u}</b> · 패키지 ${d.pkg}${u}${c.plus ? ` + 추가 ${c.plus}` : ""}<ul>${d.items.map((it, k) => `<li>${t === "video" ? "FILM" : "CUT"} ${k + 1} · ${prItemSum(t, it)}</li>`).join("")}<li>결제는 다음 단계에서 사이트로 바로 해요</li></ul>`;
 }
 function prUsedCloset() {
   const ids = new Set(PR[PR.p].items.flatMap((it) => it.wear));
@@ -278,9 +285,8 @@ function prFormMode() { // 신청 정보 화면을 상품에 맞춘다
   const p = PR?.p, br = p === "branded";
   $("#s3 h1").textContent = br ? "연락받을 정보" : "신청 정보";
   $("#s3 .lead").textContent = br ? "문의를 확인한 뒤 기획안과 견적을 이메일로 보내 드려요. 결제는 견적을 확인한 뒤에 해요."
-    : p === "concept" || p === "video" ? "계좌이체로 선결제해요. 내 옷장 누끼를 확인한 뒤 결제 금액, 입금 계좌, 제작 일정을 이메일로 안내해 드려요."
-    : "계좌이체로 선결제해요. 사진을 확인한 뒤 결제 금액, 입금 계좌, 제작 일정을 이메일로 안내해 드려요. 입금이 확인되면 제작을 시작해 5영업일 이내에 결과물을 전달해 드려요.";
-  $("#orderForm [type=submit]").textContent = br ? "문의 보내기" : p === "nukki" ? "신청하고 사진 보내기" : "신청하고 누끼 보내기";
+    : "결과물을 받을 연락처를 적어 주세요. 다음 단계에서 사이트로 바로 결제하고, 결제 후 5영업일 이내에 결과물을 전달해 드려요.";
+  $("#orderForm [type=submit]").textContent = br ? "문의 보내기" : "다음: 결제";
   $("#back2").textContent = br ? "문의 작성으로" : p === "concept" ? "컷 구성으로" : p === "video" ? "영상 구성으로" : "신청 의류로";
   const ex = document.querySelectorAll("#s3 .consent")[1]; if (ex) ex.hidden = br;
 }
@@ -289,7 +295,7 @@ function prDoneMode() {
   $("#s5 h1").textContent = br ? "문의가 접수됐어요" : "신청이 접수됐어요";
   $("#s5 .ordno").hidden = br;
   $("#s5 .lead").innerHTML = br ? `문의 내용을 확인한 뒤 <b>${esc(JOB.orders[0].meta.email)}</b>(으)로 기획안과 견적을 보내 드려요.`
-    : `${JOB?.product ? "내 옷장 누끼" : "사진"}를 확인한 뒤 <b id="doneMail">${esc(JOB.orders[0].meta.email)}</b>(으)로 결제 금액, 입금 계좌, 제작 일정을 안내해 드려요. 계좌이체로 입금해 주시면 입금 확인 후 제작을 시작해 5영업일 이내에 결과물을 전달해 드려요.`;
+    : `선택하신 <b>${esc(PAY_SEL ? PAY_LABEL[PAY_SEL.method] : "결제 수단")}</b>(으)로 결제할 수 있는 결제 링크를 <b id="doneMail">${esc(JOB.orders[0].meta.email)}</b>(으)로 보내 드려요. 결제가 끝나면 ${JOB?.product ? "내 옷장 누끼" : "사진"}를 확인하고 제작을 시작해 5영업일 이내에 결과물을 전달해 드려요.`;
   $("#another").textContent = "다른 상품 신청하기";
   if (JOB?.product && JOB.product !== "branded") { PR[JOB.product] = prBlank()[JOB.product]; prSave(); }
 }
@@ -300,4 +306,46 @@ function prInit() {
   $("#s8").addEventListener("click", prClick);
   $("#s8").addEventListener("input", prInput);
   $("#nkBack").onclick = (e) => { e.preventDefault(); prGo(null); };
+  payInit();
+}
+
+// ---------- 결제 ----------
+// 결제 대행(PG)을 연결하면 SB_PAY.provider 에 이름을 넣고 payCharge 에서 결제창을 띄운다. 연결 전에는 신청을 받고 결제 링크를 메일로 보낸다.
+const SB_PAY = { provider: null };
+const PAY_METHODS = [["card", "신용·체크카드", "모든 카드사"], ["kakao", "카카오페이", "간편결제"], ["naver", "네이버페이", "간편결제"], ["toss", "토스페이", "간편결제"], ["bank", "무통장 입금", "입금 계좌 안내"]];
+const PAY_LABEL = Object.fromEntries(PAY_METHODS.map(([k, n]) => [k, n]));
+let PAY_SEL = null, payMethod = "card";
+function payRows() {
+  if (PR.p === "nukki") {
+    const n = LIST.filter((g) => g.pkg).length;
+    return [[`누끼컷 · 옷 ${n}벌`, "확인 후 안내"], ...(n >= 5 ? [[`누끼 패키지 ${n >= 10 ? 10 : 5}벌 이상`, "할인 적용"]] : []), ["누끼 7컷 × 옷마다", ""]];
+  }
+  const t = PR.p, d = PR[t], c = prCounts(t), u = t === "video" ? "편" : "컷";
+  return [[`${PR_NAME[t]} 패키지 ${d.pkg}${u}`, "확인 후 안내"], ...(c.plus ? [[`추가 ${c.plus}${u}`, "확인 후 안내"]] : []), ...(c.ratioPlus ? [[`비율 추가 ${c.ratioPlus}`, "추가금"]] : []), ...(c.lenPlus ? [[`길이 추가 ${c.lenPlus}${u}`, "추가금"]] : [])];
+}
+function paySumHtml() {
+  if (PR.p !== "nukki") return prSumHtml().replace("<li>결제는 다음 단계에서 사이트로 바로 해요</li>", "");
+  return `<b>누끼컷 · 옷 ${LIST.length}벌</b><ul>${LIST.map((g, i) => `<li>${esc(labelOf(i))} · ${esc(g.state ? C.categories[g.state.catCode].name : "")} · 사진 ${g.state ? countPhotos(g.state.S) : 0}장 · 누끼 7컷</li>`).join("")}</ul>`;
+}
+function payRender() {
+  const f = $("#orderForm");
+  $("#paySum").innerHTML = paySumHtml();
+  $("#payWho").innerHTML = `<b>${esc(f.brand.value.trim())}</b>${f.who.value.trim() ? ` · ${esc(f.who.value.trim())}` : ""}<br>${esc(f.email.value.trim())}${f.phone.value.trim() ? ` · ${esc(f.phone.value.trim())}` : ""}`;
+  $("#payMethods").innerHTML = PAY_METHODS.map(([k, n, d]) => `<button type="button" class="pr-tile pay-m${payMethod === k ? " on" : ""}" data-pay="${k}" aria-pressed="${payMethod === k}"><b>${n}</b><small>${d}</small></button>`).join("");
+  $("#payAside").innerHTML = `<p class="s0-lab">결제 금액</p><ul class="plan-rows">${payRows().map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join("")}</ul>
+    <div class="plan-bar"><div class="plan-sum"><span>${esc(PAY_LABEL[payMethod])}로 결제</span><b>확인 후 안내</b></div><p class="msg" id="payMsg" role="status"></p><div class="btns"><button type="button" class="btn" id="payGo">결제하기</button></div></div>
+    <p class="note">결제가 끝나면 디렉터가 확인하고 제작을 시작해요. 5영업일 이내에 결과물을 전달해 드려요.</p>`;
+  $("#payGo").onclick = payGo;
+}
+async function payGo() {
+  if (!$("#payAgree").checked) { $("#payMsg").textContent = "주문 내용과 결제에 동의해 주세요."; $("#payAgree").focus(); return; }
+  if (!API.url) { $("#payMsg").textContent = "접수 서버를 연결하는 중이에요. 잠시 후 다시 시도해 주세요."; return; }
+  PAY_SEL = { method: payMethod, provider: SB_PAY.provider, status: "결제 대기", at: new Date().toISOString() };
+  const f = $("#orderForm");
+  if (PR.p === "nukki") send(); else prSend(f);
+}
+function payInit() {
+  $("#s9").addEventListener("click", (e) => { const b = e.target.closest("[data-pay]"); if (!b) return; payMethod = b.dataset.pay; payRender(); $(`#s9 [data-pay="${payMethod}"]`)?.focus({ preventScroll: true }); });
+  $("#payBack").onclick = () => go(3);
+  $("#payAgree").addEventListener("change", () => { if ($("#payMsg")) $("#payMsg").textContent = ""; });
 }

@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="../base.css?v=20261213n" />
   <link rel="stylesheet" href="upload.css?v=20261223c" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
-  <link rel="stylesheet" href="../snap.css?v=20261225b" />
+  <link rel="stylesheet" href="../snap.css?v=20261225c" />
 </head>
 <body class="has-steps">
   <header class="nav">
@@ -211,6 +211,22 @@
     </div>
   </main>
 
+  <!-- 결제 -->
+  <main id="s9" class="screen" hidden>
+    <div class="s0-grid pr-grid">
+      <div class="s0-main pr-main pay-main">
+        <h1>결제</h1>
+        <p class="lead">주문 내용을 확인하고 결제 수단을 골라 주세요.</p>
+        <section class="pay-sec"><h2 class="pr-h2">주문 내용</h2><div class="sum" id="paySum"></div></section>
+        <section class="pay-sec"><h2 class="pr-h2">받는 분</h2><p class="pay-who" id="payWho"></p></section>
+        <section class="pay-sec"><h2 class="pr-h2">결제 수단</h2><div class="pr-tiles pay-tiles" id="payMethods"></div></section>
+        <label class="chk pay-agree"><input type="checkbox" id="payAgree" /> <span>주문 내용을 확인했고 결제에 동의해요 <i>필수</i></span></label>
+        <button type="button" class="pr-link pay-back" id="payBack">← 신청 정보로</button>
+      </div>
+      <aside class="s0-aside pr-aside" id="payAside"></aside>
+    </div>
+  </main>
+
   <main id="s6" class="screen" hidden>
     <div class="lk">
       <ol class="lk-tabs" id="lkTabs" aria-label="구성"></ol>
@@ -239,7 +255,7 @@
   <main id="s3" class="screen" hidden>
     <div class="narrow">
       <h1>신청 정보</h1>
-      <p class="lead">계좌이체로 선결제해요. 사진을 확인한 뒤 결제 금액, 입금 계좌, 제작 일정을 이메일로 안내해 드려요. 입금이 확인되면 제작을 시작해 5영업일 이내에 결과물을 전달해 드려요.</p>
+      <p class="lead">결과물을 받을 연락처를 적어 주세요. 다음 단계에서 사이트로 바로 결제해요.</p>
       <form id="orderForm" class="form" novalidate>
         <div class="frow">
           <label><span>브랜드명 <i>필수</i></span><input name="brand" required maxlength="40" autocomplete="organization" placeholder="예: 스냅브랜더" /></label>
@@ -321,8 +337,8 @@
   <script src="../pricing.js?v=20261210k"></script>
   <script src="drafts.js?v=20261224"></script>
   <script src="look.js?v=20261225"></script>
-  <script src="product.js?v=20261225"></script>
-  <script src="upload.js?v=20261225"></script>
-<script src="../chatbot.js?v=20261225" data-root="../" defer></script>
+  <script src="product.js?v=20261225d"></script>
+  <script src="upload.js?v=20261225c"></script>
+<script src="../chatbot.js?v=20261225c" data-root="../" defer></script>
 </body>
 </html>

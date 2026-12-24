@@ -46,19 +46,20 @@ $("#catChips").onclick = (e) => { const b = e.target.closest("button.live"); if 
 let screen = 1;
 function go(n) {
   screen = n;
-  ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"].forEach((id, i) => ($("#" + id).hidden = i !== n));
+  ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"].forEach((id, i) => ($("#" + id).hidden = i !== n));
   document.querySelectorAll("[data-garment]").forEach((el) => {
     const index = LIST.findIndex((g) => g.id === editing?.id);
     el.textContent = index < 0 ? "의류 추가" : labelOf(index);
   });
   document.querySelectorAll(".steps li").forEach((li) => {
-    const k = +li.dataset.step, cur = [0, 1, 2, 4, 5, 5, 3, 0, 3][n]; li.className = k === cur ? "on" : k < cur ? "done" : "";
+    const k = +li.dataset.step, cur = prStepOf(n); li.className = k === cur ? "on" : k < cur ? "done" : "";
   });
   window.scrollTo(0, 0);
   if (n === 2) requestAnimationFrame(drawLeaders);
   if (n === 6) lkRenderPlan();
   if (n === 3) prFormMode();
-  document.body.classList.toggle("pr-bar", n === 8);
+  document.body.classList.toggle("pr-bar", n === 8 || n === 9);
+  if (n === 9) payRender();
 }
 // 이 카테고리에서 그 부위가 얼마나 자주 클로즈업되나 (카테고리 데이터 + 대분류 비중을 섞음)
 function score(parts) {
@@ -629,7 +630,7 @@ function renderSum() {
   const rows = LIST.map((g, i) => `<li>${esc(labelOf(i))} · <b>${PRODUCTS[g.pkg].name}</b> · ${esc(C.categories[g.state.catCode].name)} · 사진 ${countPhotos(g.state.S)}장 · ${won(PRODUCTS[g.pkg].price)}${colorText(g.state.color) ? ` · 색 ${colorText(g.state.color)}` : ""}</li>`).join("");
   const mine = lkClosetForOrder();
   const extra = lkNeedsPlan() && (lkCounts().plusC || lkCounts().plusV) ? " · 추가 컷·편은 확인 후 안내" : "";
-  $("#orderSum").innerHTML = `<b>옷 ${count}벌</b><ul>${rows}${mine.length ? `<li>내 옷장 누끼 ${mine.length}벌 · ${mine.map((c) => esc(c.name)).join(", ")} · 함께 입혀요 (추가 비용 없음)</li>` : ""}<li>금액 <b>확인 후 안내</b>${count >= 5 ? ` · 누끼 패키지(${count >= 10 ? 10 : 5}벌 이상) 할인 적용` : ""}${extra} · 계좌이체 선결제 (사진 확인 후 결제 금액과 입금 계좌를 이메일로 안내해요)</li></ul>${lkSumHtml()}`;
+  $("#orderSum").innerHTML = `<b>옷 ${count}벌</b><ul>${rows}${mine.length ? `<li>내 옷장 누끼 ${mine.length}벌 · ${mine.map((c) => esc(c.name)).join(", ")} · 함께 입혀요 (추가 비용 없음)</li>` : ""}<li>누끼 7컷 × 옷 ${count}벌${count >= 5 ? ` · 누끼 패키지(${count >= 10 ? 10 : 5}벌 이상) 할인 적용` : ""}${extra} · 결제는 다음 단계에서 사이트로 바로 해요</li></ul>${lkSumHtml()}`;
 }
 $("#orderForm").onsubmit = (e) => {
   e.preventDefault(); const f = e.target;
@@ -637,7 +638,7 @@ $("#orderForm").onsubmit = (e) => {
   if (bad) { $("#formMsg").textContent = bad; return; }
   if (!API.url) { $("#formMsg").textContent = "접수 서버를 연결하는 중이에요. 잠시 후 다시 시도해 주세요."; return; }
   $("#formMsg").textContent = "";
-  if (PR.p && PR.p !== "nukki") prSend(f); else send();
+  if (PR.p === "branded") prSend(f); else go(9);
 };
 
 // ---------- 4. 전송 ----------
@@ -706,6 +707,7 @@ async function sendAll() {
     if (o.finished) continue;
     try {
       if (!o.orderId) {
+        if (PAY_SEL && !o.meta.payment) { o.meta.payment = { ...PAY_SEL }; o.meta.memo = `[결제: ${PAY_LABEL[PAY_SEL.method]} · ${PAY_SEL.status}] ${o.meta.memo}`; }
         renderSend(stage(o, "이미지 분류 중…"));
         const r = await API.post({ action: "create", order: o.meta });
         o.orderId = r.orderId; o.token = r.token; o.folderUrl = r.folderUrl;
