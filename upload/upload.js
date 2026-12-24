@@ -542,7 +542,7 @@ $("#draftList").addEventListener("input", (e) => {
   clearTimeout(titleTimer); titleTimer = setTimeout(() => persist(g), 400);
 });
 $("#draftList").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("[data-title]")) e.target.blur(); });
-$("#draftList").addEventListener("focusout", (e) => { const t = e.target.closest?.("[data-title]"); if (t) { t.value = t.value.trim(); const g = LIST.find((row) => row.id === t.closest(".draft-card").dataset.id); if (g) { g.title = t.value; persist(g); } } });
+$("#draftList").addEventListener("focusout", (e) => { const t = e.target.closest?.("[data-title]"); if (t) { t.value = t.value.trim(); const g = LIST.find((row) => row.id === t.closest(".draft-card").dataset.id); if (g) { g.title = t.value; persist(g); requestAnimationFrame(() => { if (!document.activeElement?.matches?.("[data-title]")) renderList(); }); } } });
 $("#draftList").onclick = (e) => {
   const button = e.target.closest("[data-list]");
   if (!button) return;

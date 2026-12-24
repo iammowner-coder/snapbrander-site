@@ -814,7 +814,10 @@ body.reg-on { overflow: hidden; }
   .lk-pick-end { justify-content: flex-end; }
   .lk-bar { position: sticky; bottom: 0; z-index: 15; flex-wrap: wrap; gap: 10px; margin: 24px -16px 0; padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px)); }
   .lk-bar .lk-sum b { font-size: 19px; }
-  .lk-bar #lkBack { display: none; }
+  .lk-bar .lk-sum { flex-basis: 100%; }
+  .lk-bar .btns { width: 100%; }
+  .lk-bar #lkBack { flex: none; padding: 0 16px; }
+  .lk-bar #lkNext { flex: 1; }
   .lk-bar .btn { height: 44px; padding: 0 14px; font-size: 13px; }
 }
 body.reg-on #sbBot { display: none; }
