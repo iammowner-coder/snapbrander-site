@@ -105,7 +105,7 @@ function lkRenderCloset() {
   const steps = ["누끼 올리기", "옷 정보 적기", "스냅브랜더 확인"].map((t, i) => `<span><i class="mono">${i + 1}</i>${t}</span>`).join('<span class="cl-dash" aria-hidden="true"></span>');
   const used = lkUsable().length;
   $("#closetBox").innerHTML = `
-    <div class="cl-top"><h2>내 옷장 <span class="mono">${lkCloset.length}</span></h2><button type="button" class="cl-regbtn" data-reg-open>${LK_ICON.plus}누끼 등록</button></div>
+    <div class="cl-top"><h2>내 옷장 <span class="mono">${lkCloset.length}</span></h2></div>
     <div class="cl-banner"><div><p class="cl-bt">이미 가지고 있는 누끼컷이 있나요?</p><p class="cl-bd">다른 곳에서 만든 누끼도 내 옷장에 올려 두면 컨셉샷·숏폼에 바로 입힐 수 있어요.</p><div class="cl-steps">${steps}</div></div>
       <button type="button" class="btn cl-bannerbtn" data-reg-open>누끼 등록하기 ${LK_ICON.arrow}</button></div>
     ${lkCloset.length ? `<p class="cl-note">이번 신청에 쓸 옷을 눌러 골라 주세요 · <b>${used}벌</b> 골랐어요</p><div class="cl-grid">${lkCloset.map(lkClosetCard).join("")}</div>`
