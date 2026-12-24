@@ -516,3 +516,13 @@ button { color: inherit; }
   .st-nextname { display: none; }
   .st-view .shots { gap: 20px; }
 }
+/* 옷 이름: 브랜드가 직접 바꿀 수 있게 */
+#s0 .draft-head h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; }
+.draft-name { position: relative; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; cursor: text; }
+.draft-title { min-width: 4em; max-width: 100%; height: 30px; padding: 0 2px; border: 0; border-bottom: 1px dashed transparent; border-radius: 0; background: none; font: inherit; font-size: 16px; font-weight: 600; color: var(--b800); transition: border-color .2s; }
+.draft-title::placeholder { color: var(--b800); opacity: 1; }
+.draft-title:hover { border-bottom-color: #C9C9CF; }
+.draft-title:focus { outline: none; border-bottom: 1px solid var(--blue); }
+.draft-pen { flex: none; color: #9A9AA0; transition: color .2s; }
+.draft-name:hover .draft-pen, .draft-title:focus + .draft-pen { color: var(--blue); }
+#s0 .draft-head h2 .draft-kind { margin-left: 0; }
