@@ -589,6 +589,16 @@ details[open] .plus{transform:rotate(45deg)}
 <script src="assets/landing/runtime.js"></script>
 <script src="work.js" defer></script>
 <script>
+/* FAQ: 한 칸을 펼치면 다른 칸은 닫는다 */
+document.addEventListener("toggle", function (e) {
+  var d = e.target;
+  if (!d || d.tagName !== "DETAILS" || !d.open) return;
+  var box = d.closest("#faq, #mfaq");
+  if (!box) return;
+  box.querySelectorAll("details[open]").forEach(function (x) { if (x !== d) x.open = false; });
+}, true);
+</script>
+<script>
 dcMount(null, {
 pc: (() => {
 class Component extends DCLogic {
