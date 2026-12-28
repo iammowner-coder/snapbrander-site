@@ -1,13 +1,13 @@
 // 마이페이지 · 진행 중인 신청: 신청 화면에서 하던 내용(이 기기에 저장된 것)을 보여 주고 이어서 하게 한다
 (() => {
   const NAME = { nukki: "누끼컷", concept: "컨셉샷", video: "컨셉 영상" }, UNIT = { nukki: "벌", concept: "컷", video: "편" };
-  const key = (k) => "sb_" + k;
+  const key = (k) => "sb_" + k + (window.SBAuth?.space() || "");
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(key(k)) || "null") ?? d; } catch { return d; } };
   const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const when = (t) => { const d = new Date(t), n = new Date(); const hm = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; return d.toDateString() === n.toDateString() ? `오늘 ${hm}` : `${d.getMonth() + 1}월 ${d.getDate()}일 ${hm}`; };
   const CHEV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   function openDb() {
-    return new Promise((res) => { try { const r = indexedDB.open("tobebrander-drafts", 2); r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains("garments")) d.createObjectStore("garments", { keyPath: "id" }); if (!d.objectStoreNames.contains("closet")) d.createObjectStore("closet", { keyPath: "id" }); }; r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch { res(null); } });
+    return new Promise((res) => { try { const r = indexedDB.open("tobebrander-drafts" + (window.SBAuth?.space() || ""), 2); r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains("garments")) d.createObjectStore("garments", { keyPath: "id" }); if (!d.objectStoreNames.contains("closet")) d.createObjectStore("closet", { keyPath: "id" }); }; r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch { res(null); } });
   }
   const all = (db) => new Promise((res) => { if (!db) return res([]); const q = db.transaction("garments").objectStore("garments").getAll(); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); });
   const del = (db, ids) => new Promise((res) => { if (!db || !ids.length) return res(); const tx = db.transaction("garments", "readwrite"); ids.forEach((id) => tx.objectStore("garments").delete(id)); tx.oncomplete = res; tx.onerror = res; });

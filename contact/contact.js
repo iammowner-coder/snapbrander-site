@@ -49,8 +49,8 @@ form.addEventListener("submit", async (e) => {
     await TB_API.post({ action: "inquiry", inquiry: { ...Object.fromEntries(data), package: topic } });
     form.reset();
     msg.textContent = "상담 신청이 접수되었습니다. 곧 연락드리겠습니다.";
-  } catch {
-    msg.textContent = "전송에 실패했습니다. 잠시 후 다시 시도해 주세요.";
+  } catch (err) {
+    msg.textContent = `전송에 실패했습니다. ${err.message}`;
   }
   button.disabled = false;
 });

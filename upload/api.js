@@ -10,7 +10,10 @@ window.TB_API = {
   // 주소 바꾸기는 내 컴퓨터(localhost)에서만 허용 (공개 사이트에서 링크로 다른 서버를 넣지 못하게)
   if (local && q.get("api")) TB_API.url = q.get("api");
   TB_API.test = q.get("test") === "1";
+  const NEEDS = ["me", "orders", "create", "logout", "inquiry"]; // 로그인 열쇠를 함께 보내는 요청
   TB_API.post = async function (body) {
+    const me = window.SBAuth && SBAuth.get();
+    if (me && NEEDS.includes(body.action)) body = { session: me.session, ...body };
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 120000);
     let res;
     try {
@@ -23,7 +26,10 @@ window.TB_API = {
     }
     let j;
     try { j = await res.json(); } catch (e) { throw new Error("서버 응답을 읽지 못했어요 (" + res.status + ")"); }
-    if (!j.ok) throw new Error(j.error || "서버 오류");
+    if (!j.ok) {
+      if (j.code === "login" && window.SBAuth && body.action !== "logout") { SBAuth.clear(); location.href = SBAuth.loginUrl(location.pathname + location.search); }
+      throw Object.assign(new Error(j.error || "서버 오류"), { code: j.code });
+    }
     return j;
   };
 })();

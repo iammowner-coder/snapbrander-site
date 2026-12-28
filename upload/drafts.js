@@ -1,7 +1,7 @@
 const Drafts = {
   open(test) {
     return new Promise((resolve, reject) => {
-      const request = indexedDB.open(test ? "tobebrander-drafts-test" : "tobebrander-drafts", 2);
+      const request = indexedDB.open((test ? "tobebrander-drafts-test" : "tobebrander-drafts") + (window.SBAuth?.space() || ""), 2);
       let blocked = false;
       request.onupgradeneeded = () => {
         const d = request.result; // 1: 신청 의류, 2: 내 옷장(이미 가진 누끼)

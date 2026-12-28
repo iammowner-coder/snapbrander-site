@@ -305,7 +305,7 @@ function prDoneMode() {
   const br = JOB?.product === "branded";
   const mail = JOB.orders[0].meta.email;
   $("#s5 h1").textContent = br ? "문의가 접수됐어요" : "결제 신청이 접수됐어요";
-  $("#dnSub").textContent = br ? "기획안과 견적을 메일로 보내 드릴게요" : "결제 링크를 메일로 보내 드렸어요";
+  $("#dnSub").textContent = br ? "기획안과 견적을 메일로 보내 드릴게요" : "결제 링크를 메일로 보내 드릴게요";
   $("#doneFlow").hidden = br;
   $("#s5 .ordno").hidden = br;
   $("#dnPkgRow").hidden = br; $("#dnPayRow").hidden = br;

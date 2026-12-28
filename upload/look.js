@@ -23,7 +23,7 @@ let lkOpen = null; // 열린 옷 고르기 { type, k }
 let lkReg = null; // 등록 중인 옷
 
 // ---------- 저장 ----------
-const lkKey = (k) => "sb_" + k + (TEST ? "_test" : "");
+const lkKey = (k) => "sb_" + k + (TEST ? "_test" : "") + (window.SBAuth?.space() || "");
 function lkLoad() {
   try { lkStart = { ...lkStart, ...JSON.parse(localStorage.getItem(lkKey("start")) || "{}") }; } catch {}
   try { const p = JSON.parse(localStorage.getItem(lkKey("plan")) || "null"); if (p?.concept && p?.video) lkPlan = p; } catch {}
@@ -182,7 +182,7 @@ function lkRegClick(e) {
 function lkRegFile(e) {
   const f = e.target.files?.[0]; if (!f || !lkReg || !lkRegSide) return;
   if (!/^image\//.test(f.type) && !/\.(heic|heif)$/i.test(f.name)) { $("#regMsg").textContent = "사진 파일만 올릴 수 있어요."; return; }
-  if (f.size > 20 * 1024 * 1024) { $("#regMsg").textContent = "한 장에 20MB까지 올릴 수 있어요."; return; }
+  if (f.size > 30 * 1024 * 1024) { $("#regMsg").textContent = "한 장에 30MB까지 올릴 수 있어요."; return; }
   if (lkReg.urls[lkRegSide] && !lkReg.edit) URL.revokeObjectURL(lkReg.urls[lkRegSide]);
   lkReg.files[lkRegSide] = f; lkReg.urls[lkRegSide] = URL.createObjectURL(f); lkReg.changed = true;
   lkRegRender();

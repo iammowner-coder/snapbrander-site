@@ -1,14 +1,16 @@
-// 로그인 상태 (임시: 이 기기에만 저장). 회원 서버를 붙이면 get/set/clear 안쪽만 바꾼다.
+// 로그인 상태: 서버가 준 로그인 열쇠(session)를 이 기기에 저장한다. 열쇠가 없거나 시간이 지나면 로그인하지 않은 것으로 본다.
 // <script src=".../auth.js" data-require> 로 넣은 페이지는 로그인하지 않았으면 로그인 화면으로 보낸다.
 (() => {
   const KEY = "sb_auth";
   const me = document.currentScript;
   const root = new URL(me.src.replace(/assets\/account\/auth\.js.*$/, ""), location.href).pathname;
-  const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
+  const read = () => { try { const u = JSON.parse(localStorage.getItem(KEY) || "null"); return u && u.session && u.exp > Date.now() ? u : null; } catch (e) { return null; } };
   const SBAuth = {
     root,
     get: read,
-    set(u) { try { localStorage.setItem(KEY, JSON.stringify({ ...u, at: Date.now() })); } catch (e) {} },
+    set(u) { try { localStorage.setItem(KEY, JSON.stringify({ ...u, at: Date.now() })); if (!localStorage.getItem("sb_owner")) localStorage.setItem("sb_owner", u.email); } catch (e) {} },
+    // 이 기기에 저장하는 옷장·임시 신청의 이름 꼬리. 처음 로그인한 계정은 예전 저장분을 그대로 쓰고, 다른 계정은 따로 저장해 서로 보이지 않는다
+    space() { try { const u = read(), owner = localStorage.getItem("sb_owner"); return u && owner && owner !== u.email ? "-" + u.email : ""; } catch (e) { return ""; } },
     clear() { try { localStorage.removeItem(KEY); } catch (e) {} },
     loginUrl(next) { return root + "login/" + (next ? "?next=" + encodeURIComponent(next) : ""); },
     logout(to) { SBAuth.clear(); location.href = to || root; },
