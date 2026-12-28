@@ -2,7 +2,7 @@
 //  - 이 기기에서 만들거나 고친 옷(synced 아님)은 올리고, 다른 기기에서 생긴 옷은 내려받는다
 //  - 지운 옷은 서버가 '지운 번호'로 알려 준 것만 이 기기에서도 지운다 (서버 목록에 없다는 이유만으로는 지우지 않는다)
 const SBCloset = (() => {
-  const SIDES = ["front", "back", "detail"];
+  const SIDES = ["front", "back", "detail", "detail2", "detail3", "detail4", "detail5"]; // 누끼 7컷
   const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "image/heif": "heif" };
   const goneKey = () => "sb_closet_gone" + SBAuth.space(); // 아직 서버에 알리지 못한 지우기
   const goneRead = () => { try { return JSON.parse(localStorage.getItem(goneKey()) || "[]"); } catch { return []; } };
@@ -19,7 +19,7 @@ const SBCloset = (() => {
     if (now && (now.mod || now.at) <= mod) await run(db, "readwrite", (s) => s.put({ ...now, mod, synced: true })); // 올리는 사이에 고쳤으면 다음에 다시
   }
   async function pull(db, remote, local) {
-    const files = { front: null, back: null, detail: null };
+    const files = Object.fromEntries(SIDES.map((s) => [s, null]));
     for (const side of remote.sides) {
       const r = await TB_API.post({ action: "closet_file", id: remote.id, side });
       const bytes = Uint8Array.from(atob(r.data), (c) => c.charCodeAt(0));

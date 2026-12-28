@@ -5,7 +5,8 @@
 //  - 컷별 조합: 컨셉샷 컷마다, 숏폼 편마다 입힐 옷(맡긴 옷 + 내 옷장)과 요청을 적는다
 
 const LK_KINDS = ["상의", "하의", "아우터", "원피스", "기타"];
-const LK_SIDES = [["front", "정면", true], ["back", "뒷면", false], ["detail", "디테일", false]];
+// 누끼 7컷(앞·뒤·디테일 5). 첫 디테일의 이름 "detail" 은 예전에 저장한 옷과 맞추려고 그대로 둔다
+const LK_SIDES = [["front", "정면", true], ["back", "뒷면", false], ...["detail", "detail2", "detail3", "detail4", "detail5"].map((s, i) => [s, `디테일 ${i + 1}`, false])];
 const LK_BASE = { concept: 5, video: 1 }; // 옷(패키지) 한 벌 또는 내 옷장 신청 한 건의 기본 수
 const LK_ICON = {
   plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
@@ -188,20 +189,28 @@ function lkRegClick(e) {
   if (kind) { lkReg.kind = kind.dataset.rgKind; lkRegRender(); $(`[data-rg-kind="${lkReg.kind}"]`).focus({ preventScroll: true }); }
   if (rm) { const s = rm.dataset.rgRm; if (!lkReg.edit) URL.revokeObjectURL(lkReg.urls[s]); delete lkReg.urls[s]; lkReg.files[s] = null; lkReg.changed = true; lkRegRender(); }
 }
-function lkRegFile(e) {
-  const f = e.target.files?.[0]; if (!f || !lkReg || !lkRegSide) return;
-  if (!/^image\//.test(f.type) && !/\.(heic|heif)$/i.test(f.name)) { $("#regMsg").textContent = "사진 파일만 올릴 수 있어요."; return; }
-  if (f.size > 30 * 1024 * 1024) { $("#regMsg").textContent = "한 장에 30MB까지 올릴 수 있어요."; return; }
-  if (lkReg.urls[lkRegSide] && !lkReg.edit) URL.revokeObjectURL(lkReg.urls[lkRegSide]);
-  lkReg.files[lkRegSide] = f; lkReg.urls[lkRegSide] = URL.createObjectURL(f); lkReg.changed = true;
+function lkRegFile(e) { // 여러 장을 고르면 파일 이름 순서대로, 누른 칸부터 빈 칸을 채운다
+  const picked = [...(e.target.files || [])].sort((x, y) => x.name.localeCompare(y.name, "ko", { numeric: true }));
+  if (!picked.length || !lkReg || !lkRegSide) return;
+  if (picked.some((f) => !/^image\//.test(f.type) && !/\.(heic|heif)$/i.test(f.name))) { $("#regMsg").textContent = "사진 파일만 올릴 수 있어요."; return; }
+  if (picked.some((f) => f.size > 30 * 1024 * 1024)) { $("#regMsg").textContent = "한 장에 30MB까지 올릴 수 있어요."; return; }
+  const order = LK_SIDES.map(([s]) => s), from = order.indexOf(lkRegSide);
+  const slots = [lkRegSide, ...[...order.slice(from + 1), ...order.slice(0, from)].filter((s) => !lkReg.urls[s])];
+  picked.slice(0, slots.length).forEach((f, i) => {
+    const side = slots[i];
+    if (lkReg.urls[side] && !lkReg.edit) URL.revokeObjectURL(lkReg.urls[side]);
+    lkReg.files[side] = f; lkReg.urls[side] = URL.createObjectURL(f);
+  });
+  lkReg.changed = true;
   lkRegRender();
+  if (picked.length > slots.length) $("#regMsg").textContent = `칸이 모자라 ${picked.length - slots.length}장은 넣지 않았어요.`;
 }
 async function lkRegSave() {
   const r = lkReg; if (!r) return;
   r.name = r.name.replace(/\s+/g, " ").trim(); r.color = r.color.trim(); r.season = r.season.trim();
   const bad = !r.files.front ? "정면 누끼를 올려 주세요." : !r.name ? "옷 이름을 적어 주세요." : !r.kind ? "옷 종류를 골라 주세요." : "";
   if (bad) { $("#regMsg").textContent = bad; return; }
-  const item = { id: r.id, name: r.name, kind: r.kind, color: r.color, season: r.season, files: { front: r.files.front, back: r.files.back || null, detail: r.files.detail || null }, use: true, sent: r.edit ? r.sent && !r.changed : false, at: r.at, mod: Date.now(), synced: false };
+  const item = { id: r.id, name: r.name, kind: r.kind, color: r.color, season: r.season, files: Object.fromEntries(LK_SIDES.map(([s]) => [s, r.files[s] || null])), use: true, sent: r.edit ? r.sent && !r.changed : false, at: r.at, mod: Date.now(), synced: false };
   const old = lkCloset.find((x) => x.id === item.id);
   if (old) { Object.entries(lkUrls[old.id] || {}).forEach(([s, u]) => { if (!Object.values(r.urls).includes(u)) URL.revokeObjectURL(u); }); lkCloset[lkCloset.indexOf(old)] = item; }
   else lkCloset.push(item);

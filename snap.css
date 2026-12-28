@@ -822,7 +822,7 @@ body.reg-on { overflow: hidden; }
 }
 body.reg-on #sbBot { display: none; }
 /* 누끼 등록: 세 칸을 입력칸 폭에 꽉 맞춰 같은 크기로 */
-.rg-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.rg-slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .rg-slot, .reg .rg-slot { width: auto; flex: none; }
 .rg-shot { aspect-ratio: 1 / 1; background-size: auto 88%; }
 .rg-slot p { display: flex; align-items: baseline; gap: 4px; margin-top: 6px; }

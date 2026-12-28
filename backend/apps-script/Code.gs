@@ -12,7 +12,7 @@
  */
 
 const CFG = {
-  VERSION: "2026-12-29c",
+  VERSION: "2026-12-29d",
   SETUP_VERSION: "3",
   ROOT_FOLDER: "tobebrander 고객데이터", // 이미 만든 폴더를 그대로 쓴다
   REAL_FOLDER: "주문",
@@ -284,7 +284,7 @@ function orders_(req) {
 
 // ---------- 내 옷장 ----------
 // 사진을 면마다 올린 뒤(closet_photo) 정보를 저장한다(closet_save). 저장된 옷만 목록에 나온다
-const SIDES = ["front", "back", "detail"];
+const SIDES = ["front", "back", "detail", "detail2", "detail3", "detail4", "detail5"]; // 누끼 7컷
 const KINDS = ["상의", "하의", "아우터", "원피스", "기타"];
 function closetId_(v) { must_(/^[A-Za-z0-9\-]{3,60}$/.test(String(v || "")), "옷 번호", "bad"); return String(v); }
 function closetRow_(me, id) { return find_("옷장", function (r, get) { return get("회원번호") === me.id && get("옷번호") === id; }); }

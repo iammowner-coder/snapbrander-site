@@ -141,3 +141,13 @@ test("내 옷장: 올린 뒤 저장해야 보이고, 본인만, 지운 번호는
   g.no({ action: "closet_save", session: a, item }, "gone");
   assert.equal(put(a, "front").code, "gone");
 });
+test("내 옷장: 누끼 7컷을 모두 저장한다", () => {
+  const g = setup(), a = g.join("a@a.com");
+  const sides = ["front", "back", "detail", "detail2", "detail3", "detail4", "detail5"];
+  const item = { id: "cl-abc-7", name: "긴팔", kind: "상의", color: "회색", season: "", sent: false, at: 1, mod: 2, sides };
+  for (const side of sides) g.ok({ action: "closet_photo", session: a, id: item.id, side, mime: "image/png", data: PNG });
+  g.ok({ action: "closet_save", session: a, item });
+  assert.deepEqual(g.ok({ action: "closet", session: a }).items, [item]);
+  assert.equal(g.ok({ action: "closet_file", session: a, id: item.id, side: "detail5" }).data, PNG);
+  g.no({ action: "closet_photo", session: a, id: item.id, side: "detail6", mime: "image/png", data: PNG }, "bad");
+});

@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="../base.css?v=20261213n" />
   <link rel="stylesheet" href="upload.css?v=20261223c" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
-  <link rel="stylesheet" href="../snap.css?v=20261228g" />
+  <link rel="stylesheet" href="../snap.css?v=20261229g" />
   <script src="../assets/account/auth.js?v=20261229a" data-require></script>
 </head>
 <body class="has-steps">
@@ -356,7 +356,7 @@
   <footer id="site-footer" class="footer"></footer>
 
   <input type="file" id="file" accept="image/*" hidden />
-  <input type="file" id="regFile" accept="image/*,.heic,.heif" hidden />
+  <input type="file" id="regFile" accept="image/*,.heic,.heif" multiple hidden />
   <div class="rs" id="resume" hidden role="dialog" aria-modal="true" aria-labelledby="rsTitle">
     <div class="rs-dim" data-rs="close"></div>
     <div class="rs-box">
@@ -373,7 +373,7 @@
     <div class="reg-bg" data-reg-close></div>
     <div class="reg-box" role="dialog" aria-modal="true" aria-labelledby="regTitle">
       <div class="reg-head"><h2 id="regTitle">누끼 등록</h2><button type="button" class="reg-x" data-reg-close aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-      <p class="reg-sub">옷 한 벌씩 올려요. 정면 한 장만 있어도 돼요.</p>
+      <p class="reg-sub">옷 한 벌씩 올려요. 누끼 7컷까지, 여러 장을 한 번에 골라도 돼요. 정면 한 장만 있어도 돼요.</p>
       <div class="reg-body" id="regBody"></div>
       <div class="reg-foot"><button type="button" class="btn btn-gray" data-reg-close>취소</button><button type="button" class="btn" id="regSave">내 옷장에 넣기</button></div>
     </div>
@@ -384,8 +384,8 @@
   <script src="drawings.js?v=20261223"></script>
   <script src="../pricing.js?v=20261210k"></script>
   <script src="drafts.js?v=20261229a"></script>
-  <script src="closet-sync.js?v=20261229c"></script>
-  <script src="look.js?v=20261229c"></script>
+  <script src="closet-sync.js?v=20261229g"></script>
+  <script src="look.js?v=20261229g"></script>
   <script src="product.js?v=20261229a"></script>
   <script src="upload.js?v=20261229c"></script>
 <script src="../chatbot.js?v=20261228i" data-root="../" defer></script>
