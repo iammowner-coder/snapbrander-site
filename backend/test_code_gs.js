@@ -36,10 +36,10 @@ test("가입·로그인: 4자리 번호, 비밀번호 확인, 원문·열쇠는 
   g.no({ action: "login", email: "b@a.com", pwKey: "abc" }, "bad");
   g.wait(61e3); g.no({ action: "code", email: "b@a.com" }, "used");
 });
-test("인증번호 3번 틀리면 막힘, 로그인 5번 틀리면 15분 막힘", () => {
+test("인증번호 7번 틀리면 막힘, 로그인 5번 틀리면 15분 막힘", () => {
   const g = setup(); g.wait(61e3); g.ok({ action: "code", email: "c@a.com" });
   const right = g.code("c@a.com"), body = { action: "signup", email: "c@a.com", pwKey: key("p"), brand: "b", agree: { terms: true, privacy: true } };
-  for (let i = 0; i < 3; i++) g.no({ ...body, code: right === "0000" ? "1111" : "0000" }, "wrong");
+  for (let i = 0; i < 7; i++) g.no({ ...body, code: right === "0000" ? "1111" : "0000" }, "wrong");
   g.no({ ...body, code: right }, "expired");
   g.join("d@a.com");
   for (let i = 0; i < 5; i++) g.no({ action: "login", email: "d@a.com", pwKey: key("no") }, "wrong");
@@ -110,4 +110,27 @@ test("setup 여러 번: 기존 줄 유지, 새 칸은 뒤에, 자동 실행은 �
   g.run("setup"); g.run("setup");
   assert.equal(g.table("주문")[0]["내 메모"], "메모"); assert.equal(g.db.sheets.주문.rows[0][3], "내 메모");
   assert.deepEqual(g.triggers, ["onStatusChange", "daily"]);
+});
+test("내 옷장: 올린 뒤 저장해야 보이고, 본인만, 지운 번호는 알려 주고 되살리지 않음", () => {
+  const g = setup(), a = g.join("a@a.com"), b = g.join("b@a.com");
+  const item = { id: "cl-abc-1", name: "패딩", kind: "아우터", color: "검정", season: "27 FW", sent: false, at: 1, mod: 2, sides: ["front", "back"] };
+  const put = (session, side) => g.post({ action: "closet_photo", session, id: item.id, side, mime: "image/png", data: PNG });
+  g.no({ action: "closet" }, "login");
+  assert.ok(put(a, "front").ok);
+  assert.equal(g.ok({ action: "closet", session: a }).items.length, 0);
+  g.no({ action: "closet_save", session: a, item }, "bad");
+  assert.ok(put(a, "back").ok); assert.ok(put(a, "back").ok);
+  g.ok({ action: "closet_save", session: a, item });
+  const list = g.ok({ action: "closet", session: a }).items;
+  assert.deepEqual(list, [item]);
+  assert.equal(g.ok({ action: "closet_file", session: a, id: item.id, side: "back" }).data, PNG);
+  g.no({ action: "closet_file", session: b, id: item.id, side: "front" }, "gone");
+  assert.equal(g.ok({ action: "closet", session: b }).items.length, 0);
+  g.ok({ action: "closet_save", session: a, item: { ...item, name: "패딩 조끼", mod: 3, sides: ["front"] } });
+  assert.equal(g.ok({ action: "closet", session: a }).items[0].name, "패딩 조끼");
+  g.no({ action: "closet_file", session: a, id: item.id, side: "back" }, "gone");
+  g.ok({ action: "closet_delete", session: a, id: item.id });
+  assert.deepEqual(g.ok({ action: "closet", session: a }), { ok: true, items: [], gone: [item.id] });
+  g.no({ action: "closet_save", session: a, item }, "gone");
+  assert.equal(put(a, "front").code, "gone");
 });

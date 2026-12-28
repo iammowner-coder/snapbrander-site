@@ -10,7 +10,7 @@ window.TB_API = {
   // 주소 바꾸기는 내 컴퓨터(localhost)에서만 허용 (공개 사이트에서 링크로 다른 서버를 넣지 못하게)
   if (local && q.get("api")) TB_API.url = q.get("api");
   TB_API.test = q.get("test") === "1";
-  const NEEDS = ["me", "orders", "create", "logout", "inquiry"]; // 로그인 열쇠를 함께 보내는 요청
+  const NEEDS = ["me", "orders", "create", "logout", "inquiry", "closet", "closet_photo", "closet_save", "closet_delete", "closet_file"]; // 로그인 열쇠를 함께 보내는 요청
   TB_API.post = async function (body) {
     const me = window.SBAuth && SBAuth.get();
     if (me && NEEDS.includes(body.action)) body = { session: me.session, ...body };

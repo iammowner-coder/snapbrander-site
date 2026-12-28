@@ -31,15 +31,21 @@
     $("mpRecords").innerHTML = rows.length ? `<div class="mp-wrap"><table class="mp-table"><thead><tr><th>접수일</th><th>상품</th><th>신청 번호</th><th>상태</th></tr></thead><tbody>${rows.map((r) => `<tr>${r.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : empty("아직 신청 내역이 없어요.");
   }
 
-  function closet() { // 내 옷장은 이 기기의 브라우저에 저장돼 있다
-    const note = `<p class="mp-empty">내 옷장은 지금 이 기기에만 저장돼요. <a href="../upload/?start=own">누끼 등록하기</a></p>`;
+  function closet() { // 이 기기의 복사본을 먼저 보여 주고 계정과 맞춘다
+    const note = `<p class="mp-empty">내 옷장은 내 계정에 저장돼요. <a href="../upload/?start=own">누끼 등록하기</a></p>`;
+    let db = null, synced = false;
     const show = (rows) => {
       $("mpCloset").innerHTML = (rows.length ? `<div class="mp-closet">${rows.map((c) => `<figure>${c.files?.front ? `<img src="${URL.createObjectURL(c.files.front)}" alt="">` : ""}<figcaption><b>${esc(c.name)}</b><br>${esc([c.kind, c.color, c.season].filter(Boolean).join(" · "))}</figcaption></figure>`).join("")}</div>` : "") + note;
     };
     try {
       const r = indexedDB.open("tobebrander-drafts" + SBAuth.space(), 2);
       r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains("garments")) d.createObjectStore("garments", { keyPath: "id" }); if (!d.objectStoreNames.contains("closet")) d.createObjectStore("closet", { keyPath: "id" }); };
-      r.onsuccess = () => { const q = r.result.transaction("closet").objectStore("closet").getAll(); q.onsuccess = () => show(q.result || []); q.onerror = () => show([]); };
+      const list = () => { const q = db.transaction("closet").objectStore("closet").getAll(); q.onsuccess = () => show((q.result || []).sort((a, b) => a.at - b.at)); q.onerror = () => show([]); };
+      r.onsuccess = () => {
+        db = r.result; list();
+        if (synced) return; synced = true;
+        SBCloset.sync(db).then((changed) => { if (changed) list(); }).catch(() => { $("mpCloset").insertAdjacentHTML("beforeend", `<p class="mp-empty">옷장을 계정과 맞추지 못했어요. 새로고침해 주세요.</p>`); });
+      };
       r.onerror = () => show([]);
     } catch { show([]); }
   }

@@ -1,7 +1,7 @@
 // 신청 시작점 · 내 옷장 · 컷별 조합
 // upload.js 보다 먼저 읽히고, 함수 안에서만 upload.js 의 값(LIST, $, esc, won, go …)을 쓴다
 //  - 시작점: 누끼컷도 필요해요(패키지 / 누끼컷만) · 누끼컷은 이미 있어요(내 옷장)
-//  - 내 옷장: 브랜드가 이미 가진 누끼를 옷 한 벌씩 등록 (이 기기에 저장)
+//  - 내 옷장: 브랜드가 이미 가진 누끼를 옷 한 벌씩 등록 (계정에 저장, closet-sync.js)
 //  - 컷별 조합: 컨셉샷 컷마다, 숏폼 편마다 입힐 옷(맡긴 옷 + 내 옷장)과 요청을 적는다
 
 const LK_KINDS = ["상의", "하의", "아우터", "원피스", "기타"];
@@ -44,6 +44,15 @@ async function lkLoadCloset() {
 function lkMakeUrls(it) {
   lkUrls[it.id] = {};
   for (const [side] of LK_SIDES) if (it.files[side]) lkUrls[it.id][side] = URL.createObjectURL(it.files[side]);
+}
+// 계정의 옷장과 맞추고, 바뀐 것이 있으면 지금 보는 화면을 다시 그린다
+async function lkAccountSync() {
+  try {
+    if (!(await SBCloset.sync(db))) return;
+    Object.values(lkUrls).forEach((u) => Object.values(u).forEach((v) => URL.revokeObjectURL(v))); lkUrls = {};
+    await lkLoadCloset();
+    if (screen === 7) prRenderHub(); else if (screen === 8) prRender(); else if (screen === 1) renderList();
+  } catch (e) { console.warn("내 옷장 저장 실패", e); }
 }
 function lkPut(it) { return db ? Drafts.run(db, "readwrite", (store) => store.put(it), "closet").catch(() => {}) : Promise.resolve(); }
 function lkDel(id) { return db ? Drafts.run(db, "readwrite", (store) => store.delete(id), "closet").catch(() => {}) : Promise.resolve(); }
@@ -110,7 +119,7 @@ function lkRenderCloset() {
       <button type="button" class="btn cl-bannerbtn" data-reg-open>누끼 등록하기 ${LK_ICON.arrow}</button></div>
     ${lkCloset.length ? `<p class="cl-note">이번 신청에 쓸 옷을 눌러 골라 주세요 · <b>${used}벌</b> 골랐어요</p><div class="cl-grid">${lkCloset.map(lkClosetCard).join("")}</div>`
       : '<p class="cl-empty">아직 등록한 누끼가 없어요. 옷 한 벌씩, 정면 누끼 한 장만 있어도 등록할 수 있어요.</p>'}
-    <p class="cl-local">내 옷장은 지금 이 기기(브라우저)에 저장돼요.</p>`;
+    <p class="cl-local">내 옷장은 내 계정에 저장돼서 다른 기기에서도 보여요.</p>`;
 }
 async function lkClosetClick(e) {
   if (e.target.closest("[data-reg-open]")) { lkRegOpen(); return; }
@@ -123,7 +132,7 @@ async function lkClosetClick(e) {
     lkCloset = lkCloset.filter((x) => x !== it);
     Object.values(lkUrls[it.id] || {}).forEach((u) => URL.revokeObjectURL(u)); delete lkUrls[it.id];
     lkPlanDrop("c:" + it.id);
-    await lkDel(it.id); renderList();
+    SBCloset.remove(it.id); await lkDel(it.id); renderList(); lkAccountSync();
   }
 }
 
@@ -192,12 +201,13 @@ async function lkRegSave() {
   r.name = r.name.replace(/\s+/g, " ").trim(); r.color = r.color.trim(); r.season = r.season.trim();
   const bad = !r.files.front ? "정면 누끼를 올려 주세요." : !r.name ? "옷 이름을 적어 주세요." : !r.kind ? "옷 종류를 골라 주세요." : "";
   if (bad) { $("#regMsg").textContent = bad; return; }
-  const item = { id: r.id, name: r.name, kind: r.kind, color: r.color, season: r.season, files: { front: r.files.front, back: r.files.back || null, detail: r.files.detail || null }, use: true, sent: r.edit ? r.sent && !r.changed : false, at: r.at };
+  const item = { id: r.id, name: r.name, kind: r.kind, color: r.color, season: r.season, files: { front: r.files.front, back: r.files.back || null, detail: r.files.detail || null }, use: true, sent: r.edit ? r.sent && !r.changed : false, at: r.at, mod: Date.now(), synced: false };
   const old = lkCloset.find((x) => x.id === item.id);
   if (old) { Object.entries(lkUrls[old.id] || {}).forEach(([s, u]) => { if (!Object.values(r.urls).includes(u)) URL.revokeObjectURL(u); }); lkCloset[lkCloset.indexOf(old)] = item; }
   else lkCloset.push(item);
   lkUrls[item.id] = { ...r.urls };
   await lkPut(item);
+  lkAccountSync();
   const ctx = lkRegCtx;
   lkReg = null; $("#reg").hidden = true; document.body.classList.remove("reg-on");
   if (ctx) { // 컷 고르기에서 열었으면 그 컷에 바로 담는다
@@ -369,7 +379,8 @@ function lkClosetOrder(f, items, bundleNote) {
   return { draftId: "closet", closetIds: items.map((x) => x.id), meta, items: files, orderId: null, token: null, finished: false };
 }
 async function lkAfterSend(o) { // 보낸 내 옷장 누끼는 "확인 중"으로 남긴다
-  for (const id of o.closetIds || []) { const it = lkCloset.find((x) => x.id === id); if (it) { it.sent = true; await lkPut(it); } }
+  for (const id of o.closetIds || []) { const it = lkCloset.find((x) => x.id === id); if (it) { Object.assign(it, { sent: true, mod: Date.now(), synced: false }); await lkPut(it); } }
+  lkAccountSync();
 }
 function lkResetPlan() { lkPlan = { concept: [], video: [] }; lkOpen = null; lkSave(); }
 

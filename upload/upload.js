@@ -3,7 +3,7 @@ const C = window.UPLOAD_CONFIG, D = window.DRAWINGS, API = window.TB_API;
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const MAX_EMPH = 3, MAX_ADD = 3, K = 20; // 강조 최대 개수, 부위 추가 최대 개수, 카테고리 데이터가 적을 때 대분류 비중에 기대는 정도
-const MAX_FILE = 50 * 1024 * 1024, SHRINK_OVER = 25 * 1024 * 1024; // 받는 최대 크기, 이보다 크면 줄여서 보냄
+const MAX_FILE = 30 * 1024 * 1024, SHRINK_OVER = 25 * 1024 * 1024; // 받는 최대 크기, 이보다 크면 줄여서 보냄
 const won = (n) => n.toLocaleString("ko-KR") + "원";
 const TEST = API.test; // ?test=1 이면 테스트 신청 (시트·폴더에 테스트로 표시)
 let LIST = [], editing = null, db = null, testFilling = false;
@@ -306,9 +306,8 @@ $("#file").onchange = (e) => {
   const f = e.target.files[0]; e.target.value = ""; if (!f || !pending || testFilling || screen !== 2) return;
   const okType = /^image\//.test(f.type) || /\.(heic|heif|jpe?g|png|webp)$/i.test(f.name);
   if (!okType) { alert("사진 파일(jpg·png·heic·webp)만 올릴 수 있어요."); pending = null; return; }
-  if (f.size > MAX_FILE) { alert("사진 1장은 50MB까지 올릴 수 있어요."); pending = null; return; }
-  if (f.size > 30 * 1024 * 1024 && !/\.(jpe?g|png|webp)$/i.test(f.name) && !/^image\/(jpeg|png|webp)$/.test(f.type)) { alert("30MB가 넘는 HEIC 사진은 올릴 수 없어요. JPG로 바꾸거나 더 낮은 화질로 찍어 주세요."); pending = null; return; }
-  if (countPhotos(S) >= 200) { alert("옷 한 벌에 사진은 200장까지 올릴 수 있어요."); pending = null; return; }
+  if (f.size > MAX_FILE) { alert("사진 1장은 30MB까지 올릴 수 있어요."); pending = null; return; }
+  if (countPhotos(S) >= 200) { alert("이 옷에는 사진을 더 올릴 수 없어요."); pending = null; return; }
   const first = !S[pending].photos.length, upId = pending;
   S[pending].photos.push(URL.createObjectURL(f)); S[pending].files.push(f);
   active = slotById(pending).region ? pending : active; pending = null; render();
@@ -828,6 +827,7 @@ async function start() {
     LIST = rows.filter((g) => !g.arch).map(restore); // 보관한 신청(마이페이지)은 빼고 불러온다
     if (LIST.length) lastDraftTime = Number(LIST[LIST.length - 1].id.split("-")[0]);
     $("#draftNotice").textContent = "이 기기에만 임시저장돼요.";
+    lkAccountSync();
   } catch {
     db = null;
     storageUnavailable();

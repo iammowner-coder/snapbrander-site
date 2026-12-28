@@ -6,13 +6,13 @@
  *
  * 요청은 모두 POST, 본문은 JSON 문자열 (Content-Type 을 붙이지 않아 브라우저 사전 확인 없이 보냄)
  *   hello · code{email,purpose} · signup · login · reset · inquiry
- *   session 필요: logout · me · orders · create
+ *   session 필요: logout · me · orders · create · closet · closet_photo · closet_save · closet_delete · closet_file
  *   업로드 열쇠(token) 필요: photo · finish
  * 비밀번호 원문은 받지 않는다. 화면이 PBKDF2 로 바꾼 값(pwKey)만 받아 서버 비밀값으로 한 번 더 섞어 저장한다.
  */
 
 const CFG = {
-  VERSION: "2026-12-29a",
+  VERSION: "2026-12-29b",
   SETUP_VERSION: "3",
   ROOT_FOLDER: "tobebrander 고객데이터", // 이미 만든 폴더를 그대로 쓴다
   REAL_FOLDER: "주문",
@@ -23,10 +23,11 @@ const CFG = {
   MAX_ORDERS_PER_PAYMENT: 100, // 결제 1번에 담을 수 있는 옷 수
   MAX_CREATES_PER_HOUR: 1000, // 전체 안전 상한
   MAX_INQUIRIES_PER_HOUR: 5, // 이메일 1개당
+  MAX_CLOSET: 500, // 회원 1명의 내 옷장 옷 수
   TOKEN_HOURS: 12, // 업로드 열쇠 유효 시간
   CODE_DIGITS: 4,
   CODE_MINUTES: 10,
-  CODE_TRIES: 3, // 4자리라 적게 둔다
+  CODE_TRIES: 7,
   CODE_GAP_SECONDS: 60,
   CODES_PER_EMAIL: 8, // 6시간
   CODES_PER_HOUR: 40, // 전체
@@ -54,11 +55,13 @@ const SHEETS = {
   구성: ["주문번호", "순번", "상품코드", "입힐 옷", "비율", "길이(초)", "요청"],
   결제: ["결제번호", "신청시각", "회원번호", "이메일", "구분", "수단", "상태", "패키지", "수량", "금액", "입금 확인일", "사업자번호", "상호", "대표자", "계산서 이메일", "주소", "업태", "종목"],
   이력: ["시각", "주문번호", "상태"],
+  옷장: ["옷번호", "회원번호", "이름", "종류", "색", "시즌", "보낸 적", "폴더ID", "면", "등록시각", "수정시각", "삭제일"],
 };
 // 고객이 적은 글이 날짜·숫자로 바뀌지 않게 글자로 두는 칸
 const TEXT_COLUMNS = {
   주문: ["회원번호", "결제번호", "요청 메모"], 회원: ["회원번호", "이메일", "비밀번호값", "소금", "브랜드", "담당자", "연락처"],
   구성: ["입힐 옷", "비율", "요청"], 결제: ["결제번호", "사업자번호", "상호", "대표자", "주소", "업태", "종목"], 문의: ["연락처", "수량"],
+  옷장: ["옷번호", "회원번호", "이름", "종류", "색", "시즌", "면"],
 };
 
 // ---------- 처음 한 번, 그리고 시트 구성이 바뀐 버전 ----------
@@ -107,7 +110,7 @@ function hello_() {
 function doPost(e) {
   try {
     const req = JSON.parse((e && e.postData && e.postData.contents) || "{}");
-    const actions = { hello: hello_, code: code_, signup: signup_, login: login_, reset: reset_, logout: logout_, me: me_, orders: orders_, create: create_, photo: photo_, finish: finish_, inquiry: inquiry_ };
+    const actions = { hello: hello_, code: code_, signup: signup_, login: login_, reset: reset_, logout: logout_, me: me_, orders: orders_, closet: closet_, closet_photo: closetPhoto_, closet_save: closetSave_, closet_delete: closetDelete_, closet_file: closetFile_, create: create_, photo: photo_, finish: finish_, inquiry: inquiry_ };
     must_(Object.prototype.hasOwnProperty.call(actions, req.action), "알 수 없는 요청이에요", "bad");
     must_(req.action === "hello" || hello_().ready, "서버를 준비하고 있어요. 잠시 후 다시 시도해 주세요", "wait");
     return json_(actions[req.action](req));
@@ -275,6 +278,83 @@ function orders_(req) {
   return { ok: true, orders: orders.slice(0, 500), inquiries: inquiries.slice(0, 100) };
 }
 
+// ---------- 내 옷장 ----------
+// 사진을 면마다 올린 뒤(closet_photo) 정보를 저장한다(closet_save). 저장된 옷만 목록에 나온다
+const SIDES = ["front", "back", "detail"];
+const KINDS = ["상의", "하의", "아우터", "원피스", "기타"];
+function closetId_(v) { must_(/^[A-Za-z0-9\-]{3,60}$/.test(String(v || "")), "옷 번호", "bad"); return String(v); }
+function closetRow_(me, id) { return find_("옷장", function (r, get) { return get("회원번호") === me.id && get("옷번호") === id; }); }
+function closetFolder_(me, id) { return folderIn_(folderIn_(folderIn_(rootFolder_(), "옷장"), me.id), id); }
+function sideFiles_(folder, side) { const out = [], it = folder.getFiles(); while (it.hasNext()) { const f = it.next(); if (f.getName().split(".")[0] === side) out.push(f); } return out; }
+function closet_(req) {
+  const me = session_(req.session), t = table_("옷장"), c = t.col, items = [], gone = [];
+  t.rows.forEach(function (r) {
+    if (r[c("회원번호")] !== me.id) return;
+    if (r[c("삭제일")]) return gone.push(String(r[c("옷번호")]));
+    items.push({ id: String(r[c("옷번호")]), name: String(r[c("이름")]), kind: String(r[c("종류")]), color: String(r[c("색")]), season: String(r[c("시즌")]),
+      sent: r[c("보낸 적")] === "예", at: Number(r[c("등록시각")]) || 0, mod: Number(r[c("수정시각")]) || 0, sides: String(r[c("면")]).split(" ").filter(String) });
+  });
+  return { ok: true, items: items, gone: gone };
+}
+function closetPhoto_(req) {
+  const me = session_(req.session), id = closetId_(req.id), side = req.side;
+  must_(SIDES.indexOf(side) >= 0, "사진 면", "bad");
+  must_(/^image\/(jpeg|png|webp|heic|heif)$/.test(req.mime || ""), "사진 형식(jpg·png·webp·heic)", "bad");
+  const bytes = Utilities.base64Decode(req.data || "");
+  must_(bytes.length > 0 && bytes.length <= CFG.MAX_PHOTO_BYTES, "사진 크기(30MB 이하)", "bad");
+  return locked_(function () {
+    const row = closetRow_(me, id);
+    must_(!row || !row.get("삭제일"), "지운 옷이에요", "gone");
+    if (!row) must_(table_("옷장").rows.filter(function (r) { return r[1] === me.id; }).length < CFG.MAX_CLOSET, "옷장이 가득 찼어요. 안 쓰는 옷을 지워 주세요", "full");
+    const folder = closetFolder_(me, id);
+    const old = sideFiles_(folder, side);
+    folder.createFile(Utilities.newBlob(bytes, req.mime, side + "." + req.mime.split("/")[1]));
+    old.forEach(function (f) { f.setTrashed(true); });
+    return { ok: true };
+  });
+}
+function closetSave_(req) {
+  const me = session_(req.session), it = req.item || {}, id = closetId_(it.id);
+  must_(clean_(it.name, 30), "옷 이름", "bad");
+  must_(KINDS.indexOf(it.kind) >= 0, "옷 종류", "bad");
+  const sides = SIDES.filter(function (s) { return (it.sides || []).indexOf(s) >= 0; });
+  must_(sides.indexOf("front") >= 0, "정면 사진", "bad");
+  return locked_(function () {
+    const row = closetRow_(me, id);
+    must_(!row || !row.get("삭제일"), "지운 옷이에요", "gone");
+    const folder = closetFolder_(me, id);
+    sides.forEach(function (s) { must_(sideFiles_(folder, s).length, "사진이 아직 올라오지 않았어요", "bad"); });
+    SIDES.forEach(function (s) { if (sides.indexOf(s) < 0) sideFiles_(folder, s).forEach(function (f) { f.setTrashed(true); }); });
+    const mod = Number(it.mod) || Date.now();
+    const values = [id, me.id, clean_(it.name, 30), it.kind, clean_(it.color, 30), clean_(it.season, 12), it.sent ? "예" : "", folder.getId(), sides.join(" "), Number(it.at) || mod, mod, ""];
+    if (!row) append_("옷장", values);
+    else SHEETS.옷장.forEach(function (h, i) { row.set(h, values[i]); });
+    return { ok: true };
+  });
+}
+function closetDelete_(req) {
+  const me = session_(req.session), id = closetId_(req.id);
+  return locked_(function () {
+    const row = closetRow_(me, id);
+    // 서버에 없던 옷도 '지웠다'고 적어 둔다 (다른 기기가 다시 올리지 않게)
+    if (!row) append_("옷장", [id, me.id, "", "", "", "", "", "", "", "", "", new Date()]);
+    else if (!row.get("삭제일")) {
+      row.set("삭제일", new Date());
+      const files = closetFolder_(me, id).getFiles(); // 휴지통으로 (30일 안에는 되살릴 수 있음)
+      while (files.hasNext()) files.next().setTrashed(true);
+    }
+    return { ok: true };
+  });
+}
+function closetFile_(req) {
+  const me = session_(req.session), id = closetId_(req.id), row = closetRow_(me, id);
+  must_(row && !row.get("삭제일") && SIDES.indexOf(req.side) >= 0, "옷을 찾지 못했어요", "gone");
+  const files = sideFiles_(closetFolder_(me, id), req.side);
+  must_(files.length, "사진을 찾지 못했어요", "gone");
+  const blob = files[files.length - 1].getBlob();
+  return { ok: true, mime: blob.getContentType(), data: Utilities.base64Encode(blob.getBytes()) };
+}
+
 // ---------- 신청 시작 ----------
 function create_(req) {
   const me = session_(req.session), o = req.order || {};
@@ -284,7 +364,7 @@ function create_(req) {
   must_(o.category && o.category.name, "카테고리", "bad");
   must_(Object.prototype.hasOwnProperty.call(PRODUCT_NAMES, o.package), "패키지", "bad");
   const expected = Number(o.photoCount) || 0;
-  must_(expected > 0 && expected <= CFG.MAX_PHOTOS, "사진 수(1~" + CFG.MAX_PHOTOS + "장)", "bad");
+  must_(expected > 0 && expected <= CFG.MAX_PHOTOS, "사진이 너무 많아요. 나눠서 신청해 주세요", "bad");
   const test = o.test === true;
   const pay = o.payment || {}, payId = String(pay.at || o.requestKey || Utilities.getUuid()).replace(/[^0-9A-Za-z:.\-]/g, "").slice(0, 60);
   const product = String(o.product || (o.package === "content" ? "video" : o.package));
@@ -329,9 +409,9 @@ function create_(req) {
 function limit_(me, payId) {
   const cache = CacheService.getScriptCache(), hour = stamp_("yyMMddHH");
   const key = "rp_" + hour + me.id, used = JSON.parse(cache.get(key) || "{}");
-  if (!used[payId]) must_(Object.keys(used).length < CFG.MAX_PAYMENTS_PER_HOUR, "1시간에 신청할 수 있는 횟수를 넘었어요. 잠시 후 다시 시도해 주세요", "wait");
+  if (!used[payId]) must_(Object.keys(used).length < CFG.MAX_PAYMENTS_PER_HOUR, "신청이 잠시 몰렸어요. 잠시 후 다시 시도해 주세요", "wait");
   used[payId] = (used[payId] || 0) + 1;
-  must_(used[payId] <= CFG.MAX_ORDERS_PER_PAYMENT, "한 번에 " + CFG.MAX_ORDERS_PER_PAYMENT + "벌까지 신청할 수 있어요", "full");
+  must_(used[payId] <= CFG.MAX_ORDERS_PER_PAYMENT, "한 번에 신청할 수 있는 양을 넘었어요. 나눠서 신청해 주세요", "full");
   const all = Number(cache.get("rl_" + hour) || 0) + 1;
   must_(all <= CFG.MAX_CREATES_PER_HOUR, "지금 신청이 많아요. 잠시 후 다시 시도해 주세요", "wait");
   cache.put(key, JSON.stringify(used), 3600);
