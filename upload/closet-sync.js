@@ -11,9 +11,40 @@ const SBCloset = (() => {
   const base64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
   const mimeOf = (f) => f.type || (/\.heif$/i.test(f.name || "") ? "image/heif" : /\.heic$/i.test(f.name || "") ? "image/heic" : "image/jpeg");
 
+  // 올리는 동안 화면 위에 장수를 보여 주고, 창을 닫거나 옮기면 한 번 말린다
+  let busy = false, done = 0, total = 0, box = null, timer = 0;
+  const warn = (e) => { e.preventDefault(); e.returnValue = ""; };
+  function show(title, text, retry) {
+    clearTimeout(timer);
+    if (!box) {
+      box = document.createElement("div");
+      box.setAttribute("role", "status");
+      box.style.cssText = "position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:10000;box-sizing:border-box;width:min(360px,calc(100vw - 32px));padding:12px 16px;background:#0B0B0C;color:#fff;font-size:13px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.18)";
+      box.innerHTML = '<b></b><div></div><progress style="display:block;width:100%;height:4px;margin-top:8px"></progress><button type="button" style="margin-top:8px;padding:6px 12px;border:1px solid #fff;background:none;color:#fff;font:inherit;cursor:pointer">다시 시도</button>';
+      document.body.appendChild(box);
+    }
+    const [b, d, bar, btn] = box.children;
+    b.textContent = title; d.textContent = text;
+    bar.hidden = !busy; bar.style.display = busy ? "block" : "none"; bar.max = total || 1; bar.value = done;
+    btn.hidden = !retry; btn.onclick = retry || null;
+    box.hidden = false;
+  }
+  const progress = () => show(`내 옷장에 저장 중 ${done} / ${total}장`, "끝날 때까지 이 창을 닫거나 옮기지 마세요. 몇 분 걸릴 수 있어요.");
+  function begin(n) { if (!n) return; busy = true; done = 0; total = n; addEventListener("beforeunload", warn); progress(); }
+  function end(failed, retry) {
+    if (!busy) return;
+    busy = false; removeEventListener("beforeunload", warn);
+    if (failed) return show("저장을 다 마치지 못했어요", "이 기기에는 남아 있어요. 다시 시도해 주세요.", retry);
+    show("내 옷장에 저장했어요", `${total}장을 올렸어요.`);
+    timer = setTimeout(() => { box.hidden = true; }, 4000);
+  }
+
   async function push(db, it) {
     const sides = SIDES.filter((s) => it.files[s]), mod = it.mod || it.at || Date.now();
-    for (const side of sides) await TB_API.post({ action: "closet_photo", id: it.id, side, mime: mimeOf(it.files[side]), data: await base64(it.files[side]) });
+    for (const side of sides) {
+      await TB_API.post({ action: "closet_photo", id: it.id, side, mime: mimeOf(it.files[side]), data: await base64(it.files[side]) });
+      done++; progress();
+    }
     await TB_API.post({ action: "closet_save", item: { id: it.id, name: it.name, kind: it.kind, color: it.color, season: it.season, sent: !!it.sent, at: it.at, mod, sides } });
     const now = await run(db, "readonly", (s) => s.get(it.id));
     if (now && (now.mod || now.at) <= mod) await run(db, "readwrite", (s) => s.put({ ...now, mod, synced: true })); // 올리는 사이에 고쳤으면 다음에 다시
@@ -44,13 +75,16 @@ const SBCloset = (() => {
       const l = local.get(r.id);
       if (!deleting.includes(r.id) && (!l || (l.synced && r.mod > (l.mod || l.at || 0)))) await one(async () => { await pull(db, r, l); changed = true; });
     }
-    for (const it of local.values()) if (!it.synced) await one(() => push(db, it));
+    const waiting = [...local.values()].filter((it) => !it.synced);
+    begin(waiting.reduce((n, it) => n + SIDES.filter((s) => it.files[s]).length, 0));
+    for (const it of waiting) await one(() => push(db, it));
+    end(!!error, () => { box.hidden = true; api.sync(db).catch(() => {}); });
     if (error) throw error;
     return changed;
   }
   let chain = Promise.resolve();
   const on = () => !!(window.SBAuth && SBAuth.get() && window.TB_API && TB_API.url && !TB_API.test);
-  return {
+  const api = {
     on,
     // 한 번에 하나씩. 바뀐 것이 있으면 true
     sync(db) {
@@ -61,4 +95,5 @@ const SBCloset = (() => {
     },
     remove(id) { if (window.SBAuth && SBAuth.get()) goneWrite([...new Set([...goneRead(), id])]); },
   };
+  return api;
 })();
