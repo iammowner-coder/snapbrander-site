@@ -11,39 +11,50 @@ const SBCloset = (() => {
   const base64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
   const mimeOf = (f) => f.type || (/\.heif$/i.test(f.name || "") ? "image/heif" : /\.heic$/i.test(f.name || "") ? "image/heic" : "image/jpeg");
 
-  // 올리는 동안 화면 위에 장수를 보여 주고, 창을 닫거나 옮기면 한 번 말린다
-  let busy = false, done = 0, total = 0, box = null, timer = 0;
+  // 올리는 동안: 등록 직후에는 가운데 창(sheet), 다른 일을 하면 구석의 작은 표시. 창을 닫거나 옮기면 한 번 말린다
+  let busy = false, waiting = false, failed = false, done = 0, total = 0, again = null, next = null, box = null, veil = null, timer = 0;
   const warn = (e) => { e.preventDefault(); e.returnValue = ""; };
-  function show(title, text, retry) {
-    clearTimeout(timer);
+  const state = () => ({ busy: busy || waiting, done, total, failed });
+  function el(cls, html) { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; d.hidden = true; document.body.appendChild(d); return d; }
+  function paint() {
+    removeEventListener("beforeunload", warn);
+    if (busy || waiting) addEventListener("beforeunload", warn);
     if (!box) {
-      box = document.createElement("div");
-      box.setAttribute("role", "status");
-      box.style.cssText = "position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:10000;box-sizing:border-box;width:min(360px,calc(100vw - 32px));padding:12px 16px;background:#0B0B0C;color:#fff;font-size:13px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.18)";
-      box.innerHTML = '<b></b><div></div><progress style="display:block;width:100%;height:4px;margin-top:8px"></progress><button type="button" style="margin-top:8px;padding:6px 12px;border:1px solid #fff;background:none;color:#fff;font:inherit;cursor:pointer">다시 시도</button>';
-      document.body.appendChild(box);
+      const body = '<p class="up-title" role="status"></p><progress></progress><p class="up-note"></p><div class="up-btns"></div>';
+      box = el("up-float", body);
+      veil = el("up-veil", `<div class="up-sheet" role="dialog" aria-modal="true" aria-label="옷장 업로드">${body}</div>`);
     }
-    const [b, d, bar, btn] = box.children;
-    b.textContent = title; d.textContent = text;
-    bar.hidden = !busy; bar.style.display = busy ? "block" : "none"; bar.max = total || 1; bar.value = done;
-    btn.hidden = !retry; btn.onclick = retry || null;
-    box.hidden = false;
+    const sheet = next !== null, over = !busy && !waiting;
+    veil.hidden = !sheet;
+    box.hidden = sheet || (over && !failed && !total);
+    const root = sheet ? veil.firstChild : box, [title, bar, note, btns] = root.children;
+    title.textContent = failed ? "업로드를 다 마치지 못했어요" : over ? "내 옷장에 저장했어요" : total ? `옷장 업로드 진행 중 (${done}/${total})` : "옷장 업로드를 준비하고 있어요";
+    bar.hidden = over; if (total) { bar.max = total; bar.value = done; } else bar.removeAttribute("value");
+    note.textContent = failed ? "이 기기에는 남아 있어요. 다시 시도해 주세요." : over ? `${total}장을 올렸어요.` : "업로드가 끝날 때까지 웹사이트를 나가지 말아 주세요.";
+    btns.textContent = "";
+    const add = (label, cls, on) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = label; b.onclick = on; btns.appendChild(b); };
+    if (failed) add("다시 시도", "btn", () => { failed = false; again?.(); });
+    if (sheet) {
+      add(over && !failed ? "다음 단계 진행하기" : "업로드 기다리면서 다음 단계 진행하기", "btn", () => { const go = next; next = null; paint(); go(); });
+      add("닫기", "up-link", () => { next = null; paint(); });
+    }
+    dispatchEvent(new CustomEvent("sb-closet", { detail: state() }));
   }
-  const progress = () => show(`내 옷장에 저장 중 ${done} / ${total}장`, "끝날 때까지 이 창을 닫거나 옮기지 마세요. 몇 분 걸릴 수 있어요.");
-  function begin(n) { if (!n) return; busy = true; done = 0; total = n; addEventListener("beforeunload", warn); progress(); }
-  function end(failed, retry) {
-    if (!busy) return;
-    busy = false; removeEventListener("beforeunload", warn);
-    if (failed) return show("저장을 다 마치지 못했어요", "이 기기에는 남아 있어요. 다시 시도해 주세요.", retry);
-    show("내 옷장에 저장했어요", `${total}장을 올렸어요.`);
-    timer = setTimeout(() => { box.hidden = true; }, 4000);
-  }
+  function hideLater() { clearTimeout(timer); timer = setTimeout(() => { if (!busy && !waiting && !failed) { total = 0; paint(); } }, 4000); }
+  function begin(n) { if (!n) return; clearTimeout(timer); busy = true; failed = false; done = 0; total = n; paint(); }
+  function end(bad) { if (!busy) return; busy = false; failed = bad; paint(); if (!bad) hideLater(); }
+
+  const sig = (f) => `${f.size}:${f.lastModified || 0}`;
+  const marks = (files) => Object.fromEntries(SIDES.filter((s) => files[s]).map((s) => [s, sig(files[s])]));
+  const todo = (it) => SIDES.filter((s) => it.files[s] && it.up?.[s] !== sig(it.files[s]));
 
   async function push(db, it) {
     const sides = SIDES.filter((s) => it.files[s]), mod = it.mod || it.at || Date.now();
-    for (const side of sides) {
+    for (const side of todo(it)) { // 바뀌지 않은 사진은 다시 올리지 않고, 끊기면 남은 것부터
       await TB_API.post({ action: "closet_photo", id: it.id, side, mime: mimeOf(it.files[side]), data: await base64(it.files[side]) });
-      done++; progress();
+      const cur = await run(db, "readonly", (s) => s.get(it.id));
+      if (cur) await run(db, "readwrite", (s) => s.put({ ...cur, up: { ...cur.up, [side]: sig(it.files[side]) } }));
+      done++; paint();
     }
     await TB_API.post({ action: "closet_save", item: { id: it.id, name: it.name, kind: it.kind, color: it.color, season: it.season, sent: !!it.sent, at: it.at, mod, sides } });
     const now = await run(db, "readonly", (s) => s.get(it.id));
@@ -57,7 +68,7 @@ const SBCloset = (() => {
       files[side] = new File([bytes], `${side}.${EXT[r.mime] || "jpg"}`, { type: r.mime });
     }
     const { sides, ...meta } = remote;
-    await run(db, "readwrite", (s) => s.put({ use: false, ...local, ...meta, files, synced: true }));
+    await run(db, "readwrite", (s) => s.put({ use: false, ...local, ...meta, files, up: marks(files), synced: true }));
   }
   async function once(db) {
     let changed = false, error = null;
@@ -75,23 +86,27 @@ const SBCloset = (() => {
       const l = local.get(r.id);
       if (!deleting.includes(r.id) && (!l || (l.synced && r.mod > (l.mod || l.at || 0)))) await one(async () => { await pull(db, r, l); changed = true; });
     }
-    const waiting = [...local.values()].filter((it) => !it.synced);
-    begin(waiting.reduce((n, it) => n + SIDES.filter((s) => it.files[s]).length, 0));
-    for (const it of waiting) await one(() => push(db, it));
-    end(!!error, () => { box.hidden = true; api.sync(db).catch(() => {}); });
+    const pending = (await run(db, "readonly", (s) => s.getAll())).filter((it) => !it.synced);
+    begin(pending.reduce((n, it) => n + todo(it).length, 0));
+    for (const it of pending) await one(() => push(db, it));
+    end(!!error);
     if (error) throw error;
     return changed;
   }
   let chain = Promise.resolve();
   const on = () => !!(window.SBAuth && SBAuth.get() && window.TB_API && TB_API.url && !TB_API.test);
   const api = {
-    on,
+    on, state, marks,
+    // 등록 직후: 진행 창을 띄운다. go 는 '다음 단계' 버튼이 할 일
+    sheet(go) { if (!on()) return; next = go; waiting = true; failed = false; done = total = 0; paint(); },
     // 한 번에 하나씩. 바뀐 것이 있으면 true
     sync(db) {
       if (!db || !on()) return Promise.resolve(false);
-      const next = chain.then(() => once(db));
-      chain = next.catch(() => {});
-      return next;
+      again = () => api.sync(db).catch(() => {});
+      const job = chain.then(() => once(db));
+      const settle = (bad) => () => { if (waiting) { waiting = false; if (bad) failed = true; paint(); if (!bad) hideLater(); } };
+      chain = job.then(settle(false), settle(true));
+      return job;
     },
     remove(id) { if (window.SBAuth && SBAuth.get()) goneWrite([...new Set([...goneRead(), id])]); },
   };

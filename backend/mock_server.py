@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8766
 DATA = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.join(ROOT, "backend", ".mock_data")
 DELAY = float(os.environ.get("MOCK_DELAY", "0.15"))  # 구글 서버의 느린 응답 흉내(초)
+BPS = float(os.environ.get("MOCK_BPS") or (sys.argv[3] if len(sys.argv) > 3 else 0))  # 올리는 속도 흉내(바이트/초)
 FAILED = {}
 LOCK = threading.Lock()
 GAS = None
@@ -57,7 +58,7 @@ class H(SimpleHTTPRequestHandler):
         q = parse_qs(url.query)
         fail = (q.get("fail") or [os.environ.get("FAIL_ONCE")])[0]
         req = json.loads(body or b"{}")
-        time.sleep(DELAY)
+        time.sleep(DELAY + (len(body) / BPS if BPS else 0))
         if req.get("action") == "photo" and fail and str((req.get("photo") or {}).get("seq")) == fail and FAILED.get(fail, 0) < 3:
             FAILED[fail] = FAILED.get(fail, 0) + 1  # 브라우저가 3번 자동 재시도하므로 3번 실패시킴
             return self.reply({"ok": False, "error": "모의 실패 (다시 보내기 시험)"})

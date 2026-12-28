@@ -757,13 +757,18 @@ async function sendAll() {
   renderDone();
 }
 async function sendPhotos(o) {
+  if (o.items.some((x) => x.closet) && SBCloset.on()) { renderSend(stage(o, "옷장 확인 중…")); await lkAccountSync(); }
   for (const it of o.items) {
     if (it.status === "done") continue;
     it.status = "sending"; renderSend(stage(o, "업로드 중…"));
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        const { data, mime, resized } = await prepare(it);
-        const r = await API.post({ action: "photo", orderId: o.orderId, token: o.token, photo: { ...it.meta, mime, resized }, data });
+        let r;
+        if (it.closet && SBCloset.on()) r = await API.post({ action: "photo", session: SBAuth.get().session, orderId: o.orderId, token: o.token, photo: it.meta, closet: it.closet });
+        else {
+          const { data, mime, resized } = await prepare(it);
+          r = await API.post({ action: "photo", orderId: o.orderId, token: o.token, photo: { ...it.meta, mime, resized }, data });
+        }
         it.status = "done"; it.name = r.name; break;
       } catch (err) {
         it.error = err.message;

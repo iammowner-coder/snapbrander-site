@@ -212,12 +212,15 @@ async function lkRegSave() {
   if (bad) { $("#regMsg").textContent = bad; return; }
   const item = { id: r.id, name: r.name, kind: r.kind, color: r.color, season: r.season, files: Object.fromEntries(LK_SIDES.map(([s]) => [s, r.files[s] || null])), use: true, sent: r.edit ? r.sent && !r.changed : false, at: r.at, mod: Date.now(), synced: false };
   const old = lkCloset.find((x) => x.id === item.id);
+  const kept = db ? await Drafts.run(db, "readonly", (s) => s.get(item.id), "closet").catch(() => null) : null;
+  if (kept) item.up = kept.synced && !kept.up ? SBCloset.marks(kept.files) : kept.up;
   if (old) { Object.entries(lkUrls[old.id] || {}).forEach(([s, u]) => { if (!Object.values(r.urls).includes(u)) URL.revokeObjectURL(u); }); lkCloset[lkCloset.indexOf(old)] = item; }
   else lkCloset.push(item);
   lkUrls[item.id] = { ...r.urls };
   await lkPut(item);
-  lkAccountSync();
   const ctx = lkRegCtx;
+  if (!ctx) SBCloset.sheet(() => prGo("concept"));
+  lkAccountSync();
   lkReg = null; $("#reg").hidden = true; document.body.classList.remove("reg-on");
   if (ctx) { // 컷 고르기에서 열었으면 그 컷에 바로 담는다
     const row = lkPlan[ctx.type][ctx.k];
@@ -371,7 +374,7 @@ function lkClosetOrder(f, items, bundleNote) {
   items.forEach((it, i) => LK_SIDES.forEach(([side, label, req]) => {
     const file = it.files[side]; if (!file) return;
     const seq = files.length + 1;
-    files.push({ seq, slotId: `closet${i + 1}_${side}`, i: 0, file, url: lkUrls[it.id]?.[side], status: "wait",
+    files.push({ seq, slotId: `closet${i + 1}_${side}`, i: 0, file, url: lkUrls[it.id]?.[side], status: "wait", closet: { id: it.id, side },
       meta: { seq, slotId: `closet${i + 1}_${side}`, slotName: `${it.name} ${label}`, part: "CUTOUT", direction: side === "front" ? "앞" : side === "back" ? "뒤" : "", need: req ? "req" : "opt", emphasis: null, pin: null, originalName: file.name || `${it.id}_${side}.png` } });
   }));
   const plan = lkPlanMemo();
@@ -388,7 +391,12 @@ function lkClosetOrder(f, items, bundleNote) {
   return { draftId: "closet", closetIds: items.map((x) => x.id), meta, items: files, orderId: null, token: null, finished: false };
 }
 async function lkAfterSend(o) { // 보낸 내 옷장 누끼는 "확인 중"으로 남긴다
-  for (const id of o.closetIds || []) { const it = lkCloset.find((x) => x.id === id); if (it) { Object.assign(it, { sent: true, mod: Date.now(), synced: false }); await lkPut(it); } }
+  for (const id of o.closetIds || []) {
+    const it = lkCloset.find((x) => x.id === id); if (!it) continue;
+    const kept = db ? await Drafts.run(db, "readonly", (s) => s.get(id), "closet").catch(() => null) : null;
+    if (kept) it.up = kept.synced && !kept.up ? SBCloset.marks(kept.files) : kept.up; // 사진은 그대로니 다시 올리지 않는다
+    Object.assign(it, { sent: true, mod: Date.now(), synced: false }); await lkPut(it);
+  }
   lkAccountSync();
 }
 function lkResetPlan() { lkPlan = { concept: [], video: [] }; lkOpen = null; lkSave(); }

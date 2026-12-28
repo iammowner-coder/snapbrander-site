@@ -12,7 +12,7 @@
  */
 
 const CFG = {
-  VERSION: "2026-12-29d",
+  VERSION: "2026-12-29e",
   SETUP_VERSION: "3",
   ROOT_FOLDER: "tobebrander 고객데이터", // 이미 만든 폴더를 그대로 쓴다
   REAL_FOLDER: "주문",
@@ -449,8 +449,19 @@ function state_(orderId, token) {
 // ---------- 사진 한 장 ----------
 function photo_(req) {
   const st = state_(req.orderId, req.token), p = req.photo || {};
+  let bytes;
+  if (req.closet) { // 내 옷장에 이미 있는 사진은 다시 받지 않고 서버에서 가져다 쓴다
+    const me = session_(req.session), id = closetId_(req.closet.id), side = req.closet.side;
+    must_(SIDES.indexOf(side) >= 0, "사진 면", "bad");
+    const row = closetRow_(me, id);
+    must_(row && !row.get("삭제일"), "옷장에서 옷을 찾지 못했어요", "gone");
+    const found = sideFiles_(closetFolder_(me, id), side);
+    must_(found.length, "옷장 사진이 아직 다 올라가지 않았어요", "wait");
+    const blob = found[0].getBlob();
+    p.mime = blob.getContentType(); bytes = blob.getBytes();
+  }
   must_(/^image\/(jpeg|png|webp|heic|heif|gif)$/.test(p.mime || ""), "사진 형식(jpg·png·webp·heic)", "bad");
-  const bytes = Utilities.base64Decode(req.data || "");
+  if (!req.closet) bytes = Utilities.base64Decode(req.data || "");
   must_(bytes.length > 0 && bytes.length <= CFG.MAX_PHOTO_BYTES, "사진 크기(30MB 이하)", "bad");
   const seq = Number(p.seq) || 0;
   must_(seq >= 1 && seq <= st.expected, "사진 순번", "bad");

@@ -151,3 +151,15 @@ test("내 옷장: 누끼 7컷을 모두 저장한다", () => {
   assert.equal(g.ok({ action: "closet_file", session: a, id: item.id, side: "detail5" }).data, PNG);
   g.no({ action: "closet_photo", session: a, id: item.id, side: "detail6", mime: "image/png", data: PNG }, "bad");
 });
+test("옷장 사진은 다시 올리지 않고 신청서에 복사한다. 남의 옷은 안 된다", () => {
+  const g = setup(), a = g.join("a@a.com"), b = g.join("b@a.com");
+  const item = { id: "cl-copy-1", name: "긴팔", kind: "상의", color: "회색", season: "", sent: false, at: 1, mod: 2, sides: ["front"] };
+  g.ok({ action: "closet_photo", session: a, id: item.id, side: "front", mime: "image/png", data: PNG });
+  g.ok({ action: "closet_save", session: a, item });
+  const r = g.ok({ action: "create", session: a, order: { brand: "b", email: "a@a.com", consent: true, category: { name: "내 옷장" }, package: "concept", photoCount: 1 } });
+  const photo = { seq: 1, slotId: "closet1_front", slotName: "긴팔 정면", part: "CUTOUT" };
+  const send = (session, closet) => g.post({ action: "photo", session, orderId: r.orderId, token: r.token, photo: { ...photo }, closet });
+  g.no({ action: "photo", session: b, orderId: r.orderId, token: r.token, photo: { ...photo }, closet: { id: item.id, side: "front" } }, "gone");
+  assert.ok(send(a, { id: item.id, side: "front" }).ok);
+  g.ok({ action: "finish", orderId: r.orderId, token: r.token });
+});

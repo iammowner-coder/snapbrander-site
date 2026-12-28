@@ -1203,3 +1203,35 @@ body.pr-hub .stepbar { display: none; }
   #s5 .dn-btns { grid-template-columns: 1fr; }
 }
 #s0 .nk-part { color: var(--b500); }
+
+/* 옷장 업로드: 진행 창과 구석 표시 */
+.up-float, .up-sheet { box-sizing: border-box; background: var(--white); color: var(--b800); border: 1px solid var(--b200); border-top: 3px solid var(--blue); box-shadow: 0 12px 32px rgba(0, 0, 0, .14); padding: 16px 18px; }
+.up-float { position: fixed; left: 16px; bottom: 16px; z-index: 9000; width: min(320px, calc(100vw - 96px)); }
+body.pr-bar .up-float { bottom: 112px; }
+.up-veil { position: fixed; inset: 0; z-index: 9500; display: grid; place-items: center; padding: 16px; background: rgba(10, 10, 10, .45); }
+.up-sheet { width: min(420px, 100%); padding: 26px 24px; }
+.up-float[hidden], .up-veil[hidden] { display: none; }
+.up-title { margin: 0; font-size: 14px; font-weight: 700; }
+.up-sheet .up-title { font-size: 18px; }
+.up-note { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--b500); }
+.up-float progress, .up-sheet progress { display: block; width: 100%; height: 4px; margin-top: 10px; appearance: none; border: 0; background: var(--b200); }
+.up-float progress[hidden], .up-sheet progress[hidden] { display: none; }
+.up-float progress::-webkit-progress-bar, .up-sheet progress::-webkit-progress-bar { background: var(--b200); }
+.up-float progress::-webkit-progress-value, .up-sheet progress::-webkit-progress-value { background: var(--blue); transition: width .3s; }
+.up-btns { display: grid; gap: 8px; margin-top: 12px; }
+.up-btns:empty { display: none; }
+.up-link { border: 0; background: none; color: var(--b500); font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+
+/* 모델·장소 고르기 */
+.pk-help { margin: -4px 0 12px; font-size: 12.5px; color: var(--b500); }
+.pk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 36px; }
+.pk-card { display: grid; gap: 3px; align-content: start; padding: 0 0 8px; border: 1px solid var(--b200); background: var(--white); color: var(--b800); font: inherit; text-align: left; cursor: pointer; }
+.pk-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.pk-card b { padding: 4px 8px 0; font-size: 12px; }
+.pk-card small { padding: 0 8px; font-size: 10.5px; color: var(--b500); }
+.pk-card.on { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
+.pk-card.on b { color: var(--blue); }
+@media (max-width: 720px) { .pk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.up-float { width: min(250px, calc(100vw - 96px)); padding: 11px 13px; }
+.up-float .up-title { font-size: 12.5px; }
+.up-float .up-note { margin-top: 6px; font-size: 11px; }
