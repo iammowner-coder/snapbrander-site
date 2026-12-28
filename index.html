@@ -250,17 +250,17 @@ details[open] .plus{transform:rotate(45deg)}
 </div>
 </section>
 
-<!-- 03 만드는 것 -->
-<section id="make" style="padding: 96px 0">
-<div>
+<!-- 03 만드는 것 (스크롤로 넘김) -->
+<section id="make" style="position: relative; height: 2100px">
+<div style="position: sticky; top: 0; height: 780px; height: min(780px, 100vh); overflow: hidden; display: flex; flex-direction: column; justify-content: center">
 <div style="width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 36px">
 <div><p style="margin: 0; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #2B2BFF">What we make</p><h2 style="margin: 8px 0 0; font-size: 22px; font-weight: 600; line-height: 1.4">옷 사진 한 장을,<br>브랜드의 시즌 콘텐츠로</h2></div>
 <p style="margin: 0; font-size: 13px; color: #5C5C5C">보내 주신 옷을 AI로 다시 그려,<br>상세페이지부터 화보와 영상까지 한 번에 만듭니다.</p>
 </div>
-<div style="margin-right: -24px">
-<div class="mk-track" style="display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none">
-<div style="flex: 0 0 100%; scroll-snap-align: start; box-sizing: border-box; padding-right: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 0; transform: scale({{s0Scale}}); opacity: {{s0Op}}; transition: transform .3s, opacity .3s">
+<div style="overflow: hidden; margin-right: -24px">
+<div class="mk-track" style="display: flex; width: 300%; transform: translateX(-{{trackX}}%); transition: transform .5s cubic-bezier(.2,.7,.2,1)">
+<div style="width: 33.3333%; flex: none; box-sizing: border-box; padding-right: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 0; transform: scale({{s0Scale}}); opacity: {{s0Op}}; transition: transform .3s, opacity .3s">
 <div style="flex: 3 1 420px">
 <div style="position: relative; height: 440px; background: #F4F4F5; display: flex; align-items: center; justify-content: center; overflow: hidden">
 <img src="assets/work/make-cutout.webp" alt="입체로 완성한 흰 티셔츠 누끼컷 앞·뒤" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span style="position: absolute; left: 12px; bottom: 12px; padding: 3px 8px; border-radius: 0; background: rgba(255,255,255,0.85); font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #3A3A3A; pointer-events: none">3D CUTOUT · FRONT / BACK</span>
@@ -268,7 +268,7 @@ details[open] .plus{transform:rotate(45deg)}
 </div>
 <div style="flex: 2 1 260px; align-self: stretch; min-height: 440px; box-sizing: border-box; position: relative; overflow: hidden; background: #2B2BFF; color: #FFFFFF; padding: 40px 36px; display: flex; flex-direction: column; justify-content: center"><p style="margin: 0; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.8)">Cutout</p><h3 style="margin: 10px 0 12px; font-size: 22px; font-weight: 600; color: #FFFFFF">원단까지 살린 누끼컷</h3><p style="margin: 0; font-size: 14px; line-height: 1.75; color: #FFFFFF; max-width: 360px">원단의 결과 봉제선, 넥 라인 짜임까지<br>또렷하게 표현해 상세페이지에 바로 씁니다.<br>전체 앞·뒤와 디테일 컷으로 구성됩니다.</p><svg aria-hidden="true" viewBox="0 0 300 72" preserveAspectRatio="xMidYMax meet" style="position: absolute; left: 36px; right: 36px; bottom: 0; width: calc(100% - 72px); height: auto; display: block"><text x="0" y="83" textLength="300" lengthAdjust="spacingAndGlyphs" style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; font-size: 104px" fill="rgba(255,255,255,0.16)">CUTOUT</text></svg></div>
 </div>
-<div style="flex: 0 0 100%; scroll-snap-align: start; box-sizing: border-box; padding-right: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 0; transform: scale({{s1Scale}}); opacity: {{s1Op}}; transition: transform .3s, opacity .3s">
+<div style="width: 33.3333%; flex: none; box-sizing: border-box; padding-right: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 0; transform: scale({{s1Scale}}); opacity: {{s1Op}}; transition: transform .3s, opacity .3s">
 <div style="flex: 3 1 420px">
 <div style="position: relative; height: 440px; background: #F4F4F5; display: flex; align-items: center; justify-content: center; overflow: hidden">
 <img src="assets/work/concept.webp" alt="가상 모델 컨셉컷" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%"><span style="position: absolute; left: 12px; bottom: 12px; padding: 3px 8px; border-radius: 0; background: rgba(255,255,255,0.85); font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #3A3A3A; pointer-events: none">VIRTUAL MODEL · LOOKBOOK</span>
@@ -276,7 +276,7 @@ details[open] .plus{transform:rotate(45deg)}
 </div>
 <div style="flex: 2 1 260px; align-self: stretch; min-height: 440px; box-sizing: border-box; position: relative; overflow: hidden; background: #2B2BFF; color: #FFFFFF; padding: 40px 36px; display: flex; flex-direction: column; justify-content: center"><p style="margin: 0; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.8)">Concept</p><h3 style="margin: 10px 0 12px; font-size: 22px; font-weight: 600; color: #FFFFFF">가상 모델이 입은 컨셉컷</h3><p style="margin: 0; font-size: 14px; line-height: 1.75; color: #FFFFFF; max-width: 360px">브랜드에 맞춘 가상 모델에게 그 옷을 입혀,<br>시즌 무드의 화보 컷을 만듭니다.<br>모델 섭외도 스튜디오도 필요 없습니다.</p><svg aria-hidden="true" viewBox="0 0 300 72" preserveAspectRatio="xMidYMax meet" style="position: absolute; left: 36px; right: 36px; bottom: 0; width: calc(100% - 72px); height: auto; display: block"><text x="0" y="83" textLength="300" lengthAdjust="spacingAndGlyphs" style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; font-size: 104px" fill="rgba(255,255,255,0.16)">CONCEPT</text></svg></div>
 </div>
-<div style="flex: 0 0 100%; scroll-snap-align: start; box-sizing: border-box; padding-right: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 0; transform: scale({{s2Scale}}); opacity: {{s2Op}}; transition: transform .3s, opacity .3s">
+<div style="width: 33.3333%; flex: none; box-sizing: border-box; padding-right: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 0; transform: scale({{s2Scale}}); opacity: {{s2Op}}; transition: transform .3s, opacity .3s">
 <div style="flex: 3 1 420px">
 <div style="position: relative; height: 440px; background: #F4F4F5; display: flex; align-items: center; justify-content: center; overflow: hidden">
 <video src="assets/work/film.mp4" poster="assets/work/film.webp" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" preload="metadata" playsInline="{{ true }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0A0A0A"></video><span style="position: absolute; left: 12px; bottom: 12px; padding: 3px 8px; border-radius: 0; background: rgba(255,255,255,0.85); font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #3A3A3A; pointer-events: none">BRAND MOOD FILM</span>
@@ -295,7 +295,7 @@ details[open] .plus{transform:rotate(45deg)}
 <div aria-hidden="true" style="position: relative; height: 2px; background: #E4E4E7; border-radius: 1px">
 <div style="position: absolute; top: 0; left: {{thumbLeft}}%; width: 33.3333%; height: 2px; border-radius: 1px; background: #2B2BFF; transition: left .25s cubic-bezier(.2,.7,.2,1)"></div>
 </div>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px"><p style="margin: 0; display: flex; justify-content: space-between; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5C5C5C"><span>모든 결과물은 디렉터가 원본 옷과 대조해 확인합니다</span></p><div style="display: flex; gap: 8px"><button type="button" aria-label="이전 결과물" onClick="{{mkPrev}}" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: #FFFFFF; color: #0A0A0A; border: 1px solid #0A0A0A; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button><button type="button" aria-label="다음 결과물" onClick="{{mkNext}}" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; background: #FFFFFF; color: #0A0A0A; border: 1px solid #0A0A0A; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div></div>
+<p style="margin: 14px 0 0; display: flex; justify-content: space-between; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5C5C5C"><span>모든 결과물은 디렉터가 원본 옷과 대조해 확인합니다</span></p>
 </div>
 </div>
 </div>
@@ -594,11 +594,12 @@ class Component extends DCLogic {
           if (!this.reduce && !this.heroOn) hp = 0;
           if (Math.abs(hp - this.state.heroP) > 0.01) this.setState({ heroP: hp });
         }
-        const tk = document.querySelector('#make .mk-track');
-        if (tk) {
-          const max = tk.scrollWidth - tk.clientWidth, p = max > 0 ? Math.max(0, Math.min(1, tk.scrollLeft / max)) : 0;
-          if (Math.abs(p - this.state.mp) > 0.002) this.setState({ mp: p });
-        }
+        const el = document.getElementById('make');
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const range = r.height - Math.min(780, window.innerHeight);
+        const p = range > 0 ? Math.max(0, Math.min(1, -r.top / range)) : 0;
+        if (Math.abs(p - this.state.mp) > 0.002) this.setState({ mp: p });
       });
     };
     this.reduce = reduce;
@@ -621,12 +622,14 @@ class Component extends DCLogic {
     this.setState({ phase: 0 });
     for (let i = 1; i <= 4; i++) this.timers.push(setTimeout(() => this.setState({ phase: i }), 300 + i * 750));
   }
-  goMake(i) {
-    const tk = document.querySelector('#make .mk-track');
-    if (!tk) return;
-    const c = tk.children[Math.max(0, Math.min(2, i))];
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    tk.scrollTo({ left: c.offsetLeft - tk.children[0].offsetLeft, behavior: still ? 'auto' : 'smooth' });
+  goMake(i) { // 탭을 누르면 그 장면이 보이는 스크롤 위치로 이동한다
+    const el = document.getElementById('make');
+    if (!el) return;
+    const k = Math.max(0, Math.min(2, i)), r = el.getBoundingClientRect();
+    const range = r.height - Math.min(780, window.innerHeight);
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    window.scrollTo({ top: window.scrollY + r.top + range * (k / 2) + 2, behavior: reduce ? 'auto' : 'smooth' });
   }
   renderVals() {
     const fmt = (t) => { t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
