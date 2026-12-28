@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="../base.css?v=20261213n" />
   <link rel="stylesheet" href="upload.css?v=20261223c" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
-  <link rel="stylesheet" href="../snap.css?v=20261228" />
+  <link rel="stylesheet" href="../snap.css?v=20261228c" />
 </head>
 <body class="has-steps">
   <header class="nav">
@@ -57,12 +57,13 @@
   <main id="s0" class="screen">
     <div class="s0-grid">
      <div class="s0-main">
-      <a class="pr-back" href="./" id="nkBack">← 상품 고르기</a>
-      <h1>누끼컷</h1>
-      <p class="lead">옷 사진을 올리면 옷마다 앞·뒤·디테일 누끼 7컷을 만들어요. 받은 누끼는 내 옷장에 담겨요.</p>
+      <a class="pr-back" href="./" id="nkBack">← 패키지 고르기</a>
+      <h1>옷 담기</h1>
+      <p class="lead">고른 수량만큼 칸이 생겼어요. 칸마다 옷 종류를 고르고 사진을 올려 주세요.</p>
       <div class="start-pick" id="startPick" role="radiogroup" aria-label="시작점"></div>
       <div id="makeBox">
-      <h2 class="mk-h">신청 의류</h2>
+      <div class="nk-head" id="nkHead"></div>
+      <h2 class="mk-h">옷 칸</h2>
       <div class="draft-tools">
         <p id="draftNotice" role="status">저장해 둔 의류를 불러오고 있어요.</p>
         <button type="button" class="draft-link" id="clearDrafts" hidden>모두 지우기</button>
@@ -106,6 +107,7 @@
         <div>
           <p class="crumb" id="crumb"></p>
           <h1 class="h2">사진 올리기</h1>
+          <label class="gname"><span>옷 이름 <i>브랜드에서 부르는 이름</i></span><input id="gName" maxlength="30" autocomplete="off" spellcheck="false" /></label>
           <p class="lead sm">부위마다 예시를 보고 한 장씩 올려 주세요. 올리면 다음 부위로 넘어가요.</p>
         </div>
         <div class="head2-r"><button class="btn btn-gray btn-sm" id="testFill" hidden>테스트 사진으로 채우기</button><div class="prog" id="prog"></div></div>
@@ -211,21 +213,16 @@
     </div>
   </main>
 
-  <!-- 결제 -->
-  <main id="s9" class="screen" hidden>
+  <!-- 패키지 고르기 (누끼컷 · 컨셉샷 · 컨셉 영상) -->
+  <main id="s10" class="screen" hidden>
     <div class="s0-grid pr-grid">
-      <div class="s0-main pr-main pay-main">
-        <h1>결제</h1>
-        <p class="lead">주문 내용을 확인하고 결제 수단을 골라 주세요.</p>
-        <section class="pay-sec"><h2 class="pr-h2">주문 내용</h2><div class="sum" id="paySum"></div></section>
-        <section class="pay-sec"><h2 class="pr-h2">받는 분</h2><p class="pay-who" id="payWho"></p></section>
-        <section class="pay-sec"><h2 class="pr-h2">결제 수단</h2><div class="pr-tiles pay-tiles" id="payMethods"></div></section>
-        <label class="chk pay-agree"><input type="checkbox" id="payAgree" /> <span>주문 내용을 확인했고 결제에 동의해요 <i>필수</i></span></label>
-        <button type="button" class="pr-link pay-back" id="payBack">← 신청 정보로</button>
-      </div>
-      <aside class="s0-aside pr-aside" id="payAside"></aside>
+      <div class="s0-main pr-main" id="pkMain"></div>
+      <aside class="s0-aside pr-aside" id="pkAside"></aside>
     </div>
   </main>
+
+  <!-- 결제 -->
+  <main id="s9" class="screen" hidden></main>
 
   <main id="s6" class="screen" hidden>
     <div class="lk">
@@ -254,8 +251,9 @@
   <!-- 3. 신청 정보 -->
   <main id="s3" class="screen" hidden>
     <div class="narrow">
-      <h1>신청 정보</h1>
-      <p class="lead">결과물을 받을 연락처를 적어 주세요. 다음 단계에서 사이트로 바로 결제해요.</p>
+      <a class="pr-back" href="./" id="payTop">← 옷 담기</a>
+      <h1>결제</h1>
+      <p class="lead">결과물을 받을 정보와 결제 수단을 확인해 주세요.</p>
       <form id="orderForm" class="form" novalidate>
         <div class="frow">
           <label><span>브랜드명 <i>필수</i></span><input name="brand" required maxlength="40" autocomplete="organization" placeholder="예: 스냅브랜더" /></label>
@@ -268,6 +266,31 @@
         <label>브랜드 인스타그램<input name="instagram" maxlength="40" placeholder="@" /></label>
         <label>구체적인 요청 사항<textarea name="memo" rows="5" maxlength="1000" placeholder="꼭 지켜 줬으면 하는 점을 적어 주세요.&#10;예: 광택 없는 코튼 질감이어야 해요 / 밑단 두 줄 박음질이 보여야 해요 / 로고 모양은 바꾸지 말아 주세요"></textarea></label>
         <div class="sum" id="orderSum"></div>
+        <section class="pay-block" id="payBlock">
+          <h2 class="pay-h">결제 수단</h2>
+          <div class="pay-tiles" id="payMethods" role="radiogroup" aria-label="결제 수단"></div>
+          <div class="tax" id="taxBox">
+            <label class="tax-top"><span><b>세금계산서 발행</b><small>결제 후 입력하신 이메일로 세금계산서를 보내 드려요</small></span><input type="checkbox" id="taxOn" class="sw" /></label>
+            <div class="tax-body" id="taxBody" hidden>
+              <div class="frow">
+                <label><span>사업자등록번호 <i>필수</i></span><input name="bizNo" inputmode="numeric" maxlength="12" placeholder="000-00-00000" autocomplete="off" /></label>
+                <label><span>상호(법인명) <i>필수</i></span><input name="bizName" maxlength="60" autocomplete="organization" /></label>
+              </div>
+              <div class="frow">
+                <label><span>대표자명 <i>필수</i></span><input name="bizCeo" maxlength="30" /></label>
+                <label><span>계산서 받을 이메일 <i>필수</i></span><input name="taxEmail" type="email" maxlength="80" placeholder="tax@brand.com" /></label>
+              </div>
+              <label><span>사업장 주소 <i>필수</i></span><span class="addr-row"><input name="bizAddr" maxlength="120" placeholder="도로명 주소" autocomplete="street-address" /><a class="btn btn-gray addr-btn" href="https://www.juso.go.kr/openIndexPage.do" target="_blank" rel="noopener">주소 찾기</a></span></label>
+              <input name="bizAddr2" maxlength="80" placeholder="상세 주소 (예: 3층 301호)" aria-label="상세 주소" />
+              <div class="frow">
+                <label>업태<input name="bizType" maxlength="30" placeholder="예: 도소매" /></label>
+                <label>종목<input name="bizItem" maxlength="30" placeholder="예: 의류" /></label>
+              </div>
+              <label class="chk"><input type="checkbox" id="taxKeep" checked /> <span>다음에도 이 정보로 발행하기</span></label>
+            </div>
+          </div>
+          <label class="chk pay-agree"><input type="checkbox" id="payAgree2" /> <span>주문 내용을 확인했고 결제에 동의해요 <i>필수</i></span></label>
+        </section>
         <div class="consent">
           <label class="chk"><input type="checkbox" name="consent" /> <span>개인정보 수집·이용에 동의해요 <i>필수</i></span></label>
           <details><summary>내용 보기</summary>
@@ -308,6 +331,8 @@
       <h1>신청이 접수됐어요</h1>
       <p class="ordno">신청 번호 <b id="doneId"></b></p>
       <p class="lead">사진을 확인한 뒤 <b id="doneMail"></b>(으)로 결제 금액, 입금 계좌, 제작 일정을 안내해 드려요. 다시 찍어야 할 사진이 있으면 그때 함께 알려 드려요. 계좌이체로 입금해 주시면 입금 확인 후 제작을 시작해 5영업일 이내에 결과물을 전달해 드려요.</p>
+      <div class="done-flow" id="doneFlow"><span class="on">결제 접수</span><span>디렉터 확인</span><span>제작</span><span>결과물 확인</span></div>
+      <p class="done-note" id="doneNote">제작이 끝나면 <a href="../mypage/"><u>마이페이지</u></a>와 <a href="../status/"><u>내 신청 보기</u></a>에서 결과물을 확인하고 받을 수 있어요.</p>
       <p class="test-note" id="doneTest" hidden>테스트 신청이에요. <a id="doneFolder" target="_blank" rel="noopener">드라이브 폴더 열기</a></p>
       <div class="btns center-btns">
         <button class="btn" id="another">다른 옷도 신청하기</button>
@@ -321,6 +346,18 @@
 
   <input type="file" id="file" accept="image/*" hidden />
   <input type="file" id="regFile" accept="image/*,.heic,.heif" hidden />
+  <div class="rs" id="resume" hidden role="dialog" aria-modal="true" aria-labelledby="rsTitle">
+    <div class="rs-dim" data-rs="close"></div>
+    <div class="rs-box">
+      <button type="button" class="rs-x" data-rs="close" aria-label="닫기">✕</button>
+      <p class="pr-en">진행 중인 신청</p>
+      <h2 id="rsTitle">하던 신청이 있어요.<br />이어서 할까요?</h2>
+      <p class="rs-lead">이어서 하면 마이페이지에서 남은 칸을 채울 수 있어요.</p>
+      <div class="rs-sum" id="rsSum"></div>
+      <div class="rs-btns"><button type="button" class="btn rs-go" data-rs="go">이어서 하기</button><button type="button" class="btn btn-gray rs-new" data-rs="new">새로 시작하기</button></div>
+      <p class="rs-note">새로 시작해도 하던 신청은 마이페이지에 그대로 남아요.</p>
+    </div>
+  </div>
   <div class="reg" id="reg" hidden>
     <div class="reg-bg" data-reg-close></div>
     <div class="reg-box" role="dialog" aria-modal="true" aria-labelledby="regTitle">
@@ -337,8 +374,8 @@
   <script src="../pricing.js?v=20261210k"></script>
   <script src="drafts.js?v=20261224"></script>
   <script src="look.js?v=20261228"></script>
-  <script src="product.js?v=20261228"></script>
-  <script src="upload.js?v=20261228b"></script>
+  <script src="product.js?v=20261228c"></script>
+  <script src="upload.js?v=20261228c"></script>
 <script src="../chatbot.js?v=20261228" data-root="../" defer></script>
 </body>
 </html>

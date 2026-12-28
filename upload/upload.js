@@ -46,7 +46,7 @@ $("#catChips").onclick = (e) => { const b = e.target.closest("button.live"); if 
 let screen = 1;
 function go(n) {
   screen = n;
-  ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"].forEach((id, i) => ($("#" + id).hidden = i !== n));
+  ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"].forEach((id, i) => ($("#" + id).hidden = i !== n));
   document.querySelectorAll("[data-garment]").forEach((el) => {
     const index = LIST.findIndex((g) => g.id === editing?.id);
     el.textContent = index < 0 ? "의류 추가" : labelOf(index);
@@ -55,11 +55,10 @@ function go(n) {
     const k = +li.dataset.step, cur = prStepOf(n); li.className = k === cur ? "on" : k < cur ? "done" : "";
   });
   window.scrollTo(0, 0);
-  if (n === 2) requestAnimationFrame(drawLeaders);
+  if (n === 2) { requestAnimationFrame(drawLeaders); const gn = $("#gName"); if (gn && editing) { gn.value = editing.title || ""; gn.placeholder = `예: 린넨 셔츠 · 비우면 ${labelOf(LIST.includes(editing) ? LIST.indexOf(editing) : LIST.length)}`; } }
   if (n === 6) lkRenderPlan();
   if (n === 3) prFormMode();
-  document.body.classList.toggle("pr-bar", n === 8 || n === 9);
-  if (n === 9) payRender();
+  document.body.classList.toggle("pr-bar", n === 8 || n === 10);
 }
 // 이 카테고리에서 그 부위가 얼마나 자주 클로즈업되나 (카테고리 데이터 + 대분류 비중을 섞음)
 function score(parts) {
@@ -477,7 +476,7 @@ function garmentCard(g, i, discount) {
   const ARROW = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   const TRASH = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>';
   return `<article class="draft-card" data-id="${g.id}">
-    <div class="draft-head"><h2><label class="draft-name" title="눌러서 옷 이름 바꾸기"><input class="draft-title" data-title value="${esc(g.title || "")}" placeholder="${garmentName(i)}" maxlength="30" aria-label="${garmentName(i)} 옷 이름 (브랜드에서 부르는 이름)" style="width:${titleWidth(g.title || garmentName(i))}" autocomplete="off" spellcheck="false"><svg class="draft-pen" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></label><span class="draft-kind">${kind}</span></h2><div>
+    <div class="draft-head"><h2><span class="draft-nm">${esc(labelOf(i))}</span><span class="draft-kind">${kind}</span></h2><div>
       ${photosReady(g) ? `<span class="nk-chip ok">사진 완료</span><button class="draft-link draft-go" data-list="edit" type="button">수정 ${ARROW}</button>` : `<span class="nk-chip">사진 필요</span>`}
       <button class="draft-link draft-del" data-list="delete" type="button" aria-label="${labelOf(i)} 삭제">${TRASH}</button>
     </div></div>
@@ -492,25 +491,30 @@ function renderList() {
   lkStart = { mode: "make", pkg: "nukki" };
   lkApplyPkg(); lkRenderStart();
   $("#startPick").hidden = true; $("#closetBox").hidden = true; $("#makeBox").hidden = false;
-  $(".discount-note").hidden = lkStart.mode === "own";
-  if (lkStart.mode === "own") { renderClosetSum(); return; }
-  $("#toInfo").textContent = lkStart.pkg === "full" ? "다음: 컷별 조합" : "다음: 신청 정보";
+  if (LIST.length > PR.nukki.pkg) { PR.nukki.pkg = LIST.length; prSave(); } // 칸보다 많이 담으면 수량을 늘린다
+  const qty = PR.nukki.pkg, filled = LIST.length, ready = LIST.filter((g) => g.pkg && photosReady(g)).length;
   $("#planNote").innerHTML = "받은 누끼컷은 <b>내 옷장</b>에 담겨요. 그 옷으로 컨셉샷·영상을 신청할 수 있어요.";
-  const { count, discount, total } = listEstimate();
+  $("#nkHead").innerHTML = `<div class="pk-head"><div><p>누끼 ${qty}벌 ${PR_TIERS.nukki.includes(qty) ? "패키지" : "· 원하는 수량"}</p><b>${qty}칸 중 ${filled}칸 채웠어요</b></div><button type="button" class="pr-link" id="nkQty">수량 바꾸기</button></div>
+    <div class="pk-prog"><span style="width:${Math.round(filled / qty * 100)}%"></span></div>`;
+  $("#nkQty").onclick = () => { pkRender(); go(10); };
+  const { discount } = listEstimate();
   const expanded = new Set([...document.querySelectorAll("#draftList details[open]")].map((el) => el.closest(".draft-card").dataset.id));
-  $("#draftList").innerHTML = LIST.length ? LIST.map((g, i) => garmentCard(g, i, discount)).join("")
-    : '<div class="nk-empty"><div class="nk-ill" aria-hidden="true"><span>앞</span><span>뒤</span><span>디테일</span></div><h3>첫 번째 옷을 추가해 주세요</h3><p>옷 종류를 고르고 사진을 올리면 돼요. 한 벌에 3분 정도 걸려요.</p><ol class="nk-flow" aria-label="진행 순서"><li class="on">옷 종류 고르기</li><li>사진 올리기</li><li>신청 정보</li><li>결제</li></ol><button type="button" class="btn nk-cta" data-list="add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>옷 추가하고 사진 올리기</button></div>';
+  const slots = [];
+  for (let k = filled; k < qty; k++) slots.push(`<div class="nk-slot${k === filled ? " next" : ""}"><span class="nk-ph" aria-hidden="true"></span><span class="nk-t"><b>${k === filled ? "다음에 담을 옷" : "아직 비어 있어요"}</b><small>옷 종류 · 사진 · 옷 이름</small></span><button type="button" class="nk-add" data-list="add">＋ 옷 담기</button></div>`);
+  $("#draftList").innerHTML = LIST.map((g, i) => garmentCard(g, i, discount)).join("") + slots.join("")
+    + (filled && filled < qty ? `<p class="nk-part"><button type="button" class="pr-link" data-list="part">지금 담은 ${filled}벌만 결제하기</button></p>` : "");
   document.querySelectorAll("#draftList details").forEach((el) => { el.open = expanded.has(el.closest(".draft-card").dataset.id); });
   $("#clearDrafts").hidden = !LIST.length;
-  $("#toInfo").disabled = !LIST.length;
-  $("#addGarment").hidden = !LIST.length;
-  $("#addGarment").lastChild.textContent = "옷 한 벌 더 추가";
-  $("#s0").classList.toggle("nk-is-empty", !LIST.length);
-  if (!LIST.length) $("#toInfo").textContent = "옷을 먼저 추가해 주세요";
+  $("#addGarment").hidden = filled < qty;
+  $("#addGarment").lastChild.textContent = "옷 한 벌 더 추가 (수량 +1)";
+  $("#s0").classList.toggle("nk-is-empty", false);
+  const t = $("#toInfo");
+  if (filled < qty) { t.dataset.mode = "add"; t.textContent = filled ? "다음 옷 담기" : "첫 옷 담기"; t.disabled = false; }
+  else { t.dataset.mode = ""; t.textContent = ready === filled ? "결제하기" : "남은 사진 올리기"; t.disabled = !filled; }
   $("#listMsg").textContent = "";
-  $("#planCount").textContent = count ? `누끼컷 · 옷 ${count}벌${count >= 5 ? ` · 누끼 패키지 ${count >= 10 ? 10 : 5}벌 이상` : ""}` : "누끼컷 · 옷 0벌";
+  $("#planCount").textContent = `누끼 ${qty}벌 · ${filled}/${qty}칸 · 누끼 ${qty * 7}컷`;
   $("#planTotal").textContent = "확인 후 안내";
-  $("#planRows").innerHTML = LIST.map((g, i) => `<li><span>${esc(labelOf(i))} · 누끼 7컷</span><b>확인 후 안내</b></li>`).join("");
+  $("#planRows").innerHTML = `<li><span>누끼 ${qty}벌 ${PR_TIERS.nukki.includes(qty) ? "패키지" : ""}</span><b>확인 후 안내</b></li><li><span>채운 칸</span><b>${filled} / ${qty}</b></li><li><span>사진 준비</span><b>${ready} / ${filled}벌</b></li>`;
 }
 function renderClosetSum() { // 누끼컷은 이미 있어요: 내 옷장에서 고른 옷 요약
   const used = lkUsable();
@@ -544,6 +548,7 @@ $("#clearDrafts").onclick = () => {
   $("#addGarment").focus();
 };
 let titleTimer = 0;
+$("#gName")?.addEventListener("input", (e) => { if (editing) { editing.title = e.target.value.replace(/\s+/g, " ").slice(0, 30); document.querySelectorAll("[data-garment]").forEach((el) => { el.textContent = editing.title.trim() || el.textContent; }); } });
 $("#draftList").addEventListener("input", (e) => {
   const t = e.target.closest("[data-title]"); if (!t) return;
   const g = LIST.find((row) => row.id === t.closest(".draft-card").dataset.id); if (!g) return;
@@ -557,6 +562,7 @@ $("#draftList").onclick = (e) => {
   const button = e.target.closest("[data-list]");
   if (!button) return;
   if (button.dataset.list === "add") { $("#addGarment").click(); return; }
+  if (button.dataset.list === "part") { PR.nukki.pkg = LIST.length; prSave(); renderList(); $("#toInfo").click(); return; }
   const id = button.closest(".draft-card").dataset.id;
   const g = LIST.find((row) => row.id === id);
   const action = button.dataset.list;
@@ -607,6 +613,7 @@ document.addEventListener("click", (e) => {
 
 // ---------- 3. 신청 정보 ----------
 $("#toInfo").onclick = () => {
+  if ($("#toInfo").dataset.mode === "add") { $("#addGarment").click(); return; }
   if (lkStart.mode === "own") {
     if (!lkUsable().length) { $("#listMsg").textContent = "내 옷장에서 이번에 쓸 옷을 골라 주세요."; return; }
     go(6); return;
@@ -626,17 +633,17 @@ $("#toInfo").onclick = () => {
 $("#back2").onclick = () => (PR.p && PR.p !== "nukki" ? go(8) : lkNeedsPlan() ? go(6) : showList());
 function renderSum() {
   if (PR.p && PR.p !== "nukki") { $("#orderSum").innerHTML = prSumHtml(); return; }
-  $("#back2").textContent = lkNeedsPlan() ? "컷별 조합으로" : "신청 의류로";
   if (lkStart.mode === "own") {
     const used = lkClosetForOrder();
     $("#orderSum").innerHTML = `<b>내 옷장 누끼 ${used.length}벌 · 컨셉샷·숏폼 신청</b><ul>${used.map((c) => `<li>${esc(c.name)} · ${esc([c.kind, c.color, c.season].filter(Boolean).join(" · "))} · 누끼 ${LK_SIDES.filter(([s]) => c.files[s]).length}장</li>`).join("")}<li>${esc(lkSummaryText())} · 금액은 누끼를 확인한 뒤 이메일로 안내해요 (계좌이체 선결제)</li></ul>${lkSumHtml()}`;
     return;
   }
   const { count, discount, total } = listEstimate();
-  const rows = LIST.map((g, i) => `<li>${esc(labelOf(i))} · <b>${PRODUCTS[g.pkg].name}</b> · ${esc(C.categories[g.state.catCode].name)} · 사진 ${countPhotos(g.state.S)}장 · ${won(PRODUCTS[g.pkg].price)}${colorText(g.state.color) ? ` · 색 ${colorText(g.state.color)}` : ""}</li>`).join("");
+  const rows = LIST.map((g, i) => `<li>옷 ${i + 1} · ${esc(labelOf(i))} · ${esc(C.categories[g.state.catCode].name)} · 사진 ${countPhotos(g.state.S)}장${colorText(g.state.color) ? ` · 색 ${colorText(g.state.color)}` : ""}</li>`).join("");
   const mine = lkClosetForOrder();
   const extra = lkNeedsPlan() && (lkCounts().plusC || lkCounts().plusV) ? " · 추가 컷·편은 확인 후 안내" : "";
-  $("#orderSum").innerHTML = `<b>옷 ${count}벌</b><ul>${rows}${mine.length ? `<li>내 옷장 누끼 ${mine.length}벌 · ${mine.map((c) => esc(c.name)).join(", ")} · 함께 입혀요 (추가 비용 없음)</li>` : ""}<li>누끼 7컷 × 옷 ${count}벌${count >= 5 ? ` · 누끼 패키지(${count >= 10 ? 10 : 5}벌 이상) 할인 적용` : ""}${extra} · 결제는 다음 단계에서 사이트로 바로 해요</li></ul>${lkSumHtml()}`;
+  const qty = PR.nukki.pkg;
+  $("#orderSum").innerHTML = `<b>누끼 ${qty}벌 ${PR_TIERS.nukki.includes(qty) ? "패키지" : ""} · 누끼 ${qty * 7}컷</b><ul>${rows}<li>결제 금액 <b>확인 후 안내</b> · 사진을 확인한 뒤 결제 링크를 보내 드려요</li></ul>`;
 }
 $("#orderForm").onsubmit = (e) => {
   e.preventDefault(); const f = e.target;
@@ -644,7 +651,9 @@ $("#orderForm").onsubmit = (e) => {
   if (bad) { $("#formMsg").textContent = bad; return; }
   if (!API.url) { $("#formMsg").textContent = "접수 서버를 연결하는 중이에요. 잠시 후 다시 시도해 주세요."; return; }
   $("#formMsg").textContent = "";
-  if (PR.p === "branded") prSend(f); else go(9);
+  if (PR.p === "branded") { prSend(f); return; }
+  const m = payCheck(); if (m) { $("#formMsg").textContent = m; return; }
+  payStart(f);
 };
 
 // ---------- 4. 전송 ----------
@@ -713,7 +722,11 @@ async function sendAll() {
     if (o.finished) continue;
     try {
       if (!o.orderId) {
-        if (PAY_SEL && !o.meta.payment) { o.meta.payment = { ...PAY_SEL }; o.meta.memo = `[결제: ${PAY_LABEL[PAY_SEL.method]} · ${PAY_SEL.status}] ${o.meta.memo}`; }
+        if (PAY_SEL && !o.meta.payment) {
+          o.meta.payment = { ...PAY_SEL }; if (PAY_SEL.tax) o.meta.taxInvoice = PAY_SEL.tax;
+          const tx = PAY_SEL.tax ? ` [세금계산서: ${PAY_SEL.tax.bizNo} · ${PAY_SEL.tax.bizName} · ${PAY_SEL.tax.bizCeo} · ${PAY_SEL.tax.taxEmail} · ${PAY_SEL.tax.bizAddr} ${PAY_SEL.tax.bizAddr2}]` : "";
+          o.meta.memo = `[${PAY_SEL.package}] [결제: ${PAY_LABEL[PAY_SEL.method]} · ${PAY_SEL.status}]${tx} ${o.meta.memo}`;
+        }
         renderSend(stage(o, "이미지 분류 중…"));
         const r = await API.post({ action: "create", order: o.meta });
         o.orderId = r.orderId; o.token = r.token; o.folderUrl = r.folderUrl;
@@ -808,12 +821,12 @@ const q = new URLSearchParams(location.search);
 async function start() {
   lkInit(); prInit();
   PR.p = prParse(q); prSteps();
-  go(PR.p === "nukki" ? 0 : PR.p ? 8 : 7);
+  go(7);
   try {
     db = await Drafts.open(TEST);
     await lkLoadCloset();
     const rows = await Drafts.run(db, "readonly", (store) => store.getAll());
-    LIST = rows.map(restore);
+    LIST = rows.filter((g) => !g.arch).map(restore); // 보관한 신청(마이페이지)은 빼고 불러온다
     if (LIST.length) lastDraftTime = Number(LIST[LIST.length - 1].id.split("-")[0]);
     $("#draftNotice").textContent = "이 기기에만 임시저장돼요.";
   } catch {
@@ -837,7 +850,11 @@ async function start() {
     }
   }
   $("#addGarment").disabled = false;
-  prGo(PR.p, false);
+  const rs = q.get("resume");
+  if (rs && rs !== "cur") { const p = await prRestore(rs); if (p) PR.p = p; }
+  if (rs && PR.p && PR.p !== "branded") PR[PR.p].chosen = true;
+  if (q.get("cat")) { PR.nukki.chosen = true; PR.nukki.pkg = 1; }
+  prGo(PR.p, false, { resume: !!rs || !!q.get("cat") });
   $("#testFill").hidden = !TEST;
   const code = q.get("cat");
   if (C.silhouettes[C.categories[code]?.silhouette]) {
