@@ -53,4 +53,5 @@ details.pol summary{list-style:none;cursor:pointer}details.pol summary::-webkit-
   .lg-right{justify-content:flex-end !important;align-items:flex-start;padding:72px max(20px,calc(50vw - 600px)) 80px 64px !important}
   .lg-form{width:min(440px,100%) !important}
 }
-.acc-next{padding:10px 20px;background:#2B2BFF;color:#fff;font-size:12.5px;text-align:center;line-height:1.5}
+.acc-next{display:flex;flex-direction:column;gap:4px;margin:0 0 20px;padding:14px 16px;border-left:3px solid #2B2BFF;background:#F0F0FF;font-size:12.5px;line-height:1.6;color:#3A3A3A}
+.acc-next b{font-size:14px;font-weight:600;color:#0A0A0A}

@@ -42,11 +42,15 @@
     const prev = window.SBAuth && SBAuth.get();
     done({ provider: 'email', email, brand: prev && prev.email === email ? prev.brand : '', name: '' });
   };
-  // 신청하다 로그인 화면으로 온 경우 안내
+  // 상품을 누르고 로그인 화면으로 온 경우: 왜 왔는지 폼 바로 위에서 알려 준다
   if (q.get('next') && $$('[data-act="goLogin"]').length) {
-    const n = document.createElement('div'); n.className = 'acc-next'; n.setAttribute('role', 'status');
-    n.textContent = '신청하려면 먼저 로그인해 주세요. 로그인하면 고르던 상품으로 바로 돌아가요.';
-    document.body.prepend(n);
+    $$('[role="tablist"]').forEach((tl) => {
+      const n = document.createElement('div'); n.className = 'acc-next'; n.setAttribute('role', 'status');
+      n.innerHTML = '<b>신청은 로그인 후에 시작돼요</b><span>로그인하면 바로 신청을 시작하고, 마이페이지에서 진행 상황과 결과물을 볼 수 있어요.</span>';
+      tl.parentNode.insertBefore(n, tl);
+    });
+    // 폼 아래 같은 안내는 겹치니 숨긴다
+    $$('div').filter((d) => !d.closest('.acc-next') && d.children.length <= 1 && /^로그인하면 바로 신청을 시작하고/.test(d.textContent.trim())).forEach((d) => { d.hidden = true; });
   }
   // 마이페이지: 로그인한 계정으로 이름·메일 채우기, 로그아웃
   const me = window.SBAuth && SBAuth.get();
