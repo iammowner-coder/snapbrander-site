@@ -11,23 +11,46 @@ const SBCloset = (() => {
   const base64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
   const mimeOf = (f) => f.type || (/\.heif$/i.test(f.name || "") ? "image/heif" : /\.heic$/i.test(f.name || "") ? "image/heic" : "image/jpeg");
 
-  // 올리는 동안: 등록 직후에는 가운데 창(sheet), 다른 일을 하면 구석의 작은 표시. 창을 닫거나 옮기면 한 번 말린다
+  // 올리는 동안: 등록 직후에는 가운데 창(sheet), 다른 일을 하면 챗봇 버튼 위의 둥근 로고(올려 두면 현황). 창을 닫거나 옮기면 한 번 말린다
   let busy = false, waiting = false, failed = false, done = 0, total = 0, again = null, next = null, box = null, veil = null, timer = 0;
   const warn = (e) => { e.preventDefault(); e.returnValue = ""; };
   const state = () => ({ busy: busy || waiting, done, total, failed });
   function el(cls, html) { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; d.hidden = true; document.body.appendChild(d); return d; }
+  // 챗봇 버튼과 같은 자리 규칙: 챗봇이 위로 비켜 앉으면 같이 올라가고, 챗봇 창이 열리면 숨는다
+  const LOGO = `<svg viewBox="0 0 64 64" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<rect x="29" y="3" width="6" height="15" rx="3" fill="#2B2BFF" opacity="${(0.22 + i * 0.071).toFixed(2)}" transform="rotate(${i * 30} 32 32)"/>`).join("")}</svg>`;
+  let watched = null, peekTimer = 0;
+  function place() {
+    const bot = document.getElementById("sbBot");
+    if (!box) return;
+    if (bot && watched !== bot) { watched = bot; new MutationObserver(place).observe(bot, { attributes: true }); }
+    const small = matchMedia("(max-width: 560px)").matches, base = parseFloat(bot?.style.bottom) || (small ? 14 : 20);
+    box.style.bottom = `${bot ? base + 64 : base}px`;
+    box.classList.toggle("away", bot?.dataset.open === "true");
+  }
+  function peek(ms) { clearTimeout(peekTimer); box.classList.add("open"); if (ms) peekTimer = setTimeout(() => box.classList.remove("open"), ms); }
   function paint() {
     removeEventListener("beforeunload", warn);
     if (busy || waiting) addEventListener("beforeunload", warn);
     if (!box) {
       const body = '<p class="up-title" role="status"></p><progress></progress><p class="up-note"></p><div class="up-btns"></div>';
-      box = el("up-float", body);
+      box = el("up-float", `<div class="up-pop">${body}</div><button type="button" class="up-orb"><i>${LOGO}</i></button>`);
+      box.lastChild.onclick = () => (box.classList.contains("open") ? box.classList.remove("open") : peek(0));
+      if (!document.getElementById("sbBot")) addEventListener("load", place, { once: true });
       veil = el("up-veil", `<div class="up-sheet" role="dialog" aria-modal="true" aria-label="옷장 업로드">${body}</div>`);
     }
     const sheet = next !== null, over = !busy && !waiting;
+    const wasHidden = box.hidden;
     veil.hidden = !sheet;
     box.hidden = sheet || (over && !failed && !total);
-    const root = sheet ? veil.firstChild : box, [title, bar, note, btns] = root.children;
+    if (!box.hidden) {
+      place();
+      box.classList.toggle("over", over);
+      box.classList.toggle("bad", failed);
+      box.style.setProperty("--p", `${failed || !total ? (failed ? 100 : 0) : Math.round((done / total) * 100)}%`);
+      box.lastChild.setAttribute("aria-label", total ? `옷장 업로드 현황 ${done}/${total}` : "옷장 업로드 현황");
+      if (failed) peek(0); else if (wasHidden) peek(4000);
+    }
+    const root = sheet ? veil.firstChild : box.firstChild, [title, bar, note, btns] = root.children;
     title.textContent = failed ? "업로드를 다 마치지 못했어요" : over ? "내 옷장에 저장했어요" : total ? `옷장 업로드 진행 중 (${done}/${total})` : "옷장 업로드를 준비하고 있어요";
     bar.hidden = over; if (total) { bar.max = total; bar.value = done; } else bar.removeAttribute("value");
     note.textContent = failed ? "이 기기에는 남아 있어요. 다시 시도해 주세요." : over ? `${total}장을 올렸어요.` : "업로드가 끝날 때까지 웹사이트를 나가지 말아 주세요.";
