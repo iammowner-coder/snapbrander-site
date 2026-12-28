@@ -1,7 +1,7 @@
 // 접수 서버 연결 (업로드 페이지·랜딩 문의 폼 공용)
 window.TB_API = {
   // 구글 Apps Script 웹 앱 주소. 배포 후 받은 https://script.google.com/macros/s/…/exec 를 붙여 넣는다
-  url: "https://script.google.com/macros/s/AKfycbyZkYn7lSFbW2O-eSkXMGXEcGt2QgfWqPuo7_oWYhT16tDnw3gSC4wdQM_IBQlfpKop/exec",
+  url: "https://script.google.com/macros/s/AKfycbzeJUG3usW3IFMOJX9ivhCbZjOqSN2VXbNhW8uvlHgkS6lnhaFsTi5RMfyIi-QD1aci/exec",
   test: false,
 };
 (function () {
