@@ -22,11 +22,11 @@
     header.innerHTML = `<div class="wrap nav-in">
       <a class="logo" href="${root || "./"}" aria-label="snapbrander 홈"><span class="wordmark" aria-hidden="true"><i>S</i><i>N</i><i>A</i><i>P</i>BRANDER<span class="laser"></span></span></a>
       ${links ? `<nav class="nav-links" id="menu" aria-label="주요 메뉴">${links}</nav>` : ""}
-      <div class="nav-cta">
+      <div class="nav-cta${isSnap || page === "upload" || page === "status" ? " nav-cta-acc" : ""}">
         <a class="nav-login" href="${root}login/"${page === "login" ? ' aria-current="page"' : ""}>로그인</a>
         <a class="btn btn-gray btn-sm nav-join" href="${root}login/?tab=signup">회원가입</a>
         ${isSnap || page === "upload" || page === "status"
-          ? `<a class="btn btn-sm" href="${root}upload/">사진 올리고 신청하기</a>`
+          ? ""
           : `<a class="btn btn-sm" href="${root}contact/?topic=marketing">상담 신청</a>`}
       </div>
     </div>`;
@@ -38,10 +38,13 @@
   const footer = document.getElementById("site-footer");
   if (footer) {
     footer.className = "footer";
-    footer.innerHTML = `<div class="wrap footer-in">
-      <div><a class="logo" href="${root || "./"}" aria-label="snapbrander 홈"><span class="wordmark" aria-hidden="true"><i>S</i><i>N</i><i>A</i><i>P</i>BRANDER<span class="laser"></span></span></a><p style="margin-top:12px">의류 브랜드를 위한 AI 콘텐츠</p>
-        <p><a href="mailto:wavelander@naver.com">wavelander@naver.com</a></p></div>
-      <nav class="footer-links" aria-label="하단 메뉴"><a class="footer-brochure" href="${root}brochure/">서비스 소개서 보기 →</a>${links}${isSnap ? `<a href="${root}guide/">이용 안내</a><a href="${root}status/">내 신청 보기</a>` : ""}<a href="${root}privacy/"${page === "privacy" ? ' aria-current="page"' : ""}>개인정보처리방침</a></nav>
+    const chev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    footer.innerHTML = `<div class="wrap footer-in ft">
+      <div class="ft-brand"><a class="logo" href="${root || "./"}" aria-label="snapbrander 홈"><span class="wordmark" aria-hidden="true"><i>S</i><i>N</i><i>A</i><i>P</i>BRANDER<span class="laser"></span></span></a>
+        <p class="ft-tag">의류 브랜드를 위한 AI 콘텐츠</p>
+        <a class="ft-mail" href="mailto:wavelander@naver.com">wavelander@naver.com</a></div>
+      <div class="ft-side"><a class="footer-brochure" href="${root}brochure/"><span>서비스 소개서 보기</span>${chev}</a>
+        <nav class="footer-links ft-links" aria-label="하단 메뉴">${links}${isSnap ? `<a href="${root}guide/">이용 안내</a><a href="${root}status/">내 신청 보기</a>` : ""}<a href="${root}privacy/"${page === "privacy" ? ' aria-current="page"' : ""}>개인정보처리방침</a></nav></div>
       <p class="copy">© 2026 snapbrander</p>
     </div>`;
   }
