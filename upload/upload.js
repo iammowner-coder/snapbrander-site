@@ -502,7 +502,7 @@ function renderList() {
   const slots = [];
   for (let k = filled; k < qty; k++) slots.push(`<div class="nk-slot${k === filled ? " next" : ""}"><span class="nk-ph" aria-hidden="true"></span><span class="nk-t"><b>${k === filled ? "다음에 담을 옷" : "아직 비어 있어요"}</b><small>옷 종류 · 사진 · 옷 이름</small></span><button type="button" class="nk-add" data-list="add">＋ 옷 담기</button></div>`);
   $("#draftList").innerHTML = LIST.map((g, i) => garmentCard(g, i, discount)).join("") + slots.join("")
-    + (filled && filled < qty ? `<p class="nk-part"><button type="button" class="pr-link" data-list="part">지금 담은 ${filled}벌만 결제하기</button></p>` : "");
+    + (filled < qty ? `<p class="nk-part">${qty}칸을 모두 채우면 결제할 수 있어요</p>` : "");
   document.querySelectorAll("#draftList details").forEach((el) => { el.open = expanded.has(el.closest(".draft-card").dataset.id); });
   $("#clearDrafts").hidden = !LIST.length;
   $("#addGarment").hidden = filled < qty;
@@ -562,7 +562,6 @@ $("#draftList").onclick = (e) => {
   const button = e.target.closest("[data-list]");
   if (!button) return;
   if (button.dataset.list === "add") { $("#addGarment").click(); return; }
-  if (button.dataset.list === "part") { PR.nukki.pkg = LIST.length; prSave(); renderList(); $("#toInfo").click(); return; }
   const id = button.closest(".draft-card").dataset.id;
   const g = LIST.find((row) => row.id === id);
   const action = button.dataset.list;
@@ -808,7 +807,7 @@ function renderDone() {
   const first = JOB.orders[0];
   lkResetPlan(); prDoneMode();
   $("#doneId").textContent = JOB.orders.map((o) => o.orderId).join(", ");
-  if ($("#doneMail")) $("#doneMail").textContent = first.meta.email;
+  
   $("#doneTest").hidden = !TEST;
   if (TEST && first.folderUrl) { $("#doneFolder").href = first.folderUrl; }
   go(5);

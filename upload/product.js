@@ -303,12 +303,15 @@ function prFormMode() { // 결제 화면을 상품에 맞춘다 (브랜디드 �
 }
 function prDoneMode() {
   const br = JOB?.product === "branded";
+  const mail = JOB.orders[0].meta.email;
   $("#s5 h1").textContent = br ? "문의가 접수됐어요" : "결제 신청이 접수됐어요";
-  $("#doneFlow").hidden = br; $("#doneNote").hidden = br;
+  $("#dnSub").textContent = br ? "기획안과 견적을 메일로 보내 드릴게요" : "결제 링크를 메일로 보내 드렸어요";
+  $("#doneFlow").hidden = br;
   $("#s5 .ordno").hidden = br;
-  $("#s5 .lead").innerHTML = br ? `문의 내용을 확인한 뒤 <b>${esc(JOB.orders[0].meta.email)}</b>(으)로 기획안과 견적을 보내 드려요.`
-    : `선택하신 <b>${esc(PAY_SEL ? PAY_LABEL[PAY_SEL.method] : "결제 수단")}</b>(으)로 결제할 수 있는 결제 링크를 <b id="doneMail">${esc(JOB.orders[0].meta.email)}</b>(으)로 보내 드려요. 결제가 끝나면 ${JOB?.product ? "내 옷장 누끼" : "사진"}를 확인하고 제작을 시작해 5영업일 이내에 결과물을 전달해 드려요.`;
-  $("#another").textContent = "다른 상품 신청하기";
+  $("#dnPkgRow").hidden = br; $("#dnPayRow").hidden = br;
+  if (!br) { $("#dnPkg").textContent = payTotalLabel().replace(/ · .*$/, ""); $("#dnPay").textContent = PAY_SEL ? PAY_LABEL[PAY_SEL.method] : "-"; }
+  $("#dnMailLab").textContent = br ? "받을 메일" : "결제 링크";
+  $("#doneMail").textContent = mail;
   const done = JOB?.product || (JOB && !JOB.product ? "nukki" : null);
   if (done && done !== "branded") { PR[done] = prBlank()[done]; prSave(); }
 }
@@ -326,6 +329,7 @@ function prInit() {
 
 // ---------- 결제 ----------
 // 결제 대행(PG)을 연결하면 SB_PAY.provider 에 이름을 넣고 payCharge 에서 결제창을 띄운다. 연결 전에는 신청을 받고 결제 링크를 메일로 보낸다.
+// 세금계산서는 PG의 세금계산서 발행 기능으로 발행한다(PAY_SEL.tax 정보를 결제 요청에 함께 넘김).
 const SB_PAY = { provider: null };
 const PAY_METHODS = [["card", "신용·체크카드", "모든 카드사"], ["kakao", "카카오페이", "간편결제"], ["naver", "네이버페이", "간편결제"], ["toss", "토스페이", "간편결제"], ["bank", "무통장 입금", "입금 계좌 안내"]];
 const PAY_LABEL = Object.fromEntries(PAY_METHODS.map(([k, n]) => [k, n]));
@@ -346,6 +350,7 @@ function taxData() {
   const f = $("#orderForm"); return Object.fromEntries(TAX_F.map((k) => [k, f[k].value.trim()]));
 }
 function payCheck() { // 결제하기 전에 확인. 문제가 있으면 문구를 돌려준다
+  if (PR.p === "nukki" && typeof LIST !== "undefined" && LIST.length < PR.nukki.pkg) return `누끼 ${PR.nukki.pkg}벌 패키지예요. ${PR.nukki.pkg}칸을 모두 채운 뒤 결제해 주세요.`;
   const t = taxData();
   if (t) {
     const f = $("#orderForm");

@@ -1170,3 +1170,36 @@ body.pr-hub .stepbar { display: none; }
 
 /* 상단: 신청 버튼을 뺀 화면은 회원가입을 모바일에서도 보여 준다 */
 @media (max-width: 600px) { .nav-cta-acc .nav-join { display: inline-flex; } }
+
+/* 신청 완료: 짧게, 요약 한 장 */
+#s5 .dn { max-width: 520px; margin: 0 auto; padding: 56px 0 72px; text-align: center; }
+#s5 .dn-ic { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: #fff; }
+#s5 .dn h1 { margin: 20px 0 0; font-size: clamp(24px, 3vw, 30px); }
+#s5 .dn-sub { margin: 8px 0 0; font-size: 14px; color: var(--b500); }
+#s5 .dn-sum { margin: 32px 0 0; border-top: 1px solid var(--b800); text-align: left; }
+#s5 .dn-sum > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--b200); }
+#s5 .dn-sum > div[hidden] { display: none; }
+#s5 .dn-sum dt { flex: none; font-size: 12.5px; color: var(--b500); }
+#s5 .dn-sum dd { margin: 0; font-size: 14px; font-weight: 600; color: var(--b800); text-align: right; word-break: break-all; }
+#s5 .dn-sum .dn-no { font-family: var(--mono); font-size: 15px; letter-spacing: .02em; }
+#s5 .dn-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 28px 0 0; text-align: left; }
+#s5 .dn-steps[hidden] { display: none; }
+#s5 .dn-steps div { padding-top: 10px; border-top: 2px solid var(--b200); }
+#s5 .dn-steps div.on { border-top-color: var(--blue); }
+#s5 .dn-steps b { display: block; font-size: 12.5px; font-weight: 600; color: var(--b800); }
+#s5 .dn-steps div:not(.on) b { color: var(--b500); font-weight: 500; }
+#s5 .dn-steps span { display: block; margin-top: 3px; font-size: 11px; color: #9A9AA0; }
+#s5 .dn-steps div.on span { color: var(--blue); }
+#s5 .test-note { margin-top: 20px; }
+#s5 .dn-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 32px 0 0; }
+#s5 .dn-btns .btn { width: 100%; justify-content: center; }
+#s5 .dn-home { display: inline-block; margin-top: 18px; font-size: 12.5px; color: var(--b500); text-decoration: underline; text-underline-offset: 3px; }
+#s5 .dn-home:hover { color: var(--blue); }
+@media (max-width: 640px) {
+  #s5 .dn { padding: 36px 20px 56px; }
+  #s5 .dn-sum dd { font-size: 13.5px; }
+  #s5 .dn-steps b { font-size: 11.5px; }
+  #s5 .dn-steps span { font-size: 10.5px; }
+  #s5 .dn-btns { grid-template-columns: 1fr; }
+}
+#s0 .nk-part { color: var(--b500); }

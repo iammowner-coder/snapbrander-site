@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="../base.css?v=20261213n" />
   <link rel="stylesheet" href="upload.css?v=20261223c" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" />
-  <link rel="stylesheet" href="../snap.css?v=20261228f" />
+  <link rel="stylesheet" href="../snap.css?v=20261228g" />
 </head>
 <body class="has-steps">
   <header class="nav">
@@ -270,7 +270,7 @@
           <h2 class="pay-h">결제 수단</h2>
           <div class="pay-tiles" id="payMethods" role="radiogroup" aria-label="결제 수단"></div>
           <div class="tax" id="taxBox">
-            <label class="tax-top"><span><b>세금계산서 발행</b><small>결제 후 입력하신 이메일로 세금계산서를 보내 드려요</small></span><input type="checkbox" id="taxOn" class="sw" /></label>
+            <label class="tax-top"><span><b>세금계산서 발행</b><small>결제가 끝나면 결제 대행사(PG)에서 입력하신 이메일로 발행돼요</small></span><input type="checkbox" id="taxOn" class="sw" /></label>
             <div class="tax-body" id="taxBody" hidden>
               <div class="frow">
                 <label><span>사업자등록번호 <i>필수</i></span><input name="bizNo" inputmode="numeric" maxlength="12" placeholder="000-00-00000" autocomplete="off" /></label>
@@ -327,18 +327,28 @@
 
   <!-- 5. 완료 -->
   <main id="s5" class="screen" hidden>
-    <div class="narrow center">
-      <h1>신청이 접수됐어요</h1>
-      <p class="ordno">신청 번호 <b id="doneId"></b></p>
-      <p class="lead">사진을 확인한 뒤 <b id="doneMail"></b>(으)로 결제 금액, 입금 계좌, 제작 일정을 안내해 드려요. 다시 찍어야 할 사진이 있으면 그때 함께 알려 드려요. 계좌이체로 입금해 주시면 입금 확인 후 제작을 시작해 5영업일 이내에 결과물을 전달해 드려요.</p>
-      <div class="done-flow" id="doneFlow"><span class="on">결제 접수</span><span>디렉터 확인</span><span>제작</span><span>결과물 확인</span></div>
-      <p class="done-note" id="doneNote">제작이 끝나면 <a href="../mypage/"><u>마이페이지</u></a>와 <a href="../status/"><u>내 신청 보기</u></a>에서 결과물을 확인하고 받을 수 있어요.</p>
-      <p class="test-note" id="doneTest" hidden>테스트 신청이에요. <a id="doneFolder" target="_blank" rel="noopener">드라이브 폴더 열기</a></p>
-      <div class="btns center-btns">
-        <button class="btn" id="another">다른 옷도 신청하기</button>
-        <a class="btn btn-gray" href="../status/">내 신청 보기</a>
-        <a class="btn btn-gray" href="../index.html">처음 화면으로</a>
+    <div class="dn">
+      <span class="dn-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <h1>결제 신청이 접수됐어요</h1>
+      <p class="dn-sub" id="dnSub">결제 링크를 메일로 보내 드렸어요</p>
+      <dl class="dn-sum">
+        <div class="ordno"><dt>신청 번호</dt><dd class="dn-no" id="doneId"></dd></div>
+        <div id="dnPkgRow"><dt>상품</dt><dd id="dnPkg"></dd></div>
+        <div id="dnPayRow"><dt>결제 수단</dt><dd id="dnPay"></dd></div>
+        <div><dt id="dnMailLab">결제 링크</dt><dd id="doneMail"></dd></div>
+      </dl>
+      <div class="dn-steps" id="doneFlow">
+        <div class="on"><b>결제 접수</b><span>지금</span></div>
+        <div><b>디렉터 확인</b><span>사진 검토</span></div>
+        <div><b>제작</b><span>5영업일 이내</span></div>
+        <div><b>결과물 확인</b><span>마이페이지</span></div>
       </div>
+      <p class="test-note" id="doneTest" hidden>테스트 신청이에요. <a id="doneFolder" target="_blank" rel="noopener">드라이브 폴더 열기</a></p>
+      <div class="dn-btns">
+        <a class="btn" href="../mypage/" id="dnMy">마이페이지에서 보기</a>
+        <button class="btn btn-gray" id="another">다른 상품 신청하기</button>
+      </div>
+      <a class="dn-home" href="../index.html">처음 화면으로</a>
     </div>
   </main>
 
@@ -374,8 +384,8 @@
   <script src="../pricing.js?v=20261210k"></script>
   <script src="drafts.js?v=20261224"></script>
   <script src="look.js?v=20261228"></script>
-  <script src="product.js?v=20261228c"></script>
-  <script src="upload.js?v=20261228c"></script>
+  <script src="product.js?v=20261228g"></script>
+  <script src="upload.js?v=20261228g"></script>
 <script src="../chatbot.js?v=20261228" data-root="../" defer></script>
 </body>
 </html>
