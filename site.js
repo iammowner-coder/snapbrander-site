@@ -44,7 +44,7 @@
         <p class="ft-tag">의류 브랜드를 위한 AI 콘텐츠</p>
         <a class="ft-mail" href="mailto:wavelander@naver.com">wavelander@naver.com</a></div>
       <div class="ft-side"><a class="footer-brochure" href="${root}brochure/"><span>서비스 소개서 보기</span>${chev}</a>
-        <nav class="footer-links ft-links" aria-label="하단 메뉴">${links}${isSnap ? `<a href="${root}guide/">이용 안내</a><a href="${root}status/">내 신청 보기</a>` : ""}<a href="${root}privacy/"${page === "privacy" ? ' aria-current="page"' : ""}>개인정보처리방침</a></nav></div>
+        <nav class="footer-links ft-links" aria-label="하단 메뉴">${links}${isSnap ? `<a href="${root}guide/">브랜드 가이드</a><a href="${root}status/">내 신청 보기</a>` : ""}<a href="${root}privacy/"${page === "privacy" ? ' aria-current="page"' : ""}>개인정보처리방침</a></nav></div>
       <p class="copy">© 2026 snapbrander</p>
     </div>`;
   }
