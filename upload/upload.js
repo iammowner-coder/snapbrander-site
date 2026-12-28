@@ -478,12 +478,13 @@ function garmentCard(g, i, discount) {
   const TRASH = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>';
   return `<article class="draft-card" data-id="${g.id}">
     <div class="draft-head"><h2><label class="draft-name" title="눌러서 옷 이름 바꾸기"><input class="draft-title" data-title value="${esc(g.title || "")}" placeholder="${garmentName(i)}" maxlength="30" aria-label="${garmentName(i)} 옷 이름 (브랜드에서 부르는 이름)" style="width:${titleWidth(g.title || garmentName(i))}" autocomplete="off" spellcheck="false"><svg class="draft-pen" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></label><span class="draft-kind">${kind}</span></h2><div>
-      <button class="draft-link draft-go" data-list="edit" type="button">${g.state ? "사진 수정" : "사진 올리기"} ${ARROW}</button>
+      ${photosReady(g) ? `<span class="nk-chip ok">사진 완료</span><button class="draft-link draft-go" data-list="edit" type="button">수정 ${ARROW}</button>` : `<span class="nk-chip">사진 필요</span>`}
       <button class="draft-link draft-del" data-list="delete" type="button" aria-label="${labelOf(i)} 삭제">${TRASH}</button>
     </div></div>
     ${photos.length ? `<p class="draft-photo-count">사진 ${photos.length}장${photosReady(g) ? "" : " · 확인할 칸이 있어요"}</p><div class="draft-photos">${thumbnails.slice(0, 4).join("")}</div>` : ''}
     ${photos.length > 4 ? `<details class="draft-more"><summary>사진 ${photos.length - 4}장 더 보기</summary><div class="draft-photos">${thumbnails.slice(4).join("")}</div></details>` : ""}
     ${colorText(g.state?.color) ? `<p class="draft-photo-count">색 ${colorText(g.state.color)}</p>` : ""}
+    ${photosReady(g) ? "" : `<button class="btn nk-card-cta" data-list="edit" type="button">${g.state ? "남은 사진 올리기" : "옷 종류 고르고 사진 올리기"} ${ARROW}</button>`}
     <div class="draft-price" aria-live="polite">${product ? `<span>누끼컷 · 앞·뒤·디테일 7컷</span><strong>확인 후 안내</strong>` : "<span>위에서 상품을 골라 주세요.</span>"}</div>
   </article>`;
 }
@@ -498,12 +499,16 @@ function renderList() {
   const { count, discount, total } = listEstimate();
   const expanded = new Set([...document.querySelectorAll("#draftList details[open]")].map((el) => el.closest(".draft-card").dataset.id));
   $("#draftList").innerHTML = LIST.length ? LIST.map((g, i) => garmentCard(g, i, discount)).join("")
-    : '<p class="draft-empty">옷을 추가해 사진을 올려 보세요.</p>';
+    : '<div class="nk-empty"><div class="nk-ill" aria-hidden="true"><span>앞</span><span>뒤</span><span>디테일</span></div><h3>첫 번째 옷을 추가해 주세요</h3><p>옷 종류를 고르고 사진을 올리면 돼요. 한 벌에 3분 정도 걸려요.</p><ol class="nk-flow" aria-label="진행 순서"><li class="on">옷 종류 고르기</li><li>사진 올리기</li><li>신청 정보</li><li>결제</li></ol><button type="button" class="btn nk-cta" data-list="add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>옷 추가하고 사진 올리기</button></div>';
   document.querySelectorAll("#draftList details").forEach((el) => { el.open = expanded.has(el.closest(".draft-card").dataset.id); });
   $("#clearDrafts").hidden = !LIST.length;
   $("#toInfo").disabled = !LIST.length;
+  $("#addGarment").hidden = !LIST.length;
+  $("#addGarment").lastChild.textContent = "옷 한 벌 더 추가";
+  $("#s0").classList.toggle("nk-is-empty", !LIST.length);
+  if (!LIST.length) $("#toInfo").textContent = "옷을 먼저 추가해 주세요";
   $("#listMsg").textContent = "";
-  $("#planCount").textContent = count ? `누끼컷 · 옷 ${count}벌${count >= 5 ? ` · 누끼 패키지 ${count >= 10 ? 10 : 5}벌 이상` : ""}` : "합계";
+  $("#planCount").textContent = count ? `누끼컷 · 옷 ${count}벌${count >= 5 ? ` · 누끼 패키지 ${count >= 10 ? 10 : 5}벌 이상` : ""}` : "누끼컷 · 옷 0벌";
   $("#planTotal").textContent = "확인 후 안내";
   $("#planRows").innerHTML = LIST.map((g, i) => `<li><span>${esc(labelOf(i))} · 누끼 7컷</span><b>확인 후 안내</b></li>`).join("");
 }
@@ -551,6 +556,7 @@ $("#draftList").addEventListener("focusout", (e) => { const t = e.target.closest
 $("#draftList").onclick = (e) => {
   const button = e.target.closest("[data-list]");
   if (!button) return;
+  if (button.dataset.list === "add") { $("#addGarment").click(); return; }
   const id = button.closest(".draft-card").dataset.id;
   const g = LIST.find((row) => row.id === id);
   const action = button.dataset.list;
