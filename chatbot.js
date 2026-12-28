@@ -216,7 +216,7 @@
 <div class="sb-panel" role="dialog" aria-label="스냅브랜더 안내 챗봇">
   <div class="sb-head"><div><b>SNAPBRANDER</b><span>무엇이든 물어보세요 · 안내 챗봇</span></div><button type="button" class="sb-x" aria-label="챗봇 닫기">×</button></div>
   <div class="sb-log" aria-live="polite"></div>
-  <form><input type="text" placeholder="예) 옷 3벌이면 얼마예요?" aria-label="질문 입력" maxlength="200" autocomplete="off"><button type="submit" aria-label="보내기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button></form>
+  <form><input type="text" placeholder="예) 옷 3벌이면 얼마예요?" aria-label="질문 입력" maxlength="200" autocomplete="off"><button type="submit" aria-label="보내기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></form>
   <div class="sb-foot">자동 안내예요 · 자세한 상담은 담당자가 답해 드려요</div>
 </div>`;
   const fab = box.querySelector('.sb-fab'), panel = box.querySelector('.sb-panel'), log = box.querySelector('.sb-log');

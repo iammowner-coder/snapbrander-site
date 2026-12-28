@@ -7,7 +7,7 @@ const PR_LENS = [[10, "10초", "기본"], [20, "20초", "추가금"], [30, "30�
 const PR_BT = { type: ["여러 명의 모델", "브랜드 스토리", "시즌 캠페인 · 런칭", "기타"], len: ["30초~1분", "1~2분", "2분 이상", "미정"], ratio: ["가로 16:9", "정방향 1:1", "세로 9:16", "미정"] };
 const PR_NAME = { nukki: "누끼컷", concept: "컨셉샷", video: "컨셉 영상", branded: "브랜디드 영상" };
 const PR_CHEV = '<svg class="pr-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-const PR_ARR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
+const PR_ARR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 let PR = null, prUi = { pkg: false, item: 0, sec: { ratio: true }, b: { msg: true } };
 
 const prBlank = () => ({ p: null, concept: { pkg: PR_REC.concept, items: [] }, video: { pkg: PR_REC.video, items: [] },
