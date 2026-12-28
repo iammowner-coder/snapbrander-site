@@ -11,7 +11,7 @@ function setup() {
   g.wait = (ms) => { clock += ms; };
   g.ok = (b) => { const r = g.post(b); assert.equal(r.ok, true, JSON.stringify(r)); return r; };
   g.no = (b, code) => { const r = g.post(b); assert.equal(r.ok, false, JSON.stringify(r).slice(0, 300)); if (code) assert.equal(r.code, code, r.error); return r; };
-  g.join = (email, pw = "abc12345!") => { g.wait(61e3); g.ok({ action: "code", email }); return g.ok({ action: "signup", email, code: g.code(email), pwKey: key(pw), brand: "브랜드", agree: { terms: true, privacy: true } }).session; };
+  g.join = (email, pw = "abc12345!") => { return g.ok({ action: "signup", email, pwKey: key(pw), brand: "브랜드", agree: { terms: true, privacy: true } }).session; };
   return g;
 }
 const order = (extra = {}) => ({ brand: "시험", email: "a@a.com", consent: true, category: { code: "001", name: "티셔츠" }, package: "nukki", photoCount: 1, slots: [], ...extra });
@@ -24,21 +24,28 @@ function place(g, session, extra) {
   return c.orderId;
 }
 
-test("가입·로그인: 4자리 번호, 비밀번호 확인, 원문·열쇠는 저장 안 함", () => {
+test("가입·로그인: 인증 없이 가입, 비밀번호 확인, 원문·열쇠는 저장 안 함", () => {
   const g = setup();
-  g.wait(61e3); g.ok({ action: "code", email: " A@a.com " });
-  assert.match(g.code("a@a.com"), /^\d{4}$/);
   const s = g.join("b@a.com");
+  assert.equal(g.mails.length, 0);
   assert.ok(!JSON.stringify(g.db).includes(s)); assert.ok(!JSON.stringify(g.db).includes(key("abc12345!")));
   g.ok({ action: "login", email: "b@a.com", pwKey: key("abc12345!") });
   g.no({ action: "login", email: "b@a.com", pwKey: key("x") }, "wrong");
   g.no({ action: "login", email: "none@a.com", pwKey: key("x") }, "wrong");
   g.no({ action: "login", email: "b@a.com", pwKey: "abc" }, "bad");
-  g.wait(61e3); g.no({ action: "code", email: "b@a.com" }, "used");
+  g.no({ action: "signup", email: " B@a.com ", pwKey: key("p"), brand: "b", agree: { terms: true, privacy: true } }, "used");
+  g.no({ action: "code", email: "n@a.com" }, "bad");
 });
-test("인증번호 7번 틀리면 막힘, 로그인 5번 틀리면 15분 막힘", () => {
-  const g = setup(); g.wait(61e3); g.ok({ action: "code", email: "c@a.com" });
-  const right = g.code("c@a.com"), body = { action: "signup", email: "c@a.com", pwKey: key("p"), brand: "b", agree: { terms: true, privacy: true } };
+test("가입은 1시간 40번까지", () => {
+  const g = setup();
+  for (let i = 0; i < 40; i++) g.join("u" + i + "@a.com");
+  g.no({ action: "signup", email: "z@a.com", pwKey: key("p"), brand: "b", agree: { terms: true, privacy: true } }, "wait");
+});
+test("재설정 인증번호 7번 틀리면 막힘, 로그인 5번 틀리면 15분 막힘", () => {
+  const g = setup(); g.join("c@a.com");
+  g.wait(61e3); g.ok({ action: "code", email: "c@a.com", purpose: "reset" });
+  const right = g.code("c@a.com"), body = { action: "reset", email: "c@a.com", pwKey: key("p") };
+  assert.match(right, /^\d{4}$/);
   for (let i = 0; i < 7; i++) g.no({ ...body, code: right === "0000" ? "1111" : "0000" }, "wrong");
   g.no({ ...body, code: right }, "expired");
   g.join("d@a.com");
@@ -66,11 +73,11 @@ test("내 신청: 본인 것만, 로그인 없이는 신청·조회 불가, look
   assert.equal(g.ok({ action: "orders", session: b }).orders.length, 1);
   assert.equal(g.ok({ action: "orders", session: a, test: true }).orders.length, 0);
 });
-test("가입 전에 같은 이메일로 한 신청은 연결", () => {
+test("이메일만 같은 예전 신청은 보여 주지 않음(가입 때 메일 확인이 없어서)", () => {
   const g = setup();
   g.book.getSheetByName("주문").appendRow([new Date(), "TB-261201-ABCD", "입금 안내", "실제", "브랜드", "", "old@a.com", "", "", "데님", "003", "누끼 단품", 79000]);
   const r = g.ok({ action: "orders", session: g.join("old@a.com") });
-  assert.equal(r.orders[0].orderId, "TB-261201-ABCD"); assert.equal(r.orders[0].status, "pay_wait");
+  assert.equal(r.orders.length, 0);
 });
 test("제한은 결제 횟수로: 한 결제에 옷 30벌은 1번, 결제 21번째는 거절", () => {
   const g = setup(), s = g.join("a@a.com");

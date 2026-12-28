@@ -12,7 +12,7 @@
  */
 
 const CFG = {
-  VERSION: "2026-12-29b",
+  VERSION: "2026-12-29c",
   SETUP_VERSION: "3",
   ROOT_FOLDER: "tobebrander 고객데이터", // 이미 만든 폴더를 그대로 쓴다
   REAL_FOLDER: "주문",
@@ -31,6 +31,7 @@ const CFG = {
   CODE_GAP_SECONDS: 60,
   CODES_PER_EMAIL: 8, // 6시간
   CODES_PER_HOUR: 40, // 전체
+  SIGNUPS_PER_HOUR: 40, // 전체. 가입에는 메일 인증이 없어 몰아서 만드는 것을 막는다
   LOGIN_TRIES: 5, // 15분
   SESSION_DAYS: 30,
   SHORT_SESSION_DAYS: 1,
@@ -136,20 +137,21 @@ function member_(email) { return find_("회원", function (r, get) { return Stri
 
 function code_(req) {
   const email = email_(req.email), cache = CacheService.getScriptCache(), id = hash_(email);
-  const purpose = req.purpose === "reset" ? "reset" : "signup";
+  // 가입은 인증 없이 받는다. 인증번호는 비밀번호를 새로 정할 때만 보낸다
+  must_(req.purpose === "reset", "화면을 새로고침한 뒤 다시 가입해 주세요", "bad");
+  const purpose = "reset";
   return locked_(function () {
     const now = Date.now();
     const sent = JSON.parse(cache.get("ls_" + id) || "null") || { n: 0, start: now, last: 0 };
     must_(now - sent.last >= CFG.CODE_GAP_SECONDS * 1000, "방금 인증번호를 보냈어요. 1분 뒤에 다시 받을 수 있어요", "wait");
     must_(sent.n < CFG.CODES_PER_EMAIL, "인증번호를 너무 여러 번 받았어요. 몇 시간 뒤에 다시 시도해 주세요", "wait");
     const exists = !!member_(email);
-    if (purpose === "signup") must_(!exists, "이미 가입한 이메일이에요. 로그인해 주세요", "used");
     const hourKey = "lh_" + stamp_("yyMMddHH"), hour = Number(cache.get(hourKey) || 0);
     must_(hour < CFG.CODES_PER_HOUR && MailApp.getRemainingDailyQuota() > CFG.MAIL_RESERVE, "지금은 인증 메일을 보낼 수 없어요. 잠시 후 다시 시도해 주세요", "wait");
     cache.put("ls_" + id, JSON.stringify({ n: sent.n + 1, start: sent.start, last: now }), Math.max(60, Math.round((sent.start + 21600e3 - now) / 1000)));
     cache.put(hourKey, String(hour + 1), 3600);
     // 가입 안 한 이메일의 비밀번호 찾기: 메일은 보내지 않고 같은 답을 준다
-    if (purpose === "reset" && !exists) return { ok: true, minutes: CFG.CODE_MINUTES };
+    if (!exists) return { ok: true, minutes: CFG.CODE_MINUTES };
     const max = Math.pow(10, CFG.CODE_DIGITS);
     const code = ("000000" + parseInt(Utilities.getUuid().replace(/-/g, "").slice(0, 8), 16) % max).slice(-CFG.CODE_DIGITS);
     MailApp.sendEmail({
@@ -177,7 +179,9 @@ function signup_(req) {
   must_(agree.terms === true && agree.privacy === true, "필수 약관에 동의해 주세요", "bad");
   return locked_(function () {
     must_(!member_(email), "이미 가입한 이메일이에요. 로그인해 주세요", "used");
-    checkCode_(email, "signup", req.code);
+    const cache = CacheService.getScriptCache(), hourKey = "lg_" + stamp_("yyMMddHH"), made = Number(cache.get(hourKey) || 0);
+    must_(made < CFG.SIGNUPS_PER_HOUR, "지금은 가입을 받을 수 없어요. 잠시 후 다시 시도해 주세요", "wait");
+    cache.put(hourKey, String(made + 1), 3600);
     const salt = Utilities.getUuid(), id = "M-" + rand_(8), when = stamp_("yyyy-MM-dd HH:mm");
     append_("회원", [id, email, stored_(salt, pw), salt, clean_(req.brand, 40), clean_(req.name, 20), clean_(req.phone, 20), clean_(req.instagram, 40),
       "동의 " + when, "동의 " + when, agree.news === true ? "동의 " + when : "", new Date(), new Date()]);
@@ -247,10 +251,10 @@ function me_(req) {
 }
 
 // ---------- 내 신청 ----------
-// 회원번호가 같은 것 + 회원 가입 전에 같은 이메일로 신청한 것(이메일 주인은 인증번호로 확인됨)
+// 회원번호가 같은 것만. 가입할 때 이메일을 확인하지 않으므로 이메일이 같다는 것만으로는 보여 주지 않는다
 function owns_(r, col, me) {
   const id = String(r[col("회원번호")] || "");
-  return id ? id === me.id : String(r[col("이메일")]).trim().toLowerCase() === me.email;
+  return id === me.id;
 }
 function orders_(req) {
   const me = session_(req.session), test = req.test === true;
@@ -273,7 +277,7 @@ function orders_(req) {
   });
   const q = table_("문의");
   const inquiries = q.rows.filter(function (r) {
-    return r[q.col("패키지")] === "branded" && (String(r[q.col("회원번호")] || "") === me.id || String(r[q.col("이메일")]).trim().toLowerCase() === me.email);
+    return r[q.col("패키지")] === "branded" && String(r[q.col("회원번호")] || "") === me.id;
   }).reverse().map(function (r) { return { date: day_(r[q.col("시각")]), product: "브랜디드 영상 문의" }; });
   return { ok: true, orders: orders.slice(0, 500), inquiries: inquiries.slice(0, 100) };
 }

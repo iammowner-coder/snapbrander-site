@@ -86,19 +86,20 @@
       if (!brand) { box.querySelector('input[placeholder="LUNE STUDIO"]')?.focus(); return say(box, '브랜드명을 적어 주세요.'); }
       if (!chk[1]?.checked || !chk[2]?.checked) return say(box, '필수 약관에 동의해 주세요.');
     }
+    if (signup) return busy(btn, box, async () => { // 가입은 메일 인증 없이 바로
+      done(await TB_API.post({ action: 'signup', email, pwKey: await pwKey(pw, email), brand, name: val(box, 'input[placeholder="홍길동"]'), phone: val(box, 'input[type=tel]'), agree: { terms: true, privacy: true, news: !!chk[3]?.checked } }), true);
+    });
     let field = box.querySelector('.acc-code');
     if (field && field.dataset.for !== email) { field.remove(); field = null; }
     if (!field) return busy(btn, box, async () => {
-      await askCode(box, email, signup ? 'signup' : 'reset', (signup ? emailInput : pwInput).closest('label'));
-      btn.textContent = signup ? '인증하고 가입하기' : '새 비밀번호로 바꾸기';
+      await askCode(box, email, 'reset', pwInput.closest('label'));
+      btn.textContent = '새 비밀번호로 바꾸기';
     });
     const code = field.querySelector('input').value.trim();
     if (!/^\d{4}$/.test(code)) { field.querySelector('input').focus(); return say(box, '인증번호 4자리를 적어 주세요.'); }
     busy(btn, box, async () => {
       const key = await pwKey(pw, email);
-      done(await TB_API.post(signup
-        ? { action: 'signup', email, code, pwKey: key, brand, name: val(box, 'input[placeholder="홍길동"]'), phone: val(box, 'input[type=tel]'), agree: { terms: true, privacy: true, news: !!chk[3]?.checked } }
-        : { action: 'reset', email, code, pwKey: key }), true);
+      done(await TB_API.post({ action: 'reset', email, code, pwKey: key }), true);
     });
   };
   // 전체 동의
