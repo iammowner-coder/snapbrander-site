@@ -87,8 +87,8 @@
       chips: ['lookbook', 'contact']
     },
     status: {
-      text: '신청 번호나 이메일로 진행 상태를 확인할 수 있어요.',
-      links: [['내 신청 보기', 'status/']],
+      text: '로그인하고 마이페이지에서 진행 상태와 결과물을 확인할 수 있어요.',
+      links: [['마이페이지', 'mypage/']],
       chips: ['time', 'contact']
     },
     brochure: {

@@ -16,12 +16,53 @@
   };
   if ($$('[data-act="goLogin"]').length) tab(new URLSearchParams(location.search).get('tab') === 'signup' ? 'signup' : 'login');
 
-  // 회원 기능 준비 중 안내
+  // 로그인 · 회원가입 (임시: 이 기기에 로그인 상태를 저장한다. 회원 서버를 붙이면 여기서 서버에 확인한다)
+  const q = new URLSearchParams(location.search);
+  const next = () => { const n = q.get('next'); return n && n.startsWith('/') && !n.startsWith('//') ? n : '../mypage/'; };
+  const say = (box, text) => { const m = box && box.querySelector('.acc-msg'); if (m) { m.textContent = text; m.hidden = false; m.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } };
+  const val = (box, sel) => (box.querySelector(sel)?.value || '').trim();
+  const done = (u) => { if (window.SBAuth) SBAuth.set(u); location.href = next(); };
   const ready = (btn) => {
     const box = btn.closest('[data-if]');
-    const msg = box && box.querySelector('.acc-msg');
-    if (msg) { msg.hidden = false; msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    const t = btn.textContent.replace(/\s+/g, ' ').trim();
+    if (/비밀번호 찾기/.test(t)) return say(box, '비밀번호 찾기는 곧 열려요. wavelander@naver.com으로 문의해 주세요.');
+    if (/카카오/.test(t)) return done({ provider: 'kakao', email: '', brand: '', name: '카카오 계정' });
+    if (/Google/i.test(t)) return done({ provider: 'google', email: '', brand: '', name: 'Google 계정' });
+    const signup = box && box.dataset.if === 'isSignup';
+    const email = val(box, 'input[type=email]'), pw = val(box, 'input[type=password]');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { box.querySelector('input[type=email]')?.focus(); return say(box, '이메일을 확인해 주세요.'); }
+    if (pw.length < (signup ? 8 : 1)) { box.querySelector('input[type=password]')?.focus(); return say(box, signup ? '비밀번호는 8자 이상으로 적어 주세요.' : '비밀번호를 적어 주세요.'); }
+    if (signup) {
+      const brand = val(box, 'input[placeholder="LUNE STUDIO"]'), name = val(box, 'input[placeholder="홍길동"]'), phone = val(box, 'input[type=tel]');
+      if (!brand) { box.querySelector('input[placeholder="LUNE STUDIO"]')?.focus(); return say(box, '브랜드명을 적어 주세요.'); }
+      const req = [...box.querySelectorAll('input.chk')].slice(0, 2);
+      if (req.some((c) => !c.checked)) return say(box, '필수 약관에 동의해 주세요.');
+      return done({ provider: 'email', email, brand, name, phone });
+    }
+    const prev = window.SBAuth && SBAuth.get();
+    done({ provider: 'email', email, brand: prev && prev.email === email ? prev.brand : '', name: '' });
   };
+  // 신청하다 로그인 화면으로 온 경우 안내
+  if (q.get('next') && $$('[data-act="goLogin"]').length) {
+    const n = document.createElement('div'); n.className = 'acc-next'; n.setAttribute('role', 'status');
+    n.textContent = '신청하려면 먼저 로그인해 주세요. 로그인하면 고르던 상품으로 바로 돌아가요.';
+    document.body.prepend(n);
+  }
+  // 마이페이지: 로그인한 계정으로 이름·메일 채우기, 로그아웃
+  const me = window.SBAuth && SBAuth.get();
+  if (me && document.body.dataset.page === 'mypage') {
+    const who = me.brand || me.name || (me.email ? me.email.split('@')[0] : '내 브랜드');
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const hits = []; while (walk.nextNode()) hits.push(walk.currentNode);
+    hits.forEach((t) => {
+      if (/LUNE STUDIO/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/LUNE STUDIO/g, who);
+      else if (/hello@lunestudio\.kr/.test(t.nodeValue)) t.nodeValue = me.email || (me.provider === 'kakao' ? '카카오 로그인' : me.provider === 'google' ? 'Google 로그인' : '');
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const lo = e.target.closest('a, button');
+    if (lo && /^\s*로그아웃\s*$/.test(lo.textContent) && window.SBAuth) { e.preventDefault(); e.stopPropagation(); SBAuth.logout(); }
+  }, true);
 
   // 진행 내역 펼치기
   const open = { a: true, b: false };

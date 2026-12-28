@@ -879,6 +879,10 @@ async function fillTestPhotos() {
     testFilling = false; $("#saveGarment").disabled = false;
   }
 }
+// 로그인한 계정 정보로 신청 정보 칸을 채워 둔다
+(() => { const me = window.SBAuth && SBAuth.get(), f = $("#orderForm"); if (!me || !f) return;
+  if (me.brand && !f.brand.value) f.brand.value = me.brand; if (me.name && !/계정$/.test(me.name) && !f.who.value) f.who.value = me.name;
+  if (me.email && !f.email.value) f.email.value = me.email; if (me.phone && !f.phone.value) f.phone.value = me.phone; })();
 function fillForm() { const f = $("#orderForm"); f.brand.value = "테스트 브랜드"; f.who.value = "테스트 담당자"; f.email.value = "test@example.com"; f.consent.checked = true; }
 
 // 테스트 사진: 칸 이름이 적힌 1200px JPEG 를 만들어 칸마다 채운다 (실제 사진 대신 흐름 확인용)

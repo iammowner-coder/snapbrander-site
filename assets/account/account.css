@@ -53,3 +53,4 @@ details.pol summary{list-style:none;cursor:pointer}details.pol summary::-webkit-
   .lg-right{justify-content:flex-end !important;align-items:flex-start;padding:72px max(20px,calc(50vw - 600px)) 80px 64px !important}
   .lg-form{width:min(440px,100%) !important}
 }
+.acc-next{padding:10px 20px;background:#2B2BFF;color:#fff;font-size:12.5px;text-align:center;line-height:1.5}

@@ -150,6 +150,7 @@ details[open] .plus{transform:rotate(45deg)}
 @media (hover:none){.nk-hl .fbtn{background:#2B2BFF !important;border-color:#2B2BFF !important;color:#FFFFFF !important}}
 @media (max-width:820px){.nk-hl .nk-start{top:17px;right:16px;font-size:11px}}
 </style>
+<script src="assets/account/auth.js?v=20261228c"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -402,7 +403,7 @@ details[open] .plus{transform:rotate(45deg)}
 <nav aria-label="하단 메뉴" style="display: flex; align-items: center; gap: 20px">
 <a href="./brochure/" class="ftBro" style="display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 18px; background: #2B2BFF; color: #FFFFFF; text-decoration: none; font-family: 'Pretendard', sans-serif; font-size: 13px; font-weight: 600">서비스 소개서 보기 <span aria-hidden="true">→</span></a>
 <a href="./guide/" style="color: #5C5C5C">브랜드 가이드</a>
-<a href="./status/" style="color: #5C5C5C">내 신청 보기</a>
+<a href="./mypage/" style="color: #5C5C5C">마이페이지</a>
 <a href="./privacy/" style="color: #5C5C5C">개인정보처리방침</a>
 </nav>
 </footer>
@@ -429,7 +430,7 @@ details[open] .plus{transform:rotate(45deg)}
 <a href="./login/" style="display: flex; align-items: center; justify-content: center; height: 44px; border: 1px solid #D9D9DE; font-size: 13px; color: #0A0A0A; text-decoration: none">로그인</a>
 <a href="./login/?tab=signup" style="display: flex; align-items: center; justify-content: center; height: 44px; background: #0A0A0A; font-size: 13px; color: #FFFFFF; text-decoration: none">회원가입</a>
 </div>
-<p style="margin: 10px 0 0; font-size: 11px; color: #6B6B6B">신청 번호로 보기 → <a href="./status/" style="color: #2B2BFF">내 신청 보기</a></p>
+
 </div>
 </nav>
 </sc-if>
@@ -580,7 +581,7 @@ details[open] .plus{transform:rotate(45deg)}
 <a href="mailto:wavelander@naver.com" style="margin-top: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6B6B6B; text-decoration: none">wavelander@naver.com</a>
 </div>
 <a href="./brochure/" class="ftBro" style="display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 18px; background: #2B2BFF; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600"><span>서비스 소개서 보기</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
-<nav aria-label="하단 메뉴" style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; margin-top: -6px"><a href="./guide/" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid #F4F4F5; color: #6B6B6B; text-decoration: none">브랜드 가이드</a><a href="./status/" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid #F4F4F5; color: #6B6B6B; text-decoration: none">내 신청 보기</a><a href="./privacy/" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid #F4F4F5; color: #6B6B6B; text-decoration: none">개인정보처리방침</a></nav>
+<nav aria-label="하단 메뉴" style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; margin-top: -6px"><a href="./guide/" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid #F4F4F5; color: #6B6B6B; text-decoration: none">브랜드 가이드</a><a href="./mypage/" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid #F4F4F5; color: #6B6B6B; text-decoration: none">마이페이지</a><a href="./privacy/" style="display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid #F4F4F5; color: #6B6B6B; text-decoration: none">개인정보처리방침</a></nav>
 <p style="margin: 0; padding-top: 16px; border-top: 1px solid #E4E4E7; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #5C5C5C">© 2026 snapbrander</p>
 </footer>
 
@@ -848,6 +849,6 @@ return Component;
 })()
 });
 </script>
-<script src="chatbot.js?v=20261228h" data-root="./" data-hide-over="#top, #mtopw" defer></script>
+<script src="chatbot.js?v=20261228i" data-root="./" data-hide-over="#top, #mtopw" defer></script>
 </body>
 </html>
