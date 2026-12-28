@@ -576,7 +576,6 @@ class Component extends DCLogic {
     this.timers = [];
   }
   componentDidMount() {
-    setTimeout(() => { this.heroOn = true; if (this.onScroll) this.onScroll(); }, 900);
     let reduce = false;
     try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     if (reduce) { this.setState({ playing: false }); if (this.video) this.video.pause(); }
@@ -591,7 +590,7 @@ class Component extends DCLogic {
           const se = document.scrollingElement || document.documentElement;
           const scrollable = (sp && sp !== document.body) || se.scrollHeight > se.clientHeight + 40;
           let hp = 1;
-          if (!this.reduce && !this.heroOn) hp = 0;
+          if (scrollable && !this.reduce) hp = Math.max(0, Math.min(1, (-top.getBoundingClientRect().top) / 260)); // 스크롤하면 문구가 나타난다
           if (Math.abs(hp - this.state.heroP) > 0.01) this.setState({ heroP: hp });
         }
         const el = document.getElementById('make');
@@ -738,14 +737,13 @@ m: (() => {
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { tab: 'cutout', orig: false, menuOpen: false, barOpen: true, faqMore: false, vt: 0, dur: 0, playing: true, heroP: 0, onHero: true, mp: 0 }; }
   componentDidMount() {
-    setTimeout(() => { this.heroOn = true; if (this.onScroll) this.onScroll(); }, 900);
     let reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     this.onScroll = () => {
       if (this.raf) return;
       this.raf = requestAnimationFrame(() => {
         this.raf = 0;
         const se = document.scrollingElement || document.documentElement;
-        const hp = reduce || this.heroOn ? 1 : 0;
+        const hp = reduce ? 1 : Math.max(0, Math.min(1, se.scrollTop / 160)); // 스크롤하면 문구가 나타난다
         if (Math.abs(hp - this.state.heroP) > 0.01) this.setState({ heroP: hp });
         const sec = document.getElementById('mtop');
         const onHero = sec ? sec.getBoundingClientRect().bottom > 56 : false;
